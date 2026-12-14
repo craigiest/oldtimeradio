@@ -1,0 +1,289 @@
+// The dial: a vertical selector that always rests centered on one item.
+// Drag the titles or the wheel; tap the partly visible item above or below to step.
+// A normal drag moves one item; a fast flick moves at most 3. No wrap-around.
+// Items for which isSkipped(i) is true are passed over when stepping.
+
+const TUNING = {
+  flick2: 0.9, // px/ms release speed for a 2-item flick
+  flick3: 1.6, // px/ms release speed for a 3-item flick
+  tapSlop: 10, // px of movement still counted as a tap
+  tapLockMs: 600, // ignore repeat taps within this time
+  dragThreshold: 0.2, // fraction of an item a slow drag must move to step
+  ridgePeriod: 12, // px; must match .ridges in app.css
+};
+
+export function createDial(el, wheelEl, opts = {}) {
+  const render = opts.render || defaultRender;
+  const isSkipped = opts.isSkipped || (() => false);
+  let onChange = opts.onChange || (() => {});
+  let onSelect = opts.onSelect || (() => {});
+
+  let items = [];
+  let index = 0;
+  let pos = 0;
+  let H = 60;
+  let winH = 120;
+  let anim = 0;
+  let drag = null;
+  let lastTap = -Infinity;
+  const nodes = new Map();
+  const ac = new AbortController();
+  const sig = { signal: ac.signal };
+
+  el.tabIndex = 0;
+  el.setAttribute('role', 'listbox');
+
+  function measure() {
+    H = parseFloat(getComputedStyle(el).getPropertyValue('--item-h')) || 60;
+    winH = el.clientHeight;
+  }
+
+  function nodeFor(i) {
+    let n = nodes.get(i);
+    if (n) return n;
+    n = document.createElement('div');
+    n.className = 'dial-item';
+    n.setAttribute('role', 'option');
+    n.id = `${el.id}-opt-${i}`;
+    render(n, items[i], i);
+    el.appendChild(n);
+    nodes.set(i, n);
+    return n;
+  }
+
+  function draw() {
+    const top = (winH - H) / 2;
+    const lo = Math.max(0, Math.floor(pos) - 2);
+    const hi = Math.min(items.length - 1, Math.ceil(pos) + 2);
+    for (const [i, n] of nodes) {
+      if (i < lo || i > hi) {
+        n.remove();
+        nodes.delete(i);
+      }
+    }
+    const centered = Math.round(pos);
+    for (let i = lo; i <= hi; i++) {
+      const n = nodeFor(i);
+      n.style.transform = `translate3d(0, ${top + (i - pos) * H}px, 0)`;
+      n.classList.toggle('selected', i === centered);
+      n.classList.toggle('above', i < centered);
+      n.classList.toggle('below', i > centered);
+      n.setAttribute('aria-selected', i === centered ? 'true' : 'false');
+    }
+    if (items.length) el.setAttribute('aria-activedescendant', `${el.id}-opt-${centered}`);
+    if (wheelEl) {
+      const p = TUNING.ridgePeriod;
+      const off = (((-pos * H * 0.5) % p) + p) % p;
+      wheelEl.firstElementChild.style.transform = `translate3d(0, ${off - p}px, 0)`;
+    }
+  }
+
+  const clamp = (i) => Math.max(0, Math.min(items.length - 1, i));
+
+  // Move from `from` by `steps` (signed), passing over skipped items.
+  function stepTarget(from, steps) {
+    if (!steps) return from;
+    const dir = Math.sign(steps);
+    let left = Math.abs(steps);
+    let i = from;
+    let lastGood = from;
+    while (left > 0) {
+      i += dir;
+      if (i < 0 || i >= items.length) break;
+      if (!isSkipped(i)) {
+        lastGood = i;
+        left--;
+      }
+    }
+    return lastGood;
+  }
+
+  function resist(value, min, max) {
+    if (value < min) return min - Math.min(0.5, (min - value) * 0.3);
+    if (value > max) return max + Math.min(0.5, (value - max) * 0.3);
+    return value;
+  }
+
+  function animateTo(target, reason) {
+    cancelAnimationFrame(anim);
+    const from = pos;
+    const dist = Math.abs(target - from);
+    const dur = 160 + 70 * Math.min(3, dist);
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      pos = from + (target - from) * e;
+      draw();
+      if (k < 1) {
+        anim = requestAnimationFrame(tick);
+        return;
+      }
+      pos = target;
+      draw();
+      if (target !== index) {
+        index = target;
+        onChange(index, items[index], reason);
+      }
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  function step(delta, reason = 'step') {
+    animateTo(stepTarget(index, delta), reason);
+  }
+
+  function onDown(ev) {
+    if (!items.length) return;
+    if (ev.button !== undefined && ev.button !== 0) return;
+    cancelAnimationFrame(anim);
+    pos = index;
+    measure();
+    draw();
+    drag = {
+      id: ev.pointerId,
+      src: ev.currentTarget,
+      startY: ev.clientY,
+      maxMove: 0,
+      samples: [{ t: performance.now(), y: ev.clientY }],
+    };
+    ev.currentTarget.setPointerCapture(ev.pointerId);
+    ev.preventDefault();
+  }
+
+  function onMove(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const dy = ev.clientY - drag.startY;
+    drag.maxMove = Math.max(drag.maxMove, Math.abs(dy));
+    const now = performance.now();
+    drag.samples.push({ t: now, y: ev.clientY });
+    while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
+    if (drag.maxMove < TUNING.tapSlop) return;
+    const raw = index - dy / H;
+    pos = resist(raw, Math.max(0, index - 1), Math.min(items.length - 1, index + 1));
+    draw();
+    ev.preventDefault();
+  }
+
+  function onUp(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    const now = performance.now();
+
+    if (d.maxMove < TUNING.tapSlop) {
+      pos = index;
+      draw();
+      if (d.src !== el) return; // taps on the wheel do nothing
+      if (now - lastTap < TUNING.tapLockMs) return;
+      lastTap = now;
+      const y = ev.clientY - el.getBoundingClientRect().top;
+      const top = (winH - H) / 2;
+      if (y < top) step(-1, 'tap');
+      else if (y > top + H) step(1, 'tap');
+      else onSelect(index, items[index]);
+      return;
+    }
+
+    const a = d.samples[0];
+    const b = d.samples[d.samples.length - 1];
+    const v = b.t > a.t ? -(b.y - a.y) / (b.t - a.t) : 0; // px/ms, + = finger moving up
+    const speed = Math.abs(v);
+    const disp = pos - index;
+    let steps = 0;
+    if (speed >= TUNING.flick3) steps = 3;
+    else if (speed >= TUNING.flick2) steps = 2;
+    else if (Math.abs(disp) >= TUNING.dragThreshold) steps = 1;
+    const dir = Math.sign(steps >= 2 ? v : disp);
+    if (steps >= 2 && Math.sign(disp) !== 0 && Math.sign(disp) !== dir) steps = 0;
+    animateTo(stepTarget(index, dir * steps), steps >= 2 ? 'flick' : 'drag');
+  }
+
+  function onCancel(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    drag = null;
+    animateTo(index, 'cancel');
+  }
+
+  for (const target of [el, wheelEl].filter(Boolean)) {
+    target.addEventListener('pointerdown', onDown, sig);
+    target.addEventListener('pointermove', onMove, sig);
+    target.addEventListener('pointerup', onUp, sig);
+    target.addEventListener('pointercancel', onCancel, sig);
+    // Never let a drag here scroll the page.
+    target.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false, signal: ac.signal });
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') { step(-1, 'key'); e.preventDefault(); }
+    if (e.key === 'ArrowDown') { step(1, 'key'); e.preventDefault(); }
+    if (e.key === 'Enter' || e.key === ' ') { onSelect(index, items[index]); e.preventDefault(); }
+  }, sig);
+
+  const ro = new ResizeObserver(() => { measure(); draw(); });
+  ro.observe(el);
+
+  function clearNodes() {
+    for (const n of nodes.values()) n.remove();
+    nodes.clear();
+  }
+
+  return {
+    get index() { return index; },
+    get items() { return items; },
+    // Replace the list and center `at`, without calling onChange.
+    setItems(list, at = 0) {
+      cancelAnimationFrame(anim);
+      items = list;
+      index = pos = items.length ? clamp(at) : 0;
+      clearNodes();
+      measure();
+      draw();
+    },
+    // Center `i` without calling onChange. animate: slide there.
+    set(i, animate = false) {
+      i = clamp(i);
+      if (animate) {
+        cancelAnimationFrame(anim);
+        const from = pos;
+        const t0 = performance.now();
+        const dur = 220;
+        index = i;
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          pos = from + (i - from) * (1 - Math.pow(1 - k, 3));
+          draw();
+          if (k < 1) anim = requestAnimationFrame(tick);
+        };
+        anim = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(anim);
+        index = pos = i;
+        draw();
+      }
+    },
+    // Re-render visible items (after progress changes).
+    refresh() {
+      for (const [i, n] of nodes) {
+        n.textContent = '';
+        n.className = 'dial-item';
+        render(n, items[i], i);
+      }
+      draw();
+    },
+    step,
+    destroy() { ro.disconnect(); ac.abort(); cancelAnimationFrame(anim); clearNodes(); },
+  };
+}
+
+function defaultRender(n, item) {
+  const t = document.createElement('div');
+  t.className = 'dial-title';
+  t.textContent = item.title;
+  n.appendChild(t);
+  if (item.sub) {
+    const s = document.createElement('div');
+    s.className = 'dial-sub';
+    s.textContent = item.sub;
+    n.appendChild(s);
+  }
+}

@@ -1,0 +1,491 @@
+// Old Time Radio: Home (show, year and episode dials) and Player.
+
+import { createDial } from './dial.js';
+import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './catalog.js';
+import { episodeKey, progressForShow, getState, setState, persist } from './db.js';
+import { createPlayer } from './player.js';
+
+const $ = (id) => document.getElementById(id);
+const REPEAT_TAP_MS = 600;
+const RETURN_NEEDLE_S = 20; // seconds of playback the "return" needle stays
+const SETTINGS_HOLD_MS = 3000;
+
+// ------------------------------------------------------------------ state
+
+const app = {
+  catalog: null, // shows.json
+  favorites: [], // show objects in Home order
+  showIndex: 0,
+  episodes: [], // of the selected show
+  groups: [], // year (or number range) groups of the selected show
+  progress: new Map(), // showId -> Map(episodeKey -> record)
+  lastEpisode: {}, // showId -> episodeKey
+  token: 0, // guards against out-of-order show loads
+};
+
+const currentShow = () => app.favorites[app.showIndex];
+const showProgress = (id) => {
+  if (!app.progress.has(id)) app.progress.set(id, new Map());
+  return app.progress.get(id);
+};
+const recOf = (ep, showId = currentShow().id) => showProgress(showId).get(episodeKey(ep)) || null;
+const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
+const isPartly = (ep) => { const r = recOf(ep); return !!(r && !r.played && r.pos > 5); };
+
+// ------------------------------------------------------------------ player
+
+const player = createPlayer({
+  audio: $('audio'),
+  onState: renderPlayerState,
+  onProgress: (rec, important) => {
+    showProgress(rec.show).set(rec.key, rec);
+    if (important && currentShow() && rec.show === currentShow().id) {
+      epDial.refresh();
+      yearDial.refresh();
+    }
+  },
+});
+
+// ------------------------------------------------------------------ dials
+
+const showDial = createDial($('dial-show'), $('wheel-show'), {
+  onChange: (i) => selectShow(i, true),
+});
+
+const yearDial = createDial($('dial-year'), $('wheel-year'), {
+  render: (n, g) => {
+    const t = document.createElement('div');
+    t.className = 'dial-title';
+    t.textContent = g.title;
+    if (groupDone(g)) {
+      n.classList.add('done');
+      t.appendChild(checkMark());
+    }
+    n.appendChild(t);
+  },
+  isSkipped: (i) => groupDone(app.groups[i]),
+  onChange: (i) => {
+    const g = app.groups[i];
+    epDial.set(resumeIndexIn(g.start, g.end), true);
+    renderHomePlay();
+  },
+});
+
+const epDial = createDial($('dial-ep'), $('wheel-ep'), {
+  render: (n, ep) => {
+    const t = document.createElement('div');
+    t.className = 'dial-title';
+    t.textContent = ep.title;
+    n.appendChild(t);
+    const s = document.createElement('div');
+    s.className = 'dial-sub';
+    s.textContent = formatDate(ep.date);
+    const r = recOf(ep);
+    if (r && r.played) {
+      n.classList.add('played');
+      s.prepend(checkMark());
+      n.setAttribute('aria-label', `${ep.title}, played`);
+    } else if (r && r.pos > 5) {
+      const d = r.dur || ep.duration || 0;
+      const pct = d ? Math.min(100, Math.round((100 * r.pos) / d)) : 0;
+      n.classList.add('partial');
+      n.style.setProperty('--heard-pct', `${pct}%`);
+    }
+    n.appendChild(s);
+  },
+  onChange: (i) => {
+    yearDial.set(groupIndexOf(i), true);
+    renderHomePlay();
+  },
+  onSelect: () => playCentered(),
+});
+
+function checkMark() {
+  const c = document.createElement('span');
+  c.className = 'check';
+  c.textContent = '✓';
+  c.setAttribute('aria-hidden', 'true');
+  return c;
+}
+
+function groupDone(g) {
+  if (!g) return false;
+  for (let i = g.start; i <= g.end; i++) if (!isPlayed(app.episodes[i])) return false;
+  return true;
+}
+
+function groupIndexOf(epIndex) {
+  return Math.max(0, app.groups.findIndex((g) => epIndex >= g.start && epIndex <= g.end));
+}
+
+/** Episode in progress in start..end, else first unplayed, else start. */
+function resumeIndexIn(start, end) {
+  let best = -1;
+  let bestT = -1;
+  for (let i = start; i <= end; i++) {
+    const r = recOf(app.episodes[i]);
+    if (r && !r.played && r.pos > 5 && r.t > bestT) { best = i; bestT = r.t; }
+  }
+  if (best >= 0) return best;
+  for (let i = start; i <= end; i++) if (!isPlayed(app.episodes[i])) return i;
+  return start;
+}
+
+/** Where a show opens: its last episode if unfinished, else the next unplayed one. */
+function resumeIndexForShow(showId) {
+  const eps = app.episodes;
+  const lastKey = app.lastEpisode[showId];
+  const last = lastKey ? eps.findIndex((e) => episodeKey(e) === lastKey) : -1;
+  if (last >= 0) {
+    if (!isPlayed(eps[last])) return last;
+    for (let i = last + 1; i < eps.length; i++) if (!isPlayed(eps[i])) return i;
+  }
+  return resumeIndexIn(0, eps.length - 1);
+}
+
+async function selectShow(i, byUser) {
+  app.showIndex = i;
+  const show = currentShow();
+  const token = ++app.token;
+  if (byUser) setState('lastShow', show.id);
+  epDial.setItems([]);
+  yearDial.setItems([]);
+  setDialMessage('dial-ep', 'Loading…');
+  try {
+    const [eps, prog] = await Promise.all([loadEpisodes(show.id), progressForShow(show.id)]);
+    if (token !== app.token) return;
+    // Keep records the player has in memory (newer than the database).
+    const mem = showProgress(show.id);
+    for (const [k, r] of prog) if (!mem.has(k) || mem.get(k).t < r.t) mem.set(k, r);
+    app.episodes = eps;
+    app.groups = groupEpisodes(eps, show.groupBy);
+    setDialMessage('dial-ep', '');
+    const at = resumeIndexForShow(show.id);
+    epDial.setItems(eps, at);
+    yearDial.setItems(app.groups, groupIndexOf(at));
+  } catch (e) {
+    if (token !== app.token) return;
+    setDialMessage('dial-ep', 'This show will not load. Check the internet.');
+  }
+  renderHomePlay();
+}
+
+function setDialMessage(id, text) {
+  const el = $(id);
+  let m = el.querySelector('.dial-empty');
+  if (!text) { if (m) m.remove(); return; }
+  if (!m) { m = document.createElement('div'); m.className = 'dial-empty'; el.appendChild(m); }
+  m.textContent = text;
+}
+
+// ------------------------------------------------------------------ actions
+
+function centeredEpisode() {
+  return app.episodes[epDial.index] || null;
+}
+
+function isCurrent(ep) {
+  return ep && player.episode && episodeKey(ep) === episodeKey(player.episode);
+}
+
+/** Play the centered episode, or pause/resume it if it is the one loaded. */
+function playCentered() {
+  const ep = centeredEpisode();
+  if (!ep) return;
+  if (isCurrent(ep)) {
+    if (player.status === 'finished') { playNext(); return; }
+    player.toggle();
+    if (player.status !== 'paused') showScreen('player');
+    return;
+  }
+  startEpisode(ep, currentShow());
+}
+
+function startEpisode(ep, show) {
+  player.play(ep, { id: show.id, name: show.name }, recOf(ep, show.id));
+  app.lastEpisode[show.id] = episodeKey(ep);
+  setState('lastEpisode', app.lastEpisode);
+  setState('lastShow', show.id);
+  clearReturnNeedle();
+  showScreen('player');
+}
+
+/** After an episode finishes: Play starts the next one. */
+function playNext() {
+  const ep = player.episode;
+  if (!ep || !currentShow()) return;
+  const show = app.favorites.find((s) => s.id === player.show.id) || currentShow();
+  const i = app.episodes.findIndex((e) => episodeKey(e) === episodeKey(ep));
+  const next = i >= 0 ? app.episodes[i + 1] : null;
+  if (!next) return;
+  if (show.id === currentShow().id) {
+    epDial.set(i + 1);
+    yearDial.set(groupIndexOf(i + 1));
+  }
+  startEpisode(next, show);
+}
+
+function playerPlayPressed() {
+  if (player.status === 'finished') playNext();
+  else player.toggle();
+}
+
+// ------------------------------------------------------------------ screens
+
+function showScreen(name) {
+  for (const id of ['home', 'player', 'settings']) $(id).hidden = id !== name;
+  if (name === 'home' && player.episode && currentShow() && player.show.id === currentShow().id) {
+    // Keep the dials on what is playing.
+    const i = app.episodes.findIndex((e) => episodeKey(e) === episodeKey(player.episode));
+    if (i >= 0) {
+      epDial.set(i);
+      yearDial.set(groupIndexOf(i));
+    }
+  }
+  if (name === 'home') {
+    epDial.refresh();
+    yearDial.refresh();
+    renderHomePlay();
+  }
+  if (name === 'player') drawScale();
+}
+
+function setIcon(btn, icon, label) {
+  btn.querySelector('use').setAttribute('href', `#i-${icon}`);
+  btn.setAttribute('aria-label', label);
+}
+
+function renderHomePlay() {
+  const ep = centeredEpisode();
+  const playing = isCurrent(ep) && (player.status === 'playing' || player.status === 'loading');
+  setIcon($('home-play'), playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
+  $('home-play').disabled = !ep;
+}
+
+let lastScaleDuration = 0;
+
+function renderPlayerState(s) {
+  renderHomePlay();
+  if (!s.ep) return;
+  $('p-show').textContent = s.show ? s.show.name : '';
+  $('p-title').textContent = s.ep.title;
+  $('p-date').textContent = formatDate(s.ep.date);
+
+  const playing = s.status === 'playing' || s.status === 'loading';
+  setIcon($('p-play'), playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
+
+  const statusText = {
+    loading: 'Loading…',
+    playing: '',
+    paused: 'Paused',
+    finished: 'Finished',
+    idle: '',
+    error: '',
+  }[s.status];
+  $('p-status').textContent = statusText;
+  $('p-status').hidden = s.status === 'error';
+
+  const err = $('p-error');
+  err.hidden = s.status !== 'error';
+  if (s.status === 'error') {
+    if (s.error === 'offline') {
+      $('p-error-text').textContent = 'No internet. Choose a program with the saved mark.';
+      $('p-error-btn').textContent = 'Episodes';
+      $('p-error-btn').dataset.action = 'home';
+    } else {
+      $('p-error-text').textContent = 'This program will not load right now.';
+      $('p-error-btn').textContent = 'Try again';
+      $('p-error-btn').dataset.action = 'retry';
+    }
+  }
+
+  if (s.duration && s.duration !== lastScaleDuration) drawScale();
+  trackReturnNeedle(s);
+  if (!scrub) placeNeedle(player.currentTime());
+  $('t-elapsed').textContent = formatTime(player.currentTime());
+  $('t-left').textContent = `${formatTime(Math.max(0, (s.duration || 0) - player.currentTime()))} left`;
+}
+
+// ------------------------------------------------------------------ tuning scale
+
+const tuner = $('tuner');
+const scaleEl = $('scale');
+const needle = $('needle');
+const ghost = $('ghost');
+const readout = $('readout');
+const NEEDLE_GRAB_PX = 32;
+let scrub = null;
+let returnTo = null; // { time, playedSince }
+
+function scaleBox() {
+  const r = scaleEl.getBoundingClientRect();
+  return { left: r.left, width: r.width, offset: r.left - tuner.getBoundingClientRect().left };
+}
+
+function drawScale() {
+  const d = player.duration();
+  lastScaleDuration = d;
+  scaleEl.textContent = '';
+  if (!d) return;
+  const mins = d / 60;
+  const labelEvery = mins > 45 ? 10 : 5;
+  for (let m = 0; m <= mins; m++) {
+    const x = (100 * m * 60) / d;
+    const t = document.createElement('div');
+    t.className = m % labelEvery === 0 ? 'tick major' : 'tick';
+    t.style.left = `${x}%`;
+    scaleEl.appendChild(t);
+    if (m % labelEvery === 0 && m > 0 && (mins - m) > 2) {
+      const l = document.createElement('div');
+      l.className = 'tick-label';
+      l.style.left = `${x}%`;
+      l.textContent = String(m);
+      scaleEl.appendChild(l);
+    }
+  }
+  placeNeedle(player.currentTime());
+}
+
+function xForTime(t) {
+  const d = player.duration();
+  const b = scaleBox();
+  return b.offset + (d ? (Math.max(0, Math.min(d, t)) / d) * b.width : 0);
+}
+
+function timeForClientX(x) {
+  const d = player.duration();
+  const b = scaleBox();
+  return d ? Math.max(0, Math.min(1, (x - b.left) / b.width)) * d : 0;
+}
+
+function placeNeedle(t) {
+  needle.style.left = `${xForTime(t)}px`;
+  if (returnTo) ghost.style.left = `${xForTime(returnTo.time)}px`;
+}
+
+function clearReturnNeedle() {
+  returnTo = null;
+  ghost.hidden = true;
+}
+
+let lastTrackT = null;
+function trackReturnNeedle(s) {
+  const t = player.currentTime();
+  if (returnTo && s.status === 'playing' && lastTrackT != null) {
+    const dt = t - lastTrackT;
+    if (dt > 0 && dt < 2) returnTo.playedSince += dt;
+    if (returnTo.playedSince >= RETURN_NEEDLE_S) clearReturnNeedle();
+  }
+  lastTrackT = t;
+}
+
+tuner.addEventListener('pointerdown', (ev) => {
+  if (!player.episode || !player.duration()) return;
+  const x = ev.clientX - tuner.getBoundingClientRect().left;
+  const nearNeedle = Math.abs(x - xForTime(player.currentTime())) <= NEEDLE_GRAB_PX;
+  const nearGhost = returnTo && Math.abs(x - xForTime(returnTo.time)) <= 28;
+  if (!nearNeedle && !nearGhost) return;
+  scrub = { id: ev.pointerId, startX: ev.clientX, moved: false, nearNeedle, nearGhost, from: player.currentTime() };
+  tuner.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+tuner.addEventListener('pointermove', (ev) => {
+  if (!scrub || ev.pointerId !== scrub.id) return;
+  if (!scrub.moved && Math.abs(ev.clientX - scrub.startX) < 10) return;
+  if (!scrub.nearNeedle) return; // only the live needle drags
+  scrub.moved = true;
+  const t = timeForClientX(ev.clientX);
+  scrub.t = t;
+  needle.style.left = `${xForTime(t)}px`;
+  readout.hidden = false;
+  readout.textContent = formatTime(t);
+  readout.style.left = `${Math.max(70, Math.min(tuner.clientWidth - 70, xForTime(t)))}px`;
+  ev.preventDefault();
+});
+
+function endScrub(ev, cancelled) {
+  if (!scrub || ev.pointerId !== scrub.id) return;
+  const s = scrub;
+  scrub = null;
+  readout.hidden = true;
+  if (cancelled) { placeNeedle(player.currentTime()); return; }
+  if (!s.moved) {
+    if (s.nearGhost) {
+      // Tap on the faint needle: go back to where the listener was.
+      player.seekTo(returnTo.time);
+      clearReturnNeedle();
+      placeNeedle(player.currentTime());
+    }
+    return;
+  }
+  returnTo = { time: s.from, playedSince: 0 };
+  ghost.hidden = false;
+  player.seekTo(s.t);
+  placeNeedle(s.t);
+}
+tuner.addEventListener('pointerup', (ev) => endScrub(ev, false));
+tuner.addEventListener('pointercancel', (ev) => endScrub(ev, true));
+tuner.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+
+// ------------------------------------------------------------------ keys
+
+/** Click handler that ignores repeat taps on the same control within 600 ms. */
+function onKey(el, fn) {
+  let last = -Infinity;
+  el.addEventListener('click', (e) => {
+    const now = performance.now();
+    if (now - last < REPEAT_TAP_MS) return;
+    last = now;
+    fn(e);
+  });
+}
+
+onKey($('home-play'), playCentered);
+onKey($('p-play'), playerPlayPressed);
+onKey($('p-back'), () => player.seekBy(-30));
+onKey($('p-fwd'), () => player.seekBy(30));
+onKey($('p-home'), () => showScreen('home'));
+onKey($('s-done'), () => showScreen('home'));
+onKey($('p-error-btn'), (e) => {
+  if (e.currentTarget.dataset.action === 'home') showScreen('home');
+  else if (player.episode) player.play(player.episode, player.show, player.record);
+});
+
+// Gear: opens Settings only after a 3-second press. A short tap does nothing.
+(function gear() {
+  const g = $('gear');
+  let timer = 0;
+  const stop = () => { clearTimeout(timer); g.classList.remove('holding', 'pressed'); };
+  g.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    g.classList.add('holding', 'pressed');
+    timer = setTimeout(() => { stop(); showScreen('settings'); }, SETTINGS_HOLD_MS);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) g.addEventListener(ev, stop);
+  g.addEventListener('contextmenu', (e) => e.preventDefault());
+})();
+
+window.addEventListener('resize', () => { if (!$('player').hidden) drawScale(); });
+
+// ------------------------------------------------------------------ start
+
+async function start() {
+  persist();
+  try {
+    app.catalog = await loadShows();
+  } catch (e) {
+    setDialMessage('dial-show', 'The program list will not load. Check the internet.');
+    return;
+  }
+  const byId = new Map(app.catalog.shows.map((s) => [s.id, s]));
+  const favIds = await getState('favorites', app.catalog.defaultFavorites);
+  app.favorites = favIds.map((id) => byId.get(id)).filter(Boolean);
+  app.lastEpisode = await getState('lastEpisode', {});
+  const lastShow = await getState('lastShow', null);
+  const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
+  showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
+  await selectShow(at, false);
+}
+
+start();

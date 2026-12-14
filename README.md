@@ -2,7 +2,34 @@
 
 A web app for playing old time radio programs from the Internet Archive on an iPhone, designed for an elderly listener. See [`SPEC.md`](SPEC.md).
 
-Status: Phase 0 (iPhone risk tests) done, see [`phase0/README.md`](phase0/README.md). Phase 1 (catalog) done for the 7 default shows. The player itself is Phase 2.
+Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (Home with show, year and episode dials; Player; saved progress) built. Not yet: Settings (Phase 3), offline saving and opening with no connection (Phase 4).
+
+## Files
+
+| Path | What |
+|---|---|
+| `index.html`, `css/app.css`, `js/` | The app. No build step: plain HTML, CSS and JavaScript modules. |
+| `catalog/` | Static show and episode lists (see below). |
+| `tools/` | The catalog script and its tests. |
+| `phase0/` | The Phase 0 test page. Not part of the app. |
+
+## Put it online (GitHub Pages)
+
+1. On github.com open the repository, then **Settings > Pages**.
+2. **Source:** "Deploy from a branch". Pick the branch and `/ (root)`. Save.
+3. After a minute or two the app is at `https://<user>.github.io/<repo>/`.
+
+## Move to another server
+
+Copy the whole folder to any static web server that serves HTTPS. Every link in the app is relative, so it works in any folder. Nothing on the server runs code.
+
+## Install on the iPhone
+
+Install first, then set up inside the installed app: data set up in Safari does not carry over.
+
+1. Open the app's address in Safari.
+2. Tap Share, then **Add to Home Screen**, then **Add**.
+3. Open **Radio** from the Home Screen.
 
 ## Rebuild the catalog
 
