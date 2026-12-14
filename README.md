@@ -27,7 +27,7 @@ It writes nothing if any identifier fails or has no MP3 files.
 ### Inputs you edit
 
 - `catalog/sources.json`: the shows, their genre, the names to strip from filenames, the sort order (`date`, or `number` when air dates are missing), patterns for files that are not episodes, and the archive.org identifiers. Add an identifier only after checking the item on archive.org.
-- `catalog/overrides.json`: corrections, keyed by `"<identifier>/<filename>"`. Fields: `title`, `date` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), `number`, `exclude: true`. They survive rebuilds, and any entry marks that file as reviewed so it leaves `review.csv`.
+- `catalog/overrides.json`: corrections, keyed by `"<identifier>/<filename>"`. Fields: `title`, `date` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), `number`, `exclude: true`, `reviewed: true` (accept as built), `note` (why; ignored by the script). They survive rebuilds, and any entry marks that file as reviewed so it leaves `review.csv`.
 
 Workflow: run the script, read `review.csv`, add overrides, run again, commit `catalog/`.
 

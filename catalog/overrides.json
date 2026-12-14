@@ -1,5 +1,5 @@
 {
-  "_about": "Hand corrections, kept when tools/build-catalog runs again. Key: \"<identifier>/<filename>\". Fields: title, date (YYYY-MM-DD, YYYY-MM or YYYY), number, exclude (true to drop the file). Any entry here also marks the episode as reviewed.",
+  "_about": "Hand corrections, kept when tools/build-catalog runs again. Key: \"<identifier>/<filename>\". Fields: title, date (YYYY-MM-DD, YYYY-MM or YYYY), number, exclude (true to drop the file), reviewed (true to accept the file as built), note (why; ignored by the script). Any entry marks the file as reviewed.",
   "OTRR_LoneRanger_Singles/TheLoneRanger56-05-023376IOU.mp3": {
     "title": "I.O.U."
   },
@@ -14,5 +14,101 @@
   },
   "Superman_page01/39xxxx_0000_The_Origin_of_-_Audition_Pt_02.mp3": {
     "title": "The Origin of Superman (audition), Part 2"
+  },
+  "OTRR_Gunsmoke_Singles/Gunsmoke 52-09-26 (xxx) The Railroad (pre-cut, not final version).mp3": {
+    "title": "The Railroad (early version)",
+    "note": "Only copy in the item; labelled pre-cut."
+  },
+  "OTRR_Gunsmoke_Singles/Gunsmoke 57-03-17 (258) Spring Freshet (more complete).mp3": {
+    "title": "Spring Freshet",
+    "note": "Kept the more complete copy; recording note removed."
+  },
+  "OTRR_Gunsmoke_Singles/Gunsmoke 54-04-17 (104) What the Whiskey Drummer Heard.mp3": {
+    "reviewed": true,
+    "note": "Filename spelling kept; tag says Whisky. Unverified."
+  },
+  "OTRR_Gunsmoke_Singles/Gunsmoke 60-07-24 (433) The Imposter.mp3": {
+    "reviewed": true,
+    "note": "Filename spelling kept; tag says Impostor. Unverified."
+  },
+  "OTRR_Gunsmoke_Singles/Gunsmoke 60-09-04 (439) The Peace Officer.mp3": {
+    "reviewed": true,
+    "note": "Tag 'Officier' is a typo."
+  },
+  "OTRR_LoneRanger_Singles/TheLoneRanger41-04-100000TributeToEarlGrazer.mp3": {
+    "exclude": true,
+    "note": "2 min 50 s tribute, not an episode."
+  },
+  "OTRR_Philip_Marlowe_Singles/Philip_Marlowe_49-09-10_ep049_The_Rustin_Hickory.mp3": {
+    "reviewed": true,
+    "note": "Filename kept; tag says Rushton Hickory. Unverified."
+  },
+  "OTRR_Philip_Marlowe_Singles/Philip_Marlowe_49-10-01_ep052_The_Tale_of_the_Mermaid.mp3": {
+    "reviewed": true,
+    "note": "Filename kept; tag says Tail. Unverified."
+  },
+  "OTRR_Philip_Marlowe_Singles/Philip_Marlowe_50-06-21_ep089_The_Gold_Cobra.mp3": {
+    "reviewed": true,
+    "note": "Filename kept; tag says Golden Cobra. Unverified."
+  },
+  "OTRR_Philip_Marlowe_Singles/Philip_Marlowe_51-07-07_ep104_A_Seaside_Sabbatical.mp3": {
+    "reviewed": true,
+    "note": "Filename kept; tag says The Seaside Sabbatical. Unverified."
+  },
+  "Superman_page15/491231_0070_Mystery_Of_The_Little_Men_Repeat.mp3": {
+    "title": "The Mystery of the Little Men",
+    "note": "Repeat broadcast; the original is not in the items."
+  },
+  "Superman_page15/501123_0123_The_Story_Of_Marina_Baum_Repeat.mp3": {
+    "title": "The Story of Marina Baum",
+    "note": "Repeat broadcast; the original is not in the items."
+  },
+  "Superman_page02/401009_0104_The_Yellow_Mask_and_the_Five_Million_Dollar_Jewel_Robbery_Pt_02.mp3": {
+    "reviewed": true,
+    "note": "Fits the serial's dates and numbers; tag (Fred Allen interview) looks wrong. Unverified."
+  },
+  "OTRR_Abbott_Costello_Singles/AbbottAndCostelloKidsShow48-01-10Guest-ArthurLake.mp3": {
+    "reviewed": true,
+    "note": "Abbott and Costello Children's Show; label kept."
+  },
+  "OTRR_Abbott_Costello_Singles/AbbottAndCostelloKidsShow48-01-31Guest-NormaJeanNilsson.mp3": {
+    "reviewed": true,
+    "note": "Abbott and Costello Children's Show; label kept."
+  },
+  "OTRR_Abbott_Costello_Singles/AbbottAndCostelloKidsShow48-09-11Guest-RedRyder.mp3": {
+    "reviewed": true,
+    "note": "Abbott and Costello Children's Show; label kept."
+  },
+  "OTRR_Abbott_Costello_Singles/AbbottAndCostelloKidsShow48-12-11Guest-LarryStevens.mp3": {
+    "reviewed": true,
+    "note": "Abbott and Costello Children's Show; label kept."
+  },
+  "OTRR_Abbott_Costello_Singles/AbbottAndCostelloKidsShow48-12-18Guest-LillianRoth.mp3": {
+    "reviewed": true,
+    "note": "Abbott and Costello Children's Show; label kept."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_50-10-02_epxxx_First_Snow.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_54-08-04_epxxx_The_End_Of_The_Rope.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_57-11-06_epxxx_The_Outsider.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_59-01-21_epxxx_Charlies_Nightmare.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_61-10-25_epxxx_The_White_Buffalo.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_xx-xx-xx_epxxx_Spirits_And_Spirit.mp3": {
+    "reviewed": true,
+    "note": "No number in the source; listed after the numbered episodes."
   }
 }
