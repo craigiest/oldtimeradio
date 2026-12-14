@@ -114,7 +114,7 @@
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
   </svg>
 
-  <div id="build">test build 4</div>
+  <div id="build">test build 5</div>
   <pre id="debug" hidden></pre>
   <script>
     // Temporary while testing on phones: show errors on screen, including
@@ -139,6 +139,27 @@
         }
       }, 10000);
       window.__showDebug = show;
+      // When the app's code fails to load, try each file on its own and
+      // report what Safari says about it.
+      window.__moduleFailed = function () {
+        show('Error: js/app.js or a file it uses did not load');
+        var files = ['db.js', 'catalog.js', 'dial.js', 'player.js', 'app.js'];
+        files.reduce(function (p, f) {
+          return p.then(function () {
+            return fetch('js/' + f + '?check=' + Date.now(), { cache: 'no-store' })
+              .then(function (r) {
+                return r.text().then(function (t) {
+                  show(f + ': HTTP ' + r.status + ' ' + (r.headers.get('content-type') || '?') +
+                    ' ' + t.length + ' chars');
+                });
+              })
+              .catch(function (e) { show(f + ': fetch failed ' + e.message); })
+              .then(function () { return import('./js/' + f); })
+              .then(function () { show(f + ': runs'); },
+                function (e) { show(f + ': ' + (e && e.name) + ': ' + (e && e.message)); });
+          });
+        }, Promise.resolve());
+      };
       // Test build: always report what the dials look like after 6 seconds.
       setTimeout(function () {
         var out = ['Stages: ' + (window.__stages || []).join(' > ')];
@@ -169,7 +190,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js" onerror="window.__showDebug('Error: js/app.js or a file it uses did not load')"></script>
+  <script type="module" src="js/app.js" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>
