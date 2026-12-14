@@ -430,27 +430,33 @@ function onKey(el, fn) {
 onKey($('k-play'), playPressed);
 onKey($('k-back'), () => player.seekBy(-30));
 onKey($('k-fwd'), () => player.seekBy(30));
-onKey($('k-done'), () => flip(false));
 
 // ------------------------------------------------------------------ turning the radio around
 
-// A deliberate swipe across the speaker grille turns the radio around to
-// Settings on its back; a swipe across the back's vents (or Done) turns it back.
+// A deliberate swipe across the speaker grille turns the radio around, in the
+// direction of the swipe, to Settings on its back. A swipe anywhere on the
+// back turns it around again.
 const SWIPE_FRACTION = 0.5; // of the area's width
 const SWIPE_MAX_MS = 1200;
+let turn = 0; // degrees; a multiple of 180 (even multiple = front showing)
 
-function flip(toBack) {
-  $('flipper').classList.toggle('flipped', toBack);
-  $('front').inert = toBack;
-  $('back').inert = !toBack;
-  $('front').setAttribute('aria-hidden', toBack ? 'true' : 'false');
-  $('back').setAttribute('aria-hidden', toBack ? 'false' : 'true');
-  $('k-done').tabIndex = toBack ? 0 : -1;
+const showingBack = () => Math.abs(turn / 180) % 2 === 1;
+
+function flip(dir) {
+  turn += dir * 180;
+  const back = showingBack();
+  $('flipper').style.transform = `rotateY(${turn}deg)`;
+  $('flipper').classList.toggle('flipped', back);
+  $('front').inert = back;
+  $('back').inert = !back;
+  $('front').setAttribute('aria-hidden', back ? 'true' : 'false');
+  $('back').setAttribute('aria-hidden', back ? 'false' : 'true');
 }
 
-function swipeArea(el, onSwipe) {
+function swipeArea(el, enabled) {
   let s = null;
   el.addEventListener('pointerdown', (e) => {
+    if (!enabled()) return;
     s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
     el.setPointerCapture(e.pointerId);
   });
@@ -460,14 +466,16 @@ function swipeArea(el, onSwipe) {
     const dy = e.clientY - s.y;
     const fast = performance.now() - s.t <= SWIPE_MAX_MS;
     s = null;
-    if (fast && Math.abs(dx) >= el.clientWidth * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6) onSwipe();
+    if (fast && Math.abs(dx) >= el.clientWidth * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6) {
+      flip(Math.sign(dx)); // right swipe turns it to the right
+    }
   });
   el.addEventListener('pointercancel', () => { s = null; });
   el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 }
-swipeArea($('grille-front'), () => flip(true));
-swipeArea($('vents'), () => flip(false));
-flip(false);
+swipeArea($('grille-front'), () => !showingBack());
+swipeArea($('backboard'), () => showingBack());
+$('back').inert = true;
 
 window.addEventListener('resize', () => { scaleKey = ''; render(); });
 

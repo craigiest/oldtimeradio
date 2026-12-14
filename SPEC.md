@@ -74,12 +74,11 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Scrubbing works while paused and does not start or stop audio.
 
 ### 3.4 Settings (the back of the radio)
-A swipe across at least half the width of the speaker grille turns the radio around (a 3D flip; no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe across the vents, or the Done key, turns it back. Audio keeps playing.
+A swipe across at least half the width of the speaker grille turns the radio around (a 3D flip; no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. It turns in the direction of the swipe. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe anywhere on the back turns it around again, also in the swipe's direction. There is no Done button. Audio keeps playing.
 - **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set the show dial's order.
 - **Offline:** on/off, storage used, "Delete saved programs".
 - **Move to a new phone:** "Export" and "Import" (section 6).
 - **Reset a show's progress**, with a confirmation.
-- A large "Done" key turns the radio back around.
 
 ## 4. Playback behavior
 - When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.

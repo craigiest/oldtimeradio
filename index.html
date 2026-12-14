@@ -11,18 +11,18 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=8">
+  <link rel="stylesheet" href="css/app.css?v=9">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=8",
-      "./js/dial.js": "./js/dial.js?v=8",
-      "./js/db.js": "./js/db.js?v=8",
-      "./js/programs.js": "./js/programs.js?v=8",
-      "./js/player.js": "./js/player.js?v=8"
+      "./js/app.js": "./js/app.js?v=9",
+      "./js/dial.js": "./js/dial.js?v=9",
+      "./js/db.js": "./js/db.js?v=9",
+      "./js/programs.js": "./js/programs.js?v=9",
+      "./js/player.js": "./js/player.js?v=9"
     }
   }
   </script>
@@ -80,14 +80,11 @@
 
       <!-- ============ Back: Settings (Phase 3) ============ -->
       <section class="face back" id="back" aria-label="Settings" aria-hidden="true">
-        <div class="backboard">
-          <div class="vents swipe" id="vents" aria-hidden="true"></div>
+        <div class="backboard" id="backboard">
+          <div class="vents" aria-hidden="true"></div>
           <div class="label-card">
             <h1>Settings</h1>
             <p>Favorites, offline saving and moving to a new phone come in the next version.</p>
-          </div>
-          <div class="keybed">
-            <button class="pkey wide" id="k-done" tabindex="-1">Done</button>
           </div>
         </div>
       </section>
@@ -188,7 +185,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=8" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=9" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>
