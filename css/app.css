@@ -144,38 +144,38 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* Shading like the curve of a drum, in neutral black so it reads as
-     shadow on glass rather than the brown faceplate: steep from medium-dark
-     near each edge, then gently to nothing at the center line.
-     Opacity = 0.6 x (1 - t)^3, t = 0 at the edge, 1 at the center,
-     sampled at 13 stops (generated). */
+  /* Shading in neutral black, so it reads as a shadow on glass rather than
+     the brown faceplate. A parabola from the center line: opacity =
+     0.65 x d^2, d = 0 at the center, 1 at the window's edge. The rim is not
+     very dark, but the shade starts building close to the middle, so the
+     items above and below are well obscured. 13 stops (generated). */
   background: linear-gradient(
-    #00000099 0.00%,
-    #00000076 4.17%,
-    #00000059 8.33%,
-    #00000041 12.50%,
-    #0000002d 16.67%,
-    #0000001e 20.83%,
-    #00000013 25.00%,
-    #0000000b 29.17%,
-    #00000006 33.33%,
-    #00000002 37.50%,
-    #00000001 41.67%,
-    #00000000 45.83%,
+    #000000a6 0.00%,
+    #0000008b 4.17%,
+    #00000073 8.33%,
+    #0000005d 12.50%,
+    #0000004a 16.67%,
+    #00000038 20.83%,
+    #00000029 25.00%,
+    #0000001d 29.17%,
+    #00000012 33.33%,
+    #0000000a 37.50%,
+    #00000005 41.67%,
+    #00000001 45.83%,
     #00000000 50.00%,
     #00000000 50.00%,
-    #00000000 54.17%,
-    #00000001 58.33%,
-    #00000002 62.50%,
-    #00000006 66.67%,
-    #0000000b 70.83%,
-    #00000013 75.00%,
-    #0000001e 79.17%,
-    #0000002d 83.33%,
-    #00000041 87.50%,
-    #00000059 91.67%,
-    #00000076 95.83%,
-    #00000099 100.00%);
+    #00000001 54.17%,
+    #00000005 58.33%,
+    #0000000a 62.50%,
+    #00000012 66.67%,
+    #0000001d 70.83%,
+    #00000029 75.00%,
+    #00000038 79.17%,
+    #0000004a 83.33%,
+    #0000005d 87.50%,
+    #00000073 91.67%,
+    #0000008b 95.83%,
+    #000000a6 100.00%);
 }
 .dial-item {
   position: absolute;
