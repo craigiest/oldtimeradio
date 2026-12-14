@@ -72,9 +72,17 @@ if ('serviceWorker' in navigator) {
   );
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     $('#env-sw').textContent = swStatus();
+function renderOnline() {
+  $('#env-online').textContent = navigator.onLine ? 'Connected' : 'Not connected (Airplane mode?)';
+}
+renderOnline();
   });
 }
 $('#env-sw').textContent = swStatus();
+function renderOnline() {
+  $('#env-online').textContent = navigator.onLine ? 'Connected' : 'Not connected (Airplane mode?)';
+}
+renderOnline();
 
 log(`launch: installed=${standalone} online=${navigator.onLine} sw=${swStatus()} visible=${document.visibilityState}`);
 
@@ -132,11 +140,19 @@ function fmt(t) {
 }
 
 function renderStatus() {
-  const state = audio.ended ? 'Finished' : audio.paused ? 'Paused' : 'Playing';
+  // "Playing" only once audio is actually flowing; otherwise "Loading".
+  const state = audio.ended ? 'Finished'
+    : audio.paused ? 'Paused'
+    : audio.readyState < 3 ? 'Loading (no sound yet)'
+    : 'Playing';
   const text = current.source
     ? `${state}: ${current.title} (${current.source}) ${fmt(audio.currentTime)} / ${fmt(audio.duration)}`
     : '';
   document.querySelectorAll('[data-status]').forEach((el) => (el.textContent = text));
+}
+
+function lockStyle() {
+  return localStorage.getItem('p0-lock-style') || 'seek';
 }
 
 function registerMediaSession(why) {
@@ -157,9 +173,30 @@ function registerMediaSession(why) {
   };
   h('play', () => audio.play().catch((e) => log('play() from lock screen rejected: ' + e)));
   h('pause', () => audio.pause());
-  h('seekbackward', () => seekBy(-30));
-  h('seekforward', () => seekBy(30));
-  log(`media session registered (${why})`);
+  const off = (name) => { try { ms.setActionHandler(name, null); } catch (e) { /* ignore */ } };
+  if (lockStyle() === 'track') {
+    // Previous/next-track buttons, used as back/forward 30 seconds.
+    off('seekbackward');
+    off('seekforward');
+    h('previoustrack', () => seekBy(-30));
+    h('nexttrack', () => seekBy(30));
+  } else {
+    off('previoustrack');
+    off('nexttrack');
+    h('seekbackward', () => seekBy(-30));
+    h('seekforward', () => seekBy(30));
+  }
+  // Lets the lock screen progress bar be dragged (scrubbing).
+  try {
+    ms.setActionHandler('seekto', (d) => {
+      log(`lock screen: seekto ${fmt(d.seekTime)}`);
+      audio.currentTime = d.seekTime;
+      updatePositionState();
+    });
+  } catch (e) {
+    log('setActionHandler seekto not supported');
+  }
+  log(`media session registered (${why}, buttons=${lockStyle()})`);
 }
 
 function updatePositionState() {
@@ -224,8 +261,8 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => log('pagehide'));
 window.addEventListener('pageshow', (e) => log(`pageshow persisted=${e.persisted}`));
-window.addEventListener('online', () => log('online'));
-window.addEventListener('offline', () => log('offline'));
+window.addEventListener('online', () => { log('online'); renderOnline(); });
+window.addEventListener('offline', () => { log('offline'); renderOnline(); });
 
 // ---------- Test 1: CORS fetch ----------
 async function test1() {
@@ -327,6 +364,12 @@ function test2PlayB() {
 
 // ---------- Test 3: locked screen ----------
 function test3Play() {
+  if (!navigator.onLine) {
+    out('#t3-out', 'No internet. Turn Airplane mode off, then tap Play episode again.');
+    log('test 3 blocked: offline');
+    return;
+  }
+  out('#t3-out', '');
   load(audioUrl(LONG.file), LONG.title, 'stream');
   play('test 3');
 }
@@ -335,7 +378,11 @@ function test3Play() {
 let playCallsSinceLaunch = 0;
 function test4() {
   const first = playCallsSinceLaunch === 0;
-  load(audioUrl(SHORT.file), SHORT.title, 'stream');
+  if (!blobUrlA) {
+    out('#t4-out', 'Nothing saved yet. Do test 2’s “Save test file” first, then close and reopen the app.');
+    return;
+  }
+  load(blobUrlA, SHORT.title, 'saved copy');
   const sinceLaunch = Math.round((performance.now() - launchT) / 1000);
   const lines = [`First play since launch: ${first}`, `Seconds since launch: ${sinceLaunch}`, `Installed app: ${standalone}`];
   out('#t4-out', lines.join('\n'));
@@ -346,7 +393,7 @@ function test4() {
     out('#t4-out', lines.concat(checks).join('\n'));
     if (s === 5) {
       const advancing = audio.currentTime > 1 && !audio.paused;
-      setResult('t4_auto', `first=${first} installed=${standalone} clockAdvancing=${advancing} ` + checks.join('; '));
+      setResult('t4_auto', `first=${first} installed=${standalone} source=saved clockAdvancing=${advancing} ` + checks.join('; '));
     }
   }, s * 1000);
   [1, 3, 5].forEach(check);
@@ -354,27 +401,24 @@ function test4() {
 }
 
 // ---------- Test 5: the dial ----------
-const SHOWS = [
-  ['Suspense', 'The Hitchhiker'],
-  ['Gunsmoke', 'Ben Thompson (act 1)'],
-  ['Philip Marlowe', 'The Red Wind'],
-  ['The Lone Ranger', 'The Masked Rider of the Plains'],
-  ['Ranger Bill', 'The Mysterious Stranger'],
-  ['Superman', 'The Atom Man'],
-  ['Abbott and Costello', 'Who’s on First'],
-].map(([title, sub]) => ({ title, sub }));
-// Show subtitles above are placeholders for the layout test only.
+const SHOW_NAMES = ['Suspense', 'Gunsmoke', 'Philip Marlowe', 'The Lone Ranger', 'Ranger Bill', 'Superman', 'Abbott and Costello'];
+let sampleEpisodes = null; // { show: [[title, date], ...] }, from sample-episodes.json
 
-// Real Gunsmoke titles from OTRR_Gunsmoke_Singles, for a long-list test.
-const EPISODES = [["Billy the Kid", "April 26, 1952"], ["Ben Thompson (act 1)", "May 3, 1952"], ["Jaliscoe", "May 10, 1952"], ["Ben Slade's Saloon", "May 24, 1952"], ["Carmen", "May 31, 1952"], ["Buffalo Killers", "June 7, 1952"], ["Never Pester Chester", "July 5, 1952"], ["The Boughten Bride", "July 12, 1952"], ["Doc Holiday", "July 19, 1952"], ["Gentleman's Disagreement", "July 26, 1952"], ["Renegade White", "August 2, 1952"], ["The Kentucky Tolmans", "August 9, 1952"], ["The Lynching", "August 16, 1952"], ["Shakespeare", "August 23, 1952"], ["The Juniper Tree", "August 30, 1952"], ["The Brothers", "September 6, 1952"], ["Home Surgery", "September 13, 1952"], ["Drop Dead", "September 20, 1952"], ["Cain", "October 3, 1952"], ["Hinka-Do", "October 10, 1952"], ["Lochinvar", "October 17, 1952"], ["The Mortgage", "October 24, 1952"], ["Overland Express", "October 31, 1952"], ["Tara", "November 7, 1952"], ["The Square Triangle", "November 14, 1952"], ["Fingered", "November 21, 1952"], ["Kitty", "November 29, 1952"], ["I Don't Know", "December 6, 1952"], ["Post Martin", "December 13, 1952"], ["Xmas Story", "December 20, 1952"], ["The Cabin", "December 27, 1952"], ["Westbound", "January 3, 1953"], ["Word of Honor", "January 10, 1953"], ["Paid Killer", "January 17, 1953"], ["The Old Lady", "January 24, 1953"], ["Cavalcade", "January 31, 1953"], ["Cain", "February 7, 1953"], ["The Round-Up", "February 14, 1953"], ["Meshougah", "February 21, 1953"], ["Trojan War", "February 28, 1953"], ["Absalom", "March 7, 1953"], ["Pussy Cats", "March 21, 1953"], ["Quarter Horse", "March 28, 1953"]].map(([title, sub]) => ({ title, sub }));
-let dialMode = 'shows';
-
-let dial = null;
+let showDial = null;
+let epDial = null;
 const stats = { drag: 0, flick: 0, 'tap-up': 0, 'tap-down': 0, 'tap-select': 0, 'tap-ignored': 0, maxSpeed: 0, pageScrolls: 0 };
 function onScrollDuringDial() { stats.pageScrolls++; }
 
 let savedScrollY = 0;
-function test5Open() {
+async function test5Open() {
+  if (!sampleEpisodes) {
+    try {
+      sampleEpisodes = await (await fetch('sample-episodes.json')).json();
+    } catch (e) {
+      out('#t5-out', 'Could not load the sample episodes. Reopen the app with internet.');
+      return;
+    }
+  }
   savedScrollY = window.scrollY;
   $('#dial-screen').hidden = false;
   document.body.style.top = `-${savedScrollY}px`;
@@ -384,26 +428,37 @@ function test5Open() {
     window.addEventListener('scroll', onScrollDuringDial, { passive: true });
     if (window.visualViewport) visualViewport.addEventListener('scroll', onScrollDuringDial);
   }, 400);
-  if (!dial) makeDial();
+  if (!showDial) makeDials();
 }
 
-function makeDial() {
-  if (dial) dial.destroy();
-  $('#dial').textContent = '';
-  const list = dialMode === 'shows' ? SHOWS : EPISODES;
-  $('#dial').setAttribute('aria-label', dialMode === 'shows' ? 'Shows' : 'Episodes');
-  $('#dial-mode').textContent = dialMode === 'shows' ? 'Episodes' : 'Shows';
-  {
-    dial = createDial($('#dial'), $('#wheel'), list, {
-      start: 1,
-      onChange: (i, it, info) => log(`dial → ${it.title} (${info.reason}, ${info.moved > 0 ? '+' : ''}${info.moved})`),
-      onSelect: (i, it) => log(`dial select ${it.title}`),
-      onStat: (k, d) => {
-        stats[k] = (stats[k] || 0) + 1;
-        if (d && d.speed > stats.maxSpeed) stats.maxSpeed = +d.speed.toFixed(2);
-      },
-    });
-  }
+const statHook = (k, d) => {
+  stats[k] = (stats[k] || 0) + 1;
+  if (d && d.speed > stats.maxSpeed) stats.maxSpeed = +d.speed.toFixed(2);
+};
+
+function makeEpisodeDial(show) {
+  if (epDial) epDial.destroy();
+  const eps = (sampleEpisodes[show] || []).map(([title, sub]) => ({ title, sub }));
+  epDial = createDial($('#dial-ep'), $('#wheel-ep'), eps, {
+    start: 0,
+    onChange: (i, it, info) => log(`episode dial → ${it.title} (${info.reason}, ${info.moved > 0 ? '+' : ''}${info.moved})`),
+    onSelect: (i, it) => log(`episode dial select ${it.title}`),
+    onStat: statHook,
+  });
+}
+
+function makeDials() {
+  const shows = SHOW_NAMES.map((title) => ({ title }));
+  showDial = createDial($('#dial-show'), $('#wheel-show'), shows, {
+    start: 1,
+    onChange: (i, it, info) => {
+      log(`show dial → ${it.title} (${info.reason}, ${info.moved > 0 ? '+' : ''}${info.moved})`);
+      makeEpisodeDial(it.title);
+    },
+    onSelect: (i, it) => log(`show dial select ${it.title}`),
+    onStat: statHook,
+  });
+  makeEpisodeDial(SHOW_NAMES[1]);
 }
 
 function test5Close() {
@@ -438,6 +493,15 @@ document.querySelectorAll('.ask').forEach((box) => {
     row.appendChild(b);
   });
   box.appendChild(row);
+});
+
+document.querySelectorAll('input[name=lockstyle]').forEach((r) => {
+  r.checked = r.value === lockStyle();
+  r.addEventListener('change', () => {
+    localStorage.setItem('p0-lock-style', r.value);
+    setResult('t3_lock_style_last_used', r.value);
+    registerMediaSession('buttons changed');
+  });
 });
 
 const note = $('#t5-note');
@@ -495,7 +559,6 @@ const actions = {
   't4-play': () => { test4(); },
   't5-open': test5Open,
   't5-close': test5Close,
-  't5-mode': () => { dialMode = dialMode === 'shows' ? 'episodes' : 'shows'; makeDial(); log('dial list: ' + dialMode); },
   't5-noop': () => log('dial play pressed (does nothing in this test)'),
   back30: () => seekBy(-30),
   fwd30: () => seekBy(30),

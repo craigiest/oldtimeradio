@@ -140,22 +140,26 @@ body.dial-open { overflow: hidden; position: fixed; inset: 0; overscroll-behavio
 }
 
 .dial-row {
+  --peek: 28px; /* how much of the items above and below shows */
   flex: 0 0 auto;
   display: flex;
   gap: 12px;
-  height: calc(var(--item-h) + 2 * 46px);
+  height: calc(var(--item-h) + 2 * var(--peek));
 }
+.dial-row.shows { --item-h: 60px; }
+.dial-row.episodes { --item-h: 84px; }
 
+/* The display window: ivory, set into the case */
 .dial {
   position: relative;
   flex: 1;
   overflow: hidden;
   background: var(--ivory);
-  border-radius: 14px;
+  border-radius: 12px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: inset 0 3px 8px #0005, inset 0 -3px 8px #0003, 0 1px 0 #ffffff22;
+  box-shadow: inset 0 2px 6px #0005, inset 0 -2px 6px #0003, 0 1px 0 #ffffff22;
 }
 .dial:focus { outline: 3px solid var(--tan); outline-offset: 2px; }
 /* the selection frame */
@@ -177,49 +181,63 @@ body.dial-open { overflow: hidden; position: fixed; inset: 0; overscroll-behavio
   right: 0;
   top: 0;
   height: var(--item-h);
-  padding: 10px 16px;
+  padding: 4px 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   will-change: transform;
 }
+/* Neighbors hug the center, so their nearest line shows in the peek. */
+.dial-item.above { justify-content: flex-end; }
+.dial-item.below { justify-content: flex-start; }
 .dial-title {
   font-size: 24px;
-  line-height: 1.2;
+  line-height: 1.15;
   font-weight: 700;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.dial-sub { font-size: 18px; margin-top: 2px; }
+.dial-sub { font-size: 18px; line-height: 1.25; margin-top: 2px; }
 
+/* The wheel: black bakelite, standing out from the case */
 .wheel {
-  flex: 0 0 76px;
+  flex: 0 0 72px;
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   touch-action: none;
-  background: var(--ivory-shade);
-  box-shadow: inset 0 3px 8px #0006, inset 0 -3px 8px #0004;
+  background: #14110f;
+  box-shadow:
+    0 4px 0 #0b0806,
+    0 6px 10px #000c,
+    0 -1px 0 #ffffff26,
+    inset 0 1px 0 #ffffff33;
 }
+/* ridges; the 12px period must match dial.js */
 .wheel .ridges {
   position: absolute;
-  left: 6px;
-  right: 6px;
+  left: 0;
+  right: 0;
   top: 0;
-  height: calc(100% + 48px);
-  border-radius: 10px;
+  height: calc(100% + 24px);
   background:
-    linear-gradient(90deg, #0003, #0000 25%, #fff6 50%, #0000 75%, #0003),
-    repeating-linear-gradient(180deg, #f6eedb 0 10px, #b8a47c 10px 12px, #fff 12px 13px, #f6eedb 13px 24px);
+    linear-gradient(90deg, #000a 0%, #0000 22%, #ffffff1c 42%, #ffffff10 55%, #0000 78%, #000b 100%),
+    repeating-linear-gradient(180deg,
+      #2c2723 0 5px,
+      #4a433d 5px 6px,
+      #0a0807 6px 9px,
+      #1d1916 9px 12px);
   will-change: transform;
 }
+/* curvature: the wheel turns away at top and bottom */
 .wheel::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#0006, #0000 25%, #0000 75%, #0006);
+  border-radius: inherit;
+  background: linear-gradient(#000d, #0000 30%, #ffffff0d 50%, #0000 70%, #000d);
   pointer-events: none;
 }
 
@@ -240,3 +258,8 @@ body.dial-open { overflow: hidden; position: fixed; inset: 0; overscroll-behavio
   align-items: center;
   justify-content: center;
 }
+
+.choice { border: 1px solid #cbbd9c; border-radius: 10px; margin: 12px 0; padding: 8px 12px; }
+.choice legend { font-weight: 700; padding: 0 4px; }
+.choice label { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.choice input { width: 28px; height: 28px; flex: 0 0 auto; accent-color: var(--brown); }

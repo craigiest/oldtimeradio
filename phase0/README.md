@@ -25,15 +25,23 @@ Check the iOS version in **Settings > General > About** and note it with the res
 |---|---|---|
 | 1 | Can JavaScript download an archive.org MP3 across origins, after redirects? | Downloads a 3.7 MB Gunsmoke file with `fetch`, then asks for the first 1 KB with a `Range` header. Pass/fail is automatic. |
 | 2 | Does a saved file play in the installed app with no connection, including seeking? | Saves the file two ways: **A** in IndexedDB, played from a blob URL; **B** in Cache Storage, served by the service worker with byte-range (206) answers. You switch on Airplane mode, reopen, and try both. |
-| 3 | Does audio continue locked, and do lock screen controls work after a 10-minute pause? | Streams a 29-minute episode with Media Session title, play, pause and ±30 s handlers. The event log records each lock screen action and survives closing the app. |
-| 4 | Is there sound on the first tap in the installed app on iOS 26? | Plays once, right after a fresh launch. Records whether `play()` resolved and whether the clock advanced; you say whether you heard sound. |
-| 5 | Does the dial drag smoothly without scrolling the page, and can the listener use it? | Full-screen dial on a 375 x 667 layout, with the 7 default shows or 43 real Gunsmoke episodes. Counts drags, flicks, taps and any page scrolling. |
+| 3 | Does audio continue locked, and do lock screen controls work after a 10-minute pause? | Streams a 29-minute episode (needs internet) with Media Session title, play, pause, ±30 s and scrubbing (`seekto`). A switch compares the skip buttons with previous/next-track buttons. The event log records each lock screen action and survives closing the app. |
+| 4 | Is there sound on the first tap in the installed app on iOS 26? | Plays the file saved in test 2 once, right after a fresh launch, so the network plays no part. Records whether `play()` resolved and whether the clock advanced; you say whether you heard sound. Only meaningful on iOS 26. |
+| 5 | Does the dial drag smoothly without scrolling the page, and can the listener use it? | Full-screen layout with two dials, shows above and that show's episodes below, each with a black ridged wheel. Uses up to 40 real episode titles per default show, tidied roughly for this test (`sample-episodes.json`). Counts drags, flicks, taps and any page scrolling. |
 
 Each test has Yes/No questions. Answers and the log are kept on the phone until **Clear all results**.
 
 ## Send the results
 
 Tap **Share results** at the bottom and send the text (Messages, Mail or Notes), or **Copy results** and paste it.
+
+## Results so far (first run, iPhone 14 Pro, iOS 18)
+
+- Test 1: whole-file download works after the redirect. Range requests come back as the whole file (200), so saving must download whole files.
+- Test 2: both A and B play and seek offline.
+- Tests 3 and 4: the phone was most likely offline, so streaming stalled. Rerun test 3 with internet. Test 4 needs a phone on iOS 26.
+- Test 5: worked; window too tall, wheel should be black and raised, and show and episode get separate dials. Changed in this version.
+- Lock screen: skips moved 30 s but the icon read 10; no scrubbing. `seekto` and a track-button option added.
 
 ## Things this page decides for the real app
 

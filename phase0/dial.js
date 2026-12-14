@@ -73,12 +73,15 @@ function createDial(el, wheelEl, items, opts = {}) {
       const n = nodeFor(i);
       n.style.transform = `translate3d(0, ${top + (i - pos) * H}px, 0)`;
       n.classList.toggle('selected', i === centered);
+      n.classList.toggle('above', i < centered);
+      n.classList.toggle('below', i > centered);
       n.setAttribute('aria-selected', i === centered ? 'true' : 'false');
     }
     el.setAttribute('aria-activedescendant', el.id + '-opt-' + centered);
     if (wheelEl) {
-      wheelEl.firstElementChild.style.transform =
-        `translate3d(0, ${(-(pos * H * 0.5) % 24) - 24}px, 0)`;
+      const period = 12; // must match the ridge period in style.css
+      const off = (((-pos * H * 0.5) % period) + period) % period;
+      wheelEl.firstElementChild.style.transform = `translate3d(0, ${off - period}px, 0)`;
     }
   }
 
