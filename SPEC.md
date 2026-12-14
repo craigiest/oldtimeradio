@@ -16,7 +16,7 @@ A web app that lets an elderly listener play old time radio programs from the In
 - Tap targets at least 56 x 56 px, at least 12 px apart. Play/Pause at least 96 px across.
 
 ### 2.2 Interaction
-- Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back, home, episode list, gear. Each has a VoiceOver label.
+- Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back, home, gear. Each has a VoiceOver label.
 - Actions with no familiar icon keep words: Add, Remove, Export, Import, Delete.
 - Vertical drag is the only gesture, used on the dial (section 3). No horizontal swipe, double-tap or pinch.
 - Ignore repeat taps on the same control within 600 ms.
@@ -33,36 +33,31 @@ A web app that lets an elderly listener play old time radio programs from the In
 
 ## 3. Screens
 
-### 3.0 The dial
-The one control for choosing shows and episodes.
-- A window shows the selected item in full, centered, with part of the item above and part of the item below visible.
-- Drag up or down on the titles, or on a large ridged wheel beside them. The wheel is at least 72 px wide.
-- It always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
+### 3.0 The dials
+Home has two dials, one above the other: shows on top, episodes below. They are the only controls for choosing.
+- Each dial has a window that shows the selected item in full, centered, with part of the item above and part of the item below visible. Keep the window no taller than that needs.
+- Drag up or down on the titles, or on a ridged wheel beside them. The wheel is at least 72 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
+- A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
 - The list does not wrap around.
-- Dragging the dial never starts or stops audio.
+- Dragging a dial never starts or stops audio.
 
-### 3.1 Home (favorite shows)
-- Dial of favorite shows, in the order set in Settings. It opens on the last show played.
-- Play button: resumes the selected show (episode in progress, or else next unplayed). Below the show name, the window gives the episode title that will play.
-- Tapping the selected show, or the list button, opens its episodes.
+### 3.1 Home
+- **Show dial:** favorite shows, in the order set in Settings. It opens on the last show played.
+- **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one.
+- Each episode item: readable title, then date ("April 22, 1950").
+  - Played: grayed background and a check mark. Text stays at 7:1 contrast.
+  - Partly played: background filled from the left in proportion to the amount heard.
+  - Saved for offline: a downloaded mark.
+- Play button: resumes or plays the centered episode. Tapping the centered episode title does the same.
 - The gear button opens Settings only after a 3-second press, with a visible fill while held. A short tap does nothing.
 - Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
-
-### 3.2 Episode list
-- The same dial, holding episodes in broadcast order, oldest first.
-- Opens on the episode in progress, or else the next unplayed one.
-- Play button resumes or plays the centered episode. Tapping the centered title does the same.
-- Each item: readable title, then date ("April 22, 1950").
-- Played: grayed background and a check mark. Text stays at 7:1 contrast.
-- Partly played: background filled from the left in proportion to the amount heard.
-- Saved for offline: a downloaded mark.
 
 ### 3.3 Player
 - Show name, episode title, date, time elapsed and time left.
 - Play/Pause, back 30, forward 30.
-- Back (to episodes) and Home.
-- A progress bar that is display only, styled as a radio tuning scale.
+- Home (returns to the dials).
+- A progress bar that is display only in the app, styled as a radio tuning scale. (Scrubbing is on the lock screen only; see section 4.)
 
 ### 3.4 Settings (after long press)
 - **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set Home order.
@@ -77,14 +72,14 @@ The one control for choosing shows and episodes.
 - Save position every 5 seconds and on pause, `visibilitychange` and `pagehide`.
 - An episode counts as played at 95% or on `ended`.
 - Use one plain `<audio>` element. Do not route audio through Web Audio (`AudioContext`), which can stop sound when the iPhone locks.
-- Playback must continue with the screen locked. Set Media Session metadata (show, title) and handlers for play, pause, seek back 30 and seek forward 30. Re-register them on `playing` and `visibilitychange`.
+- Playback must continue with the screen locked. Set Media Session metadata (show, title) and handlers for play, pause, seek back 30, seek forward 30, and seek to a position (so the lock screen progress bar can be dragged). Keep the position state current. Re-register them on `playing` and `visibilitychange`.
 - After a phone call or other interruption, show the Play button in the correct state; never show "playing" when there is no sound.
 - There is no volume control in the app. Use the phone's side buttons.
 
 ## 5. Offline (internet is sometimes unreliable)
 - Installable PWA. The app shell and catalog work with no connection.
 - For each favorite, save the episode in progress and the next 2. Delete saved copies once played.
-- Download one file at a time, only while the app is open. Do not rely on background download.
+- Download whole files (archive.org's file servers ignored Range requests in Phase 0). Download one file at a time, only while the app is open. Do not rely on background download.
 - Prefer a saved copy over streaming.
 - Cap saved audio at 500 MB; save the most recently used shows first. Handle quota errors silently and keep streaming.
 - Request persistent storage (`navigator.storage.persist()`).
@@ -146,7 +141,7 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 5. Does the dial drag smoothly on the listener's iPhone SE without scrolling the page? Can the listener use it comfortably?
 
 **Phase 1:** catalog script and the default shows.
-**Phase 2:** Home, episode list, player, progress.
+**Phase 2:** Home, player, progress.
 **Phase 3:** Settings, export and import.
 **Phase 4:** offline saving.
 **Phase 5:** remaining vetted shows.
@@ -164,7 +159,7 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 
 ## 11. Assumptions to confirm
 - Home opens on the last show played, so one tap on Play resumes it.
-- Episodes use the same dial as shows.
+- Shows and episodes have separate dials on the Home screen (decided after Phase 0).
 - The phone is an iPhone SE 3rd generation on iOS 26 (check Settings > General > About).
 - Resume rewinds 5 seconds.
 - Offline keeps 3 episodes per favorite, 500 MB at most.
