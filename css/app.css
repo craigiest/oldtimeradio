@@ -11,9 +11,9 @@
   --cream: #efe4cc;
   --text: #2a1a10;
   --gold: #e8c877;
-  --played: #d9ceb6;
+  --played: #c9bb9d;
   --heard: #d9bf8a;
-  --played-text: #5c4a3a; /* lighter on purpose: about 5:1 on --played */
+  --played-text: #7a6754; /* deliberately quiet: about 2.8:1 on --played */
   --needle: #d2442a;
 }
 
@@ -144,10 +144,24 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* --shade (set by dial.js) is the space above and below the centered item,
-     so the shading stops exactly at its edges. */
-  background: linear-gradient(#2a1a10b8 0, #2a1a1052 var(--shade, 22px), #0000 var(--shade, 22px),
-    #0000 calc(100% - var(--shade, 22px)), #2a1a1052 calc(100% - var(--shade, 22px)), #2a1a10b8 100%);
+  /* --shade (set by dial.js) is the space above and below the centered item.
+     The shading fades gradually and eases out to nothing at the item's edge,
+     so no light line appears where it ends (a sudden stop reads as a bright
+     band). Stops follow (1 - t)^2. */
+  --s: var(--shade, 22px);
+  background: linear-gradient(
+    #2a1a10b8 0,
+    #2a1a1081 calc(var(--s) * 0.2),
+    #2a1a1053 calc(var(--s) * 0.4),
+    #2a1a102e calc(var(--s) * 0.6),
+    #2a1a1014 calc(var(--s) * 0.8),
+    #2a1a1000 var(--s),
+    #2a1a1000 calc(100% - var(--s)),
+    #2a1a1014 calc(100% - var(--s) * 0.8),
+    #2a1a102e calc(100% - var(--s) * 0.6),
+    #2a1a1053 calc(100% - var(--s) * 0.4),
+    #2a1a1081 calc(100% - var(--s) * 0.2),
+    #2a1a10b8 100%);
 }
 .dial-item {
   position: absolute;

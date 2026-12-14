@@ -38,7 +38,7 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 
 ### 3.0 The dials
 The radio's front has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
-- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading stops exactly at the edges of the middle item. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
+- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading fades gradually from the window's edge and eases out to nothing at the middle item's edge. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
 - Drag up or down on the titles, or on a ridged wheel beside them. The wheel is 56 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
 - A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
@@ -51,12 +51,12 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
 - **Year dial:** the years the selected show has episodes in, oldest first ("1952"). It lets the listener cross a long run (The Lone Ranger has over 2,000 episodes) in a few steps.
   - For a show sorted by episode number (`groupBy: "number"` in `shows.json`), the items are ranges of 50: "1–50", "51–100", and so on.
   - Episodes with no date (or no number) form a last item, "Undated" (or "Unnumbered").
-  - A year in which every episode has been played is dimmed (lighter text, about 5:1 contrast) and shows a check mark. Stepping the dial jumps past dimmed years. They stay visible, and the episode dial can still reach their episodes.
+  - A year in which every episode has been played is dimmed (same colors as a played episode) and shows a check mark. Stepping the dial jumps past dimmed years. They stay visible, and the episode dial can still reach their episodes.
   - Turning the year dial moves the episode dial to that year's episode in progress, or else its first unplayed episode, or else its first episode.
   - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
 - **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
 - Each episode item: title (up to two lines), then date as mm/dd/yy ("04/22/50"; "04/50" when the day is unknown; "1950" when only the year is known). VoiceOver reads the date in full.
-  - Played: grayed background, lighter text (about 5:1 contrast, readable but quieter) and a check mark. Played at 95% of the length or at the end.
+  - Played: darker gray background, much lighter text (about 2.8:1 contrast: clearly de-emphasized, still legible) and a check mark. Played at 95% of the length or at the end.
   - Partly played: background filled from the left in proportion to the amount heard, growing as it plays (every 5 seconds).
   - Saved for offline: a downloaded mark.
 - **The scale and keys refer to the episode centered in the episode window.** If it is the episode loaded in the player, they show it live. Otherwise the scale shows its saved place, back 30 and forward 30 are disabled, and Play starts it (the episode playing before stops). The lock screen controls always control the loaded episode.
