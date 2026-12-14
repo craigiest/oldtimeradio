@@ -39,9 +39,11 @@ const player = createPlayer({
   onState: render,
   onProgress: (rec, important) => {
     showProgress(rec.show).set(rec.key, rec);
-    if (important && currentShow() && rec.show === currentShow().id) {
+    if (currentShow() && rec.show === currentShow().id) {
+      // Every save (each 5 seconds while playing): the fill behind the
+      // title grows. Years change only when an episode becomes played.
       epDial.refresh();
-      yearDial.refresh();
+      if (important || rec.played) yearDial.refresh();
       render();
     }
   },

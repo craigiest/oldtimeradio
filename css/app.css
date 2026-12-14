@@ -12,7 +12,8 @@
   --text: #2a1a10;
   --gold: #e8c877;
   --played: #d9ceb6;
-  --heard: #e6d3a6;
+  --heard: #d9bf8a;
+  --played-text: #5c4a3a; /* lighter on purpose: about 5:1 on --played */
   --needle: #d2442a;
 }
 
@@ -116,15 +117,15 @@ body { position: fixed; inset: 0; }
 /* All three windows are the same height: the centered line in full, with
    part of the line above and below, shaded like the curve of a drum. */
 .dial-row {
-  --item-h: 30px;
-  --peek: 22px; /* how much of the item above and below shows */
+  --item-h: 30px; /* a one-line item: 24px line plus 3px above and below */
   flex: 0 0 auto;
   display: flex;
   gap: 10px;
-  height: calc(var(--item-h) + 2 * var(--peek));
+  height: 74px;
 }
-/* Episode titles may wrap to two lines. */
-.dial-row.episodes { --item-h: 46px; --peek: 18px; }
+/* Episode titles may wrap to two lines (50px); the window then shows less
+   of the neighbours, but the gap around every item stays the same. */
+.dial-row.episodes { height: 82px; }
 
 .dial {
   position: relative;
@@ -143,16 +144,17 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(#2a1a10b3, #2a1a1040 calc(var(--peek) - 6px), #0000 calc(var(--peek) + 2px),
-    #0000 calc(100% - var(--peek) - 2px), #2a1a1040 calc(100% - var(--peek) + 6px), #2a1a10b3);
+  /* --shade (set by dial.js) is the space above and below the centered item,
+     so the shading stops exactly at its edges. */
+  background: linear-gradient(#2a1a10b8 0, #2a1a1052 var(--shade, 22px), #0000 var(--shade, 22px),
+    #0000 calc(100% - var(--shade, 22px)), #2a1a1052 calc(100% - var(--shade, 22px)), #2a1a10b8 100%);
 }
 .dial-item {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: var(--item-h);
-  padding: 0 12px;
+  padding: 3px 12px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -168,14 +170,12 @@ body { position: fixed; inset: 0; }
   line-height: 24px;
   font-weight: 700;
 }
-.dial-item.above { align-items: flex-end; }
-.dial-item.below { align-items: flex-start; }
 .episodes .dial-title {
   white-space: normal;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  line-height: 21px;
+  line-height: 22px;
 }
 .dial-date { flex: 0 0 auto; font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
 .dial-empty {
@@ -191,7 +191,8 @@ body { position: fixed; inset: 0; }
 }
 
 /* Episode states: played (grayed, check), partly played (filled from left). */
-.dial-item.played { background: var(--played); }
+.dial-item.played { background: var(--played); color: var(--played-text); }
+.dial-item.played .check { background: var(--played-text); }
 .dial-item.partial {
   background: linear-gradient(90deg, var(--heard) 0 var(--heard-pct), #0000 var(--heard-pct));
 }
@@ -209,7 +210,8 @@ body { position: fixed; inset: 0; }
   flex: 0 0 auto;
 }
 /* Fully played year: dimmed (text keeps 7:1 on its background) */
-.dial-item.done { background: var(--played); }
+.dial-item.done { background: var(--played); color: var(--played-text); }
+.dial-item.done .check { background: var(--played-text); }
 
 /* The wheel: black bakelite, raised */
 .wheel {

@@ -2,6 +2,9 @@
 // Drag the titles or the wheel; tap the partly visible item above or below to step.
 // A normal drag moves one item; a fast flick moves at most 3. No wrap-around.
 // Items for which isSkipped(i) is true are passed over when stepping.
+// Items may differ in height (an episode title can wrap to two lines); the
+// gap between items stays the same, and the window shows less of the
+// neighbours around a taller item.
 
 const TUNING = {
   flick2: 0.9, // px/ms release speed for a 2-item flick
@@ -21,8 +24,9 @@ export function createDial(el, wheelEl, opts = {}) {
   let items = [];
   let index = 0;
   let pos = 0;
-  let H = 60;
+  let H = 30; // nominal item height (CSS --item-h), used for drag distance
   let winH = 120;
+  const heights = new Map(); // index -> measured height of its node
   let anim = 0;
   let drag = null;
   let lastTap = -Infinity;
@@ -34,9 +38,13 @@ export function createDial(el, wheelEl, opts = {}) {
   el.setAttribute('role', 'listbox');
 
   function measure() {
-    H = parseFloat(getComputedStyle(el).getPropertyValue('--item-h')) || 60;
+    H = parseFloat(getComputedStyle(el).getPropertyValue('--item-h')) || 30;
     winH = el.clientHeight;
   }
+
+  const hOf = (i) => heights.get(i) || H;
+  // Distance between the centers of item i and item i + 1.
+  const gapAfter = (i) => (hOf(i) + hOf(i + 1)) / 2;
 
   function nodeFor(i) {
     let n = nodes.get(i);
@@ -48,11 +56,19 @@ export function createDial(el, wheelEl, opts = {}) {
     render(n, items[i], i);
     el.appendChild(n);
     nodes.set(i, n);
+    heights.set(i, n.offsetHeight || H);
     return n;
   }
 
+  /** Offset of item i's center from the window's center, for the current pos. */
+  function centerOffset(i, k, f) {
+    let y = -f * (k + 1 < items.length ? gapAfter(k) : hOf(k));
+    if (i > k) for (let j = k; j < i; j++) y += gapAfter(j);
+    else for (let j = i; j < k; j++) y -= gapAfter(j);
+    return y;
+  }
+
   function draw() {
-    const top = (winH - H) / 2;
     const lo = Math.max(0, Math.floor(pos) - 2);
     const hi = Math.min(items.length - 1, Math.ceil(pos) + 2);
     for (const [i, n] of nodes) {
@@ -61,14 +77,22 @@ export function createDial(el, wheelEl, opts = {}) {
         nodes.delete(i);
       }
     }
+    for (let i = lo; i <= hi; i++) nodeFor(i); // create and measure first
+    const k = Math.max(0, Math.min(items.length - 1, Math.floor(pos)));
+    const f = pos - k;
     const centered = Math.round(pos);
     for (let i = lo; i <= hi; i++) {
-      const n = nodeFor(i);
-      n.style.transform = `translate3d(0, ${top + (i - pos) * H}px, 0)`;
+      const n = nodes.get(i);
+      const y = winH / 2 + centerOffset(i, k, f) - hOf(i) / 2;
+      n.style.transform = `translate3d(0, ${y}px, 0)`;
       n.classList.toggle('selected', i === centered);
-      n.classList.toggle('above', i < centered);
-      n.classList.toggle('below', i > centered);
       n.setAttribute('aria-selected', i === centered ? 'true' : 'false');
+    }
+    // Shade everything outside the centered item (its height, blended while moving).
+    if (items.length) {
+      const k2 = Math.min(items.length - 1, k + 1);
+      const ch = hOf(k) + (hOf(k2) - hOf(k)) * f;
+      el.style.setProperty('--shade', `${Math.max(0, (winH - ch) / 2)}px`);
     }
     if (items.length) el.setAttribute('aria-activedescendant', `${el.id}-opt-${centered}`);
     if (wheelEl) {
@@ -159,7 +183,8 @@ export function createDial(el, wheelEl, opts = {}) {
     drag.samples.push({ t: now, y: ev.clientY });
     while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
     if (drag.maxMove < TUNING.tapSlop) return;
-    const raw = index - dy / H;
+    const unit = dy < 0 ? gapAfter(index) : (index > 0 ? gapAfter(index - 1) : H);
+    const raw = index - dy / unit;
     pos = resist(raw, Math.max(0, index - 1), Math.min(items.length - 1, index + 1));
     draw();
     ev.preventDefault();
@@ -178,9 +203,9 @@ export function createDial(el, wheelEl, opts = {}) {
       if (now - lastTap < TUNING.tapLockMs) return;
       lastTap = now;
       const y = ev.clientY - el.getBoundingClientRect().top;
-      const top = (winH - H) / 2;
+      const top = (winH - hOf(index)) / 2;
       if (y < top) step(-1, 'tap');
-      else if (y > top + H) step(1, 'tap');
+      else if (y > top + hOf(index)) step(1, 'tap');
       else onSelect(index, items[index]);
       return;
     }
@@ -219,12 +244,18 @@ export function createDial(el, wheelEl, opts = {}) {
     if (e.key === 'Enter' || e.key === ' ') { onSelect(index, items[index]); e.preventDefault(); }
   }, sig);
 
-  const ro = new ResizeObserver(() => { measure(); draw(); });
+  // Width changes can re-wrap titles, so measure the items again too.
+  const ro = new ResizeObserver(() => {
+    measure();
+    for (const [i, n] of nodes) heights.set(i, n.offsetHeight || H);
+    draw();
+  });
   ro.observe(el);
 
   function clearNodes() {
     for (const n of nodes.values()) n.remove();
     nodes.clear();
+    heights.clear();
   }
 
   return {
@@ -269,6 +300,7 @@ export function createDial(el, wheelEl, opts = {}) {
         n.removeAttribute('style');
         n.removeAttribute('aria-label');
         render(n, items[i], i);
+        heights.set(i, n.offsetHeight || H);
       }
       draw();
     },
