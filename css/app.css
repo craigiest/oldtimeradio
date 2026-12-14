@@ -375,7 +375,7 @@ body { position: fixed; inset: 0; }
   z-index: 100;
   margin: 0;
   padding: 8px 10px;
-  max-height: 40vh;
+  max-height: 70vh;
   overflow: auto;
   background: #fffbe6;
   color: #600;

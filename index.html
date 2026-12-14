@@ -114,7 +114,7 @@
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
   </svg>
 
-  <div id="build">test build 3</div>
+  <div id="build">test build 4</div>
   <pre id="debug" hidden></pre>
   <script>
     // Temporary while testing on phones: show errors on screen, including
@@ -139,8 +139,37 @@
         }
       }, 10000);
       window.__showDebug = show;
+      // Test build: always report what the dials look like after 6 seconds.
+      setTimeout(function () {
+        var out = ['Stages: ' + (window.__stages || []).join(' > ')];
+        ['dial-show', 'dial-year', 'dial-ep'].forEach(function (id) {
+          var d = document.getElementById(id);
+          var r = d.getBoundingClientRect();
+          var items = d.querySelectorAll('.dial-item');
+          var line = id + ': ' + items.length + ' items, box ' + Math.round(r.width) + 'x' +
+            Math.round(r.height) + ' clientH ' + d.clientHeight +
+            ' item-h "' + getComputedStyle(d).getPropertyValue('--item-h') + '"';
+          var sel = d.querySelector('.dial-item.selected') || items[0];
+          if (sel) {
+            var sr = sel.getBoundingClientRect();
+            var cs = getComputedStyle(sel);
+            var t = sel.querySelector('.dial-title');
+            var tr = t ? t.getBoundingClientRect() : null;
+            line += '\n  sel "' + (sel.textContent || '').slice(0, 30) + '" at y ' +
+              Math.round(sr.top - r.top) + ' h ' + Math.round(sr.height) +
+              ' tf ' + cs.transform + ' op ' + cs.opacity + ' vis ' + cs.visibility +
+              ' color ' + cs.color +
+              (tr ? ' title ' + Math.round(tr.width) + 'x' + Math.round(tr.height) : '');
+          }
+          var msg = d.querySelector('.dial-empty');
+          if (msg) line += '\n  message "' + msg.textContent + '"';
+          out.push(line);
+        });
+        show(out.join('\n'));
+      }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js" onerror="window.__showDebug('Error: js/app.js or a file it uses did not load')"></script>
+  <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

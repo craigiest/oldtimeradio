@@ -5,6 +5,7 @@ import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from '
 import { episodeKey, progressForShow, getState, setState, persist, checkStorage } from './db.js';
 import { createPlayer } from './player.js';
 
+(window.__stages = window.__stages || []).push('code loaded');
 const $ = (id) => document.getElementById(id);
 const REPEAT_TAP_MS = 600;
 const RETURN_NEEDLE_S = 20; // seconds of playback the "return" needle stays
@@ -478,16 +479,21 @@ function reportError(where, e) {
   if (window.__showDebug) window.__showDebug(msg);
 }
 
+const stage = (name) => { (window.__stages = window.__stages || []).push(name); };
+
 async function start() {
+  stage('start');
   persist();
   try {
     app.catalog = await loadShows();
+    stage(`shows ${app.catalog.shows.length}`);
   } catch (e) {
     setDialMessage('dial-show', 'The program list will not load. Check the internet.');
     return;
   }
   try {
     await checkStorage();
+    stage('storage ok');
   } catch (e) {
     // Do not look normal when progress cannot be saved.
     setDialMessage('dial-show', 'The radio cannot save your place. Close it and open it again.');
@@ -501,8 +507,11 @@ async function start() {
   app.lastEpisode = await getState('lastEpisode', {});
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
+  stage(`favorites ${app.favorites.length}`);
   showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
+  stage('show dial set');
   await selectShow(at, false);
+  stage(`episodes ${app.episodes.length}, groups ${app.groups.length}`);
 }
 
 start().catch((e) => reportError('Start', e));
