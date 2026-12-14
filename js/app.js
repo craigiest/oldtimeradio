@@ -2,7 +2,7 @@
 
 import { createDial } from './dial.js';
 import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './catalog.js';
-import { episodeKey, progressForShow, getState, setState, persist, lastDbError } from './db.js';
+import { episodeKey, progressForShow, getState, setState, persist, checkStorage } from './db.js';
 import { createPlayer } from './player.js';
 
 const $ = (id) => document.getElementById(id);
@@ -486,6 +486,15 @@ async function start() {
     setDialMessage('dial-show', 'The program list will not load. Check the internet.');
     return;
   }
+  try {
+    await checkStorage();
+  } catch (e) {
+    // Do not look normal when progress cannot be saved.
+    setDialMessage('dial-show', 'The radio cannot save your place. Close it and open it again.');
+    reportError('Storage', e);
+    $('home-play').disabled = true;
+    return;
+  }
   const byId = new Map(app.catalog.shows.map((s) => [s.id, s]));
   const favIds = await getState('favorites', app.catalog.defaultFavorites);
   app.favorites = favIds.map((id) => byId.get(id)).filter(Boolean);
@@ -494,7 +503,6 @@ async function start() {
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
   showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
   await selectShow(at, false);
-  if (lastDbError) reportError('Storage', lastDbError);
 }
 
 start().catch((e) => reportError('Start', e));

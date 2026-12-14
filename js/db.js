@@ -54,6 +54,11 @@ async function store(name, mode) {
   return db.transaction(name, mode).objectStore(name);
 }
 
+/** Resolves when storage works; rejects with the reason when it does not. */
+export function checkStorage() {
+  return open();
+}
+
 export function episodeKey(ep) {
   return `${ep.identifier}/${ep.file}`;
 }
@@ -76,6 +81,7 @@ export async function putProgress(rec) {
     return await req(s.put(rec));
   } catch (e) {
     lastDbError = e;
+    if (window.__showDebug) window.__showDebug(`Save failed: ${e.message || e.name || e}`);
     return undefined;
   }
 }
@@ -103,6 +109,7 @@ export async function setState(key, value) {
     return await req(s.put(value, key));
   } catch (e) {
     lastDbError = e;
+    if (window.__showDebug) window.__showDebug(`Save failed: ${e.message || e.name || e}`);
     return undefined;
   }
 }
