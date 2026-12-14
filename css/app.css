@@ -144,25 +144,37 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* Shading runs from each edge all the way to the center line, so there is
-     no flat area for a light edge to show against. --shade (set by dial.js)
-     is the space above and below the centered item: the neighbours there are
-     well darkened, and the centered item only slightly toward its edges.
-     The middle 2px is unshaded. */
-  --s: var(--shade, 22px);
+  /* Shading like the curve of a drum: steep from dark to medium near each
+     edge, then a long gentle fade to nothing at the center line.
+     Opacity = 0.95 x (1 - t)^2.2, t = 0 at the edge, 1 at the center,
+     sampled at 13 stops (generated; see git history). */
   background: linear-gradient(
-    #2a1a10e0 0,
-    #2a1a10b0 calc(var(--s) * 0.5),
-    #2a1a1070 var(--s),
-    #2a1a1030 calc(var(--s) + (50% - var(--s)) * 0.4),
-    #2a1a1010 calc(var(--s) + (50% - var(--s)) * 0.75),
-    #2a1a1000 calc(50% - 1px),
-    #2a1a1000 calc(50% + 1px),
-    #2a1a1010 calc(100% - var(--s) - (50% - var(--s)) * 0.75),
-    #2a1a1030 calc(100% - var(--s) - (50% - var(--s)) * 0.4),
-    #2a1a1070 calc(100% - var(--s)),
-    #2a1a10b0 calc(100% - var(--s) * 0.5),
-    #2a1a10e0 100%);
+    #2a1a10f2 0.00%,
+    #2a1a10c8 4.17%,
+    #2a1a10a2 8.33%,
+    #2a1a1081 12.50%,
+    #2a1a1063 16.67%,
+    #2a1a104a 20.83%,
+    #2a1a1035 25.00%,
+    #2a1a1023 29.17%,
+    #2a1a1016 33.33%,
+    #2a1a100b 37.50%,
+    #2a1a1005 41.67%,
+    #2a1a1001 45.83%,
+    #2a1a1000 50.00%,
+    #2a1a1000 50.00%,
+    #2a1a1001 54.17%,
+    #2a1a1005 58.33%,
+    #2a1a100b 62.50%,
+    #2a1a1016 66.67%,
+    #2a1a1023 70.83%,
+    #2a1a1035 75.00%,
+    #2a1a104a 79.17%,
+    #2a1a1063 83.33%,
+    #2a1a1081 87.50%,
+    #2a1a10a2 91.67%,
+    #2a1a10c8 95.83%,
+    #2a1a10f2 100.00%);
 }
 .dial-item {
   position: absolute;
