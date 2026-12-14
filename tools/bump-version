@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Give the app a new version number, so phones load every changed file fresh.
+
+Run before committing any change to css/ or js/ (or anything index.html loads):
+    tools/bump-version
+It replaces every ?v=N in index.html and data-file fetches with N+1.
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILES = ["index.html", "js/programs.js"]
+
+def main():
+    path = os.path.join(ROOT, "index.html")
+    found = re.findall(r"\?v=(\d+)", open(path, encoding="utf-8").read())
+    if not found:
+        sys.exit("no ?v= found in index.html")
+    new = max(int(v) for v in found) + 1
+    for name in FILES:
+        p = os.path.join(ROOT, name)
+        text = open(p, encoding="utf-8").read()
+        text = re.sub(r"\?v=\d+", f"?v={new}", text)
+        open(p, "w", encoding="utf-8").write(text)
+    print(f"version {new}")
+
+if __name__ == "__main__":
+    main()

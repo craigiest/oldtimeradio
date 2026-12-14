@@ -13,6 +13,10 @@ Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one rad
 | `tools/` | The catalog script and its tests. |
 | `phase0/` | The Phase 0 test page. Not part of the app. |
 
+## Releasing a change
+
+Run `tools/bump-version` before committing any change to `index.html`, `css/`, `js/` or `data/`. Every file the page loads is asked for with that version number (`?v=8`), so a phone never mixes an old cached file with a new page.
+
 ## Troubleshooting on a phone
 
 Add `?debug` to the address (`…/oldtimeradio/?debug`) to see startup errors and dial measurements in a box on screen.
