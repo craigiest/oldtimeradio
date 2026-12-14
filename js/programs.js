@@ -48,13 +48,13 @@ export function formatDate(d) {
   return `${MONTHS[+m - 1]} ${+day}, ${y}`;
 }
 
-/** "1950-04-22" -> "04/22/1950"; "1950-04" -> "04/1950"; "1939" -> "1939". */
+/** "1950-04-22" -> "04/22/50"; "1950-04" -> "04/50"; "1939" -> "1939" (a year alone stays whole). */
 export function formatShortDate(d) {
   if (!d) return '';
   const [y, m, day] = d.split('-');
   if (!m) return y;
-  if (!day) return `${m}/${y}`;
-  return `${m}/${day}/${y}`;
+  if (!day) return `${m}/${y.slice(2)}`;
+  return `${m}/${day}/${y.slice(2)}`;
 }
 
 /** Seconds -> "12:04" or "1:02:03". */

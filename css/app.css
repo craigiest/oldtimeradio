@@ -113,11 +113,14 @@ body { position: fixed; inset: 0; }
    part of the line above and below, shaded like the curve of a drum. */
 .dial-row {
   --item-h: 30px;
+  --peek: 22px; /* how much of the item above and below shows */
   flex: 0 0 auto;
   display: flex;
   gap: 10px;
-  height: 74px;
+  height: calc(var(--item-h) + 2 * var(--peek));
 }
+/* Episode titles may wrap to two lines. */
+.dial-row.episodes { --item-h: 46px; --peek: 18px; }
 
 .dial {
   position: relative;
@@ -136,7 +139,8 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(#2a1a10b3, #2a1a1040 26%, #0000 36%, #0000 64%, #2a1a1040 74%, #2a1a10b3);
+  background: linear-gradient(#2a1a10b3, #2a1a1040 calc(var(--peek) - 6px), #0000 calc(var(--peek) + 2px),
+    #0000 calc(100% - var(--peek) - 2px), #2a1a1040 calc(100% - var(--peek) + 6px), #2a1a10b3);
 }
 .dial-item {
   position: absolute;
@@ -160,7 +164,16 @@ body { position: fixed; inset: 0; }
   line-height: 24px;
   font-weight: 700;
 }
-.dial-date { flex: 0 0 auto; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.dial-item.above { align-items: flex-end; }
+.dial-item.below { align-items: flex-start; }
+.episodes .dial-title {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 21px;
+}
+.dial-date { flex: 0 0 auto; font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
 .dial-empty {
   position: absolute;
   inset: 0;
@@ -196,7 +209,7 @@ body { position: fixed; inset: 0; }
 
 /* The wheel: black bakelite, raised */
 .wheel {
-  flex: 0 0 72px;
+  flex: 0 0 56px;
   position: relative;
   overflow: hidden;
   border-radius: 10px;

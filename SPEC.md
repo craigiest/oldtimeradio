@@ -12,7 +12,7 @@ A web app that lets an elderly listener play old time radio programs from the In
 ### 2.1 Size and layout
 - Design for the iPhone SE 3rd generation, portrait: 375 x 667 points. Respect safe areas.
 - Everything for choosing and playing is on one screen (the radio's front), which fits without page scrolling.
-- Body text 18 px or larger; dial items 20 px (episode dates 16 px). Dial items are one line; a title too long for the window ends in "…".
+- Body text 18 px or larger; dial items 20 px, episode dates 18 px. Show and year items are one line. Episode titles may wrap to two lines; a title longer than that ends in "…".
 - Tap targets at least 56 x 56 px, at least 12 px apart. Play/Pause at least 96 px across.
 
 ### 2.2 Interaction
@@ -38,8 +38,8 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 
 ### 3.0 The dials
 The radio's front has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
-- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. All three windows are the same height. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
-- Drag up or down on the titles, or on a ridged wheel beside them. The wheel is at least 72 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
+- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Neighboring items are aligned toward the middle so their nearest line shows. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
+- Drag up or down on the titles, or on a ridged wheel beside them. The wheel is 56 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
 - A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
 - The list does not wrap around.
@@ -55,7 +55,7 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Turning the year dial moves the episode dial to that year's episode in progress, or else its first unplayed episode, or else its first episode.
   - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
 - **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
-- Each episode item, on one line: title, then date as mm/dd/yyyy ("04/22/1950"; "04/1950" or "1950" when only part is known). VoiceOver reads the date in full.
+- Each episode item: title (up to two lines), then date as mm/dd/yy ("04/22/50"; "04/50" when the day is unknown; "1950" when only the year is known). VoiceOver reads the date in full.
   - Played: grayed background and a check mark. Text stays at 7:1 contrast.
   - Partly played: background filled from the left in proportion to the amount heard.
   - Saved for offline: a downloaded mark.
