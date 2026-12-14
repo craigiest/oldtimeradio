@@ -11,9 +11,9 @@
   --cream: #efe4cc;
   --text: #2a1a10;
   --gold: #e8c877;
-  --played: #c9bb9d;
+  --played: var(--heard); /* played = fully filled with the in-progress color */
   --heard: #d9bf8a;
-  --played-text: #7a6754; /* deliberately quiet: about 2.8:1 on --played */
+  --played-text: #806a50; /* deliberately quiet: about 2.9:1 on --played */
   --needle: #d2442a;
 }
 
@@ -144,37 +144,38 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* Shading like the curve of a drum: steep from dark to medium near each
-     edge, then a long gentle fade to nothing at the center line.
-     Opacity = 0.95 x (1 - t)^2.2, t = 0 at the edge, 1 at the center,
-     sampled at 13 stops (generated; see git history). */
+  /* Shading like the curve of a drum, in neutral black so it reads as
+     shadow on glass rather than the brown faceplate: steep from medium-dark
+     near each edge, then gently to nothing at the center line.
+     Opacity = 0.6 x (1 - t)^3, t = 0 at the edge, 1 at the center,
+     sampled at 13 stops (generated). */
   background: linear-gradient(
-    #2a1a10f2 0.00%,
-    #2a1a10c8 4.17%,
-    #2a1a10a2 8.33%,
-    #2a1a1081 12.50%,
-    #2a1a1063 16.67%,
-    #2a1a104a 20.83%,
-    #2a1a1035 25.00%,
-    #2a1a1023 29.17%,
-    #2a1a1016 33.33%,
-    #2a1a100b 37.50%,
-    #2a1a1005 41.67%,
-    #2a1a1001 45.83%,
-    #2a1a1000 50.00%,
-    #2a1a1000 50.00%,
-    #2a1a1001 54.17%,
-    #2a1a1005 58.33%,
-    #2a1a100b 62.50%,
-    #2a1a1016 66.67%,
-    #2a1a1023 70.83%,
-    #2a1a1035 75.00%,
-    #2a1a104a 79.17%,
-    #2a1a1063 83.33%,
-    #2a1a1081 87.50%,
-    #2a1a10a2 91.67%,
-    #2a1a10c8 95.83%,
-    #2a1a10f2 100.00%);
+    #00000099 0.00%,
+    #00000076 4.17%,
+    #00000059 8.33%,
+    #00000041 12.50%,
+    #0000002d 16.67%,
+    #0000001e 20.83%,
+    #00000013 25.00%,
+    #0000000b 29.17%,
+    #00000006 33.33%,
+    #00000002 37.50%,
+    #00000001 41.67%,
+    #00000000 45.83%,
+    #00000000 50.00%,
+    #00000000 50.00%,
+    #00000000 54.17%,
+    #00000001 58.33%,
+    #00000002 62.50%,
+    #00000006 66.67%,
+    #0000000b 70.83%,
+    #00000013 75.00%,
+    #0000001e 79.17%,
+    #0000002d 83.33%,
+    #00000041 87.50%,
+    #00000059 91.67%,
+    #00000076 95.83%,
+    #00000099 100.00%);
 }
 .dial-item {
   position: absolute;

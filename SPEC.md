@@ -38,7 +38,7 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 
 ### 3.0 The dials
 The radio's front has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
-- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading runs from each edge to the center line along a curve: steep from dark to medium near the edges, then gently to nothing at the center. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
+- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading is a neutral shadow (not the faceplate's brown), running from each edge to the center line along a curve: steep near the edges, then gently to nothing at the center. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
 - Drag up or down on the titles, or on a ridged wheel beside them. The wheel is 56 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
 - A dial always comes to rest centered on one item. A drag follows the finger as far as it goes, including outside the window or wheel. A flick coasts, slows down and settles on an item, passing over dimmed (fully played) years.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
@@ -56,7 +56,7 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
 - **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
 - Each episode item: title (up to two lines), then date as mm/dd/yy ("04/22/50"; "04/50" when the day is unknown; "1950" when only the year is known). VoiceOver reads the date in full.
-  - Played: darker gray background, much lighter text (about 2.8:1 contrast: clearly de-emphasized, still legible) and a check mark. Played at 95% of the length or at the end.
+  - Played: filled all the way with the same color as the partly played fill, much lighter text (about 2.9:1 contrast: clearly de-emphasized, still legible) and a check mark. Played at 95% of the length or at the end.
   - Partly played: background filled from the left in proportion to the amount heard, growing as it plays (every 5 seconds).
   - Saved for offline: a downloaded mark.
 - **The scale and keys refer to the episode centered in the episode window.** If it is the episode loaded in the player, they show it live. Otherwise the scale shows its saved place, back 30 and forward 30 are disabled, and Play starts it (the episode playing before stops). The lock screen controls always control the loaded episode.

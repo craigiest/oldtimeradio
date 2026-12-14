@@ -6,7 +6,7 @@ const episodeCache = new Map();
 
 export function loadShows() {
   if (!showsPromise) {
-    showsPromise = fetch('data/shows.json?v=13').then((r) => {
+    showsPromise = fetch('data/shows.json?v=14').then((r) => {
       if (!r.ok) throw new Error(`shows.json: HTTP ${r.status}`);
       return r.json();
     });
@@ -17,7 +17,7 @@ export function loadShows() {
 /** Episodes of one show, in broadcast order. Loaded once, when first needed. */
 export function loadEpisodes(showId) {
   if (!episodeCache.has(showId)) {
-    const p = fetch(`data/${encodeURIComponent(showId)}.json?v=13`)
+    const p = fetch(`data/${encodeURIComponent(showId)}.json?v=14`)
       .then((r) => {
         if (!r.ok) throw new Error(`${showId}.json: HTTP ${r.status}`);
         return r.json();
