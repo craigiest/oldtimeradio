@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "defaultFavorites": [
+    "suspense",
+    "gunsmoke",
+    "philip-marlowe",
+    "lone-ranger",
+    "ranger-bill",
+    "superman",
+    "abbott-costello"
+  ],
+  "shows": [
+    {
+      "id": "suspense",
+      "name": "Suspense",
+      "genre": "Mystery and suspense",
+      "identifiers": [
+        "OTRR_Suspense_Singles"
+      ],
+      "episodeCount": 911
+    },
+    {
+      "id": "gunsmoke",
+      "name": "Gunsmoke",
+      "genre": "Western",
+      "identifiers": [
+        "OTRR_Gunsmoke_Singles"
+      ],
+      "episodeCount": 475
+    },
+    {
+      "id": "philip-marlowe",
+      "name": "Philip Marlowe",
+      "genre": "Detective and police",
+      "identifiers": [
+        "OTRR_Philip_Marlowe_Singles"
+      ],
+      "episodeCount": 105
+    },
+    {
+      "id": "lone-ranger",
+      "name": "The Lone Ranger",
+      "genre": "Western",
+      "identifiers": [
+        "OTRR_LoneRanger_Singles"
+      ],
+      "episodeCount": 2210
+    },
+    {
+      "id": "ranger-bill",
+      "name": "Ranger Bill",
+      "genre": "Adventure and family",
+      "identifiers": [
+        "OTRR_Ranger_Bill_Singles"
+      ],
+      "episodeCount": 218
+    },
+    {
+      "id": "superman",
+      "name": "Superman",
+      "genre": "Adventure and family",
+      "identifiers": [
+        "Superman_page01",
+        "Superman_page02",
+        "Superman_page03",
+        "Superman_page04",
+        "Superman_page05",
+        "Superman_page06",
+        "Superman_page07",
+        "Superman_page08",
+        "Superman_page09",
+        "Superman_page10",
+        "Superman_page11",
+        "Superman_page12",
+        "Superman_page13",
+        "Superman_page14",
+        "Superman_page15"
+      ],
+      "episodeCount": 1151
+    },
+    {
+      "id": "abbott-costello",
+      "name": "Abbott and Costello",
+      "genre": "Comedy",
+      "identifiers": [
+        "OTRR_Abbott_Costello_Singles"
+      ],
+      "episodeCount": 163
+    }
+  ]
+}

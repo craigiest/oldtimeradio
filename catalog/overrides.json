@@ -1,0 +1,18 @@
+{
+  "_about": "Hand corrections, kept when tools/build-catalog runs again. Key: \"<identifier>/<filename>\". Fields: title, date (YYYY-MM-DD, YYYY-MM or YYYY), number, exclude (true to drop the file). Any entry here also marks the episode as reviewed.",
+  "OTRR_LoneRanger_Singles/TheLoneRanger56-05-023376IOU.mp3": {
+    "title": "I.O.U."
+  },
+  "OTRR_Ranger_Bill_Singles/Ranger_Bill_xx-xx-xx_ep062_The_MountainThat_Moved.mp3": {
+    "title": "The Mountain That Moved"
+  },
+  "Superman_page01/400214_0002_Clark_Kent_MildMannered_Reporter.mp3": {
+    "title": "Clark Kent, Mild-Mannered Reporter"
+  },
+  "Superman_page01/39xxxx_0000_The_Origin_of_-_Audition_Pt_01.mp3": {
+    "title": "The Origin of Superman (audition), Part 1"
+  },
+  "Superman_page01/39xxxx_0000_The_Origin_of_-_Audition_Pt_02.mp3": {
+    "title": "The Origin of Superman (audition), Part 2"
+  }
+}

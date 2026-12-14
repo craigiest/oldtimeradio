@@ -1,0 +1,107 @@
+show,issue,title,date,number,identifier,file
+abbott-costello,duplicate dropped; kept OTRR_Abbott_Costello_Singles/AbbottAndCostello44-01-13AVisitToPeterLorresSanitarium.mp3,A Visit to Peter Lorre's Sanitarium,1944-01-13,,OTRR_Abbott_Costello_Singles,AbbottAndCostello44-01-13AVisitToPeterLorresSanitariumafrs.mp3
+abbott-costello,duplicate dropped; kept OTRR_Abbott_Costello_Singles/AbbottAndCostello45-05-03SpanishActingSchool.mp3,Spanish Acting School,1945-05-03,,OTRR_Abbott_Costello_Singles,AbbottAndCostello45-05-03SpanishActingSchoolafrs.mp3
+abbott-costello,duplicate dropped; kept OTRR_Abbott_Costello_Singles/AbbottAndCostello47-05-08NightInHauntedHouse.mp3,Night in Haunted House,1947-05-08,,OTRR_Abbott_Costello_Singles,AbbottAndCostello47-05-08NightInHauntedHouseafrs.mp3
+abbott-costello,duplicate dropped; kept OTRR_Abbott_Costello_Singles/AbbottAndCostello48-04-07LouIsNotFeelingWell.mp3,Lou Is Not Feeling Well,1948-04-07,,OTRR_Abbott_Costello_Singles,AbbottAndCostello48-04-07LouIsNotFeelingWellafrs.mp3
+abbott-costello,excluded: not an episode (pattern in sources.json),,,,OTRR_Abbott_Costello_Singles,01 Abbott and Costello Audio Bio.mp3
+abbott-costello,extra text before the date: Kids Show,Guest: Arthur Lake (Kids Show),1948-01-10,,OTRR_Abbott_Costello_Singles,AbbottAndCostelloKidsShow48-01-10Guest-ArthurLake.mp3
+abbott-costello,extra text before the date: Kids Show,Guest: Norma Jean Nilsson (Kids Show),1948-01-31,,OTRR_Abbott_Costello_Singles,AbbottAndCostelloKidsShow48-01-31Guest-NormaJeanNilsson.mp3
+abbott-costello,extra text before the date: Kids Show,Guest: Red Ryder (Kids Show),1948-09-11,,OTRR_Abbott_Costello_Singles,AbbottAndCostelloKidsShow48-09-11Guest-RedRyder.mp3
+abbott-costello,extra text before the date: Kids Show,Guest: Larry Stevens (Kids Show),1948-12-11,,OTRR_Abbott_Costello_Singles,AbbottAndCostelloKidsShow48-12-11Guest-LarryStevens.mp3
+abbott-costello,extra text before the date: Kids Show,Guest: Lillian Roth (Kids Show),1948-12-18,,OTRR_Abbott_Costello_Singles,AbbottAndCostelloKidsShow48-12-18Guest-LillianRoth.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 53-03-14 (047) Cyclone.MP3,Cyclone,1953-03-14,47,OTRR_Gunsmoke_Singles,Gunsmoke_53-03-14_047_Cyclone.MP3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 53-07-25 (066) Hickok.mp3,Hickock,1953-07-25,66,OTRR_Gunsmoke_Singles,Gunsmoke 53-07-25 (066) Hickock.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 53-09-26 (075) Fawn.mp3,Fawn,1953-09-26,75,OTRR_Gunsmoke_Singles,Gunsmoke_53-09-26_075_Fawn.MP3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 54-09-06 (125) The Promise aka The Handcuffs.mp3,The Promise aka the Handcuffs,1954-09-06,125,OTRR_Gunsmoke_Singles,Gunsmoke 54-09-06 (125) The Promise.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 57-03-17 (258) Spring Freshet (more complete).mp3,"Spring Freshet (better sound, less complete)",1957-03-17,258,OTRR_Gunsmoke_Singles,"Gunsmoke 57-03-17 (258) Spring Freshet (better sound, less complete).mp3"
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke 57-07-21 (276) Kitty Caught.mp3,Kitty Caught,1957-07-21,276,OTRR_Gunsmoke_Singles,Gunsmoke 57-07-21 (276) Kitty Caught (AFRTS).mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_53-10-03_076_How_to_Kill_a_Friend.MP3,How to Kill a Friend,1953-10-03,76,OTRR_Gunsmoke_Singles,Gunsmoke 53-10-03 (076) How to Kill a Friend.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_53-10-17_078_Yorky.MP3,Yorky,1953-10-17,78,OTRR_Gunsmoke_Singles,Gunsmoke 53-10-17 (078) Yorky.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_58-06-01_321_Quarter_Horse_reused_script.Mp3,Quarter Horse,1958-06-01,321,OTRR_Gunsmoke_Singles,Gunsmoke 58-06-01 (321) Quarter Horse.Mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_58-11-02_343_Old_Mans_Gold.MP3,Old Man's Gold,1958-11-02,343,OTRR_Gunsmoke_Singles,Gunsmoke 58-11-02 (343) Old Man's Gold.mp3
+gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_60-05-22_424_Marryin_Bertha.MP3,Marryin' Bertha,1960-05-22,424,OTRR_Gunsmoke_Singles,Gunsmoke 60-05-22 (424) Marryin' Bertha.MP3
+gunsmoke,excluded: not an episode (pattern in sources.json),,,,OTRR_Gunsmoke_Singles,Howard McNear Biography.mp3
+gunsmoke,title has a recording note,"The Railroad (pre-cut, not final version)",1952-09-26,,OTRR_Gunsmoke_Singles,"Gunsmoke 52-09-26 (xxx) The Railroad (pre-cut, not final version).mp3"
+gunsmoke,title has a recording note,Spring Freshet (more complete),1957-03-17,258,OTRR_Gunsmoke_Singles,Gunsmoke 57-03-17 (258) Spring Freshet (more complete).mp3
+gunsmoke,title tag says: What the Whisky Drummer Heard,What the Whiskey Drummer Heard,1954-04-17,104,OTRR_Gunsmoke_Singles,Gunsmoke 54-04-17 (104) What the Whiskey Drummer Heard.mp3
+gunsmoke,title tag says: The Impostor,The Imposter,1960-07-24,433,OTRR_Gunsmoke_Singles,Gunsmoke 60-07-24 (433) The Imposter.mp3
+gunsmoke,title tag says: The Peace Officier,The Peace Officer,1960-09-04,439,OTRR_Gunsmoke_Singles,Gunsmoke 60-09-04 (439) The Peace Officer.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger43-09-011656LogansLegacy.mp3,Logan's Legacy,1943-09-01,1656,OTRR_LoneRanger_Singles,TheLoneRanger43-09-011656LogansLegacyafrs.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger48-06-30xxxx15thAnniversarykeca.mp3,15th Anniversary,1948-06-30,,OTRR_LoneRanger_Singles,TheLoneRanger48-06-30xxxx15thAnniversarynetwork.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger50-10-272774MarkedForDeath.mp3,Marked for Death,1950-10-27,2774,OTRR_LoneRanger_Singles,TheLoneRanger50-10-272774MarkedForDeathsri.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger50-12-152795CallToTheColors.mp3,Call to the Colors,1950-12-15,2716,OTRR_LoneRanger_Singles,TheLoneRanger50-12-152716CallToTheColorssri.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger54-10-083128ReturnOfCavendish-Buick.mp3,Return of Cavendish - General Mills,1954-10-08,3128,OTRR_LoneRanger_Singles,TheLoneRanger54-10-083128ReturnOfCavendish-GeneralMills.mp3
+lone-ranger,duplicate dropped; kept OTRR_LoneRanger_Singles/TheLoneRanger56-03-303361FloodWatersmaritaBread.mp3,Flood Waters (Wheaties),1956-03-30,3361,OTRR_LoneRanger_Singles,TheLoneRanger56-03-303361FloodWaterswheaties.mp3
+lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 00 Introduction to the Old Time Radio Researchers Group.mp3
+lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 01 Series Synopsis - Lone Ranger.mp3
+lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 02 Star Biography - Brace Beemer.mp3
+lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 03 Star Biography - Earle Graser.mp3
+lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 04 Star Biography - George Seaton.mp3
+lone-ranger,very short (2 min 50 s): may not be an episode,Tribute to Earl Grazer,1941-04-10,0,OTRR_LoneRanger_Singles,TheLoneRanger41-04-100000TributeToEarlGrazer.mp3
+philip-marlowe,title tag says: Rushton Hickory,The Rustin Hickory,1949-09-10,49,OTRR_Philip_Marlowe_Singles,Philip_Marlowe_49-09-10_ep049_The_Rustin_Hickory.mp3
+philip-marlowe,title tag says: The Tail of the Mermaid,The Tale of the Mermaid,1949-10-01,52,OTRR_Philip_Marlowe_Singles,Philip_Marlowe_49-10-01_ep052_The_Tale_of_the_Mermaid.mp3
+philip-marlowe,title tag says: Golden Cobra,The Gold Cobra,1950-06-21,89,OTRR_Philip_Marlowe_Singles,Philip_Marlowe_50-06-21_ep089_The_Gold_Cobra.mp3
+philip-marlowe,title tag says: The Seaside Sabbatical,A Seaside Sabbatical,1951-07-07,104,OTRR_Philip_Marlowe_Singles,Philip_Marlowe_51-07-07_ep104_A_Seaside_Sabbatical.mp3
+ranger-bill,duplicate dropped; kept OTRR_Ranger_Bill_Singles/Ranger_Bill_60-09-16_ep090_The_Foremans_Accident_aka_Trouble_In_Tunnel_13.mp3,The Foreman's Accident aka Trouble in Tunnel 13,1960-09-16,90,OTRR_Ranger_Bill_Singles,Ranger_Bill_60-09-16_ep090_The_Foremans_Accident_aka_Trouble_In_Tunnel_13_-_Copy.mp3
+ranger-bill,duplicate dropped; kept OTRR_Ranger_Bill_Singles/Ranger_Bill_60-09-28_ep084_Ronnies_Bear_aka_The_Mad_Bear_aka_Cub_Trouble.mp3,Ronnie's Bear aka the Mad Bear aka Cub Trouble,1960-09-28,84,OTRR_Ranger_Bill_Singles,Ranger_Bill_60-09-28_ep084_Ronnies_Bear_aka_The_Mad_Bear_aka_Cub_Trouble_-_Copy.mp3
+ranger-bill,duplicate dropped; kept OTRR_Ranger_Bill_Singles/Ranger_Bill_60-10-08_ep085_Henrys_History_Lesson_aka_Henrys_Wagon_Train_Dream.mp3,Henry's History Lesson aka Henry's Wagon Train Dream,1960-10-08,85,OTRR_Ranger_Bill_Singles,Ranger_Bill_60-10-08_ep085_Henrys_History_Lesson_aka_Henrys_Wagon_Train_Dream_-_Copy.mp3
+ranger-bill,no episode number,First Snow,1950-10-02,,OTRR_Ranger_Bill_Singles,Ranger_Bill_50-10-02_epxxx_First_Snow.mp3
+ranger-bill,no episode number,The End of the Rope,1954-08-04,,OTRR_Ranger_Bill_Singles,Ranger_Bill_54-08-04_epxxx_The_End_Of_The_Rope.mp3
+ranger-bill,no episode number,The Outsider,1957-11-06,,OTRR_Ranger_Bill_Singles,Ranger_Bill_57-11-06_epxxx_The_Outsider.mp3
+ranger-bill,no episode number,Charlie's Nightmare,1959-01-21,,OTRR_Ranger_Bill_Singles,Ranger_Bill_59-01-21_epxxx_Charlies_Nightmare.mp3
+ranger-bill,no episode number,The White Buffalo,1961-10-25,,OTRR_Ranger_Bill_Singles,Ranger_Bill_61-10-25_epxxx_The_White_Buffalo.mp3
+ranger-bill,no episode number,Spirits and Spirit,,,OTRR_Ranger_Bill_Singles,Ranger_Bill_xx-xx-xx_epxxx_Spirits_And_Spirit.mp3
+superman,duplicate dropped; kept Superman_page06/450216_641_The_Space_Shell_Part_5_Of_12.mp3,"The Space Shell, Part 5",1945-02-16,968,Superman_page06,450216_0968_The_Space_Shell_Pt_05.mp3
+superman,duplicate dropped; kept Superman_page06/450925_1125_The_Meteor_From_Krypton_Pt_02.mp3,The Meteor from Krypton,1945-09-25,1125,Superman_page06,450925-1125_The_Meteor_From_Krypton.mp3
+superman,duplicate dropped; kept Superman_page06/450926_1126_The_Scarlet_Widow_Pt_01.mp3,The Scarlet Widow,1945-09-26,1126,Superman_page06,450926-1126_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/450927_1127_The_Scarlet_Widow_Pt_02.mp3,The Scarlet Widow,1945-09-27,1127,Superman_page06,450927-1127_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/450928_1128_The_Scarlet_Widow_Pt_03.mp3,The Scarlet Widow,1945-09-28,1128,Superman_page06,450928-1128_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451001_1129_The_Scarlet_Widow_Pt_04.mp3,The Scarlet Widow,1945-10-01,1129,Superman_page06,451001-1129_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451002_1130_The_Scarlet_Widow_Pt_05.mp3,The Scarlet Widow,1945-10-02,1130,Superman_page06,451002-1130_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451003_1131_The_Scarlet_Widow_Pt_06.mp3,The Scarlet Widow,1945-10-03,1131,Superman_page06,451003-1131_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451004_1132_The_Scarlet_Widow_Pt_07.mp3,The Scarlet Widow,1945-10-04,1132,Superman_page06,451004-1132_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451005_1133_The_Scarlet_Widow_Pt_08.mp3,The Scarlet Widow,1945-10-05,1133,Superman_page06,451005-1133_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451008_1134_The_Scarlet_Widow_Pt_09.mp3,The Scarlet Widow,1945-10-08,1134,Superman_page06,451008-1134_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page06/451009_1135_The_Scarlet_Widow_Pt_10.mp3,The Scarlet Widow,1945-10-09,1135,Superman_page06,451009-1135_The_Scarlet_Widow.mp3
+superman,duplicate dropped; kept Superman_page07/451010_1136_The_Atom_Man_Pt_01.mp3,The Atom Man,1945-10-10,1136,Superman_page07,451010-1136_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451011_1137_The_Atom_Man_Pt_02.mp3,The Atom Man,1945-10-11,1137,Superman_page07,451011-1137_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451012_1138_The_Atom_Man_Pt_03.mp3,The Atom Man,1945-10-12,1138,Superman_page07,451012-1138_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451015_1139_The_Atom_Man_Pt_04.mp3,The Atom Man,1945-10-15,1139,Superman_page07,451015-1139_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451016_1140_The_Atom_Man_Pt_05.mp3,The Atom Man,1945-10-16,1140,Superman_page07,451016-1140_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451017_1141_The_Atom_Man_Pt_06.mp3,The Atom Man,1945-10-17,1141,Superman_page07,451017-1141_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451018_1142_The_Atom_Man_Pt_07.mp3,The Atom Man,1945-10-18,1142,Superman_page07,451018-1142_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451019_1143_The_Atom_Man_Pt_08.mp3,The Atom Man,1945-10-19,1143,Superman_page07,451019-1143_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451022_1144_The_Atom_Man_Pt_09.mp3,The Atom Man,1945-10-22,1144,Superman_page07,451022-1144_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451023_1145_The_Atom_Man_Pt_10.mp3,The Atom Man,1945-10-23,1145,Superman_page07,451023-1145_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451024_1146_The_Atom_Man_Pt_11.mp3,The Atom Man,1945-10-24,1146,Superman_page07,451024-1146_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451025_1147_The_Atom_Man_Pt_12.mp3,The Atom Man,1945-10-25,1147,Superman_page07,451025-1147_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451026_1148_The_Atom_Man_Pt_13.mp3,The Atom Man,1945-10-26,1148,Superman_page07,451026-1148_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451029_1149_The_Atom_Man_Pt_14.mp3,The Atom Man,1945-10-29,1149,Superman_page07,451029-1149_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451030_1150_The_Atom_Man_Pt_15.mp3,The Atom Man,1945-10-30,1150,Superman_page07,451030-1150_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451031_1151_The_Atom_Man_Pt_16.mp3,The Atom Man,1945-10-31,1151,Superman_page07,451031-1151_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451101_1152_The_Atom_Man_Pt_17.mp3,The Atom Man,1945-11-01,1152,Superman_page07,451101-1152_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451102_1153_The_Atom_Man_Pt_18.mp3,The Atom Man,1945-11-02,1153,Superman_page07,451102-1153_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451105_1154_The_Atom_Man_Pt_19.mp3,The Atom Man,1945-11-05,1154,Superman_page07,451105-1154_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451106_1155_The_Atom_Man_Pt_20.mp3,The Atom Man,1945-11-06,1155,Superman_page07,451106-1155_The_Atom_Man.mp3
+superman,duplicate dropped; kept Superman_page07/451107_1156_Atom_Man_In_Metropolis_Pt_01.mp3,Atom Man in Metropolis,1945-11-07,1156,Superman_page07,451107-1156_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451108_1157_Atom_Man_In_Metropolis_Pt_02.mp3,Atom Man in Metropolis,1945-11-08,1157,Superman_page07,451108-1157_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451109_1158_Atom_Man_In_Metropolis_Pt_03.mp3,Atom Man in Metropolis,1945-11-09,1158,Superman_page07,451109-1158_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451112_1159_Atom_Man_In_Metropolis_Pt_04.mp3,Atom Man in Metropolis,1945-11-12,1159,Superman_page07,451112-1159_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451113_1160_Atom_Man_In_Metropolis_Pt_05.mp3,Atom Man in Metropolis,1945-11-13,1160,Superman_page07,451113-1160_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451114_1161_Atom_Man_In_Metropolis_Pt_06.mp3,Atom Man in Metropolis,1945-11-14,1161,Superman_page07,451114-1161_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451115_1162_Atom_Man_In_Metropolis_Pt_07.mp3,Atom Man in Metropolis,1945-11-15,1162,Superman_page07,451115-1162_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451116_1163_Atom_Man_In_Metropolis_Pt_08.mp3,Atom Man in Metropolis,1945-11-16,1163,Superman_page07,451116-1163_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451119_1164_Atom_Man_In_Metropolis_Pt_09.mp3,Atom Man in Metropolis,1945-11-19,1164,Superman_page07,451119-1164_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451120_1165_Atom_Man_In_Metropolis_Pt_10.mp3,Atom Man in Metropolis,1945-11-20,1165,Superman_page07,451120-1165_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451121_1166_Atom_Man_In_Metropolis_Pt_11.mp3,Atom Man in Metropolis,1945-11-21,1166,Superman_page07,451121-1166_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451122_1167_Atom_Man_In_Metropolis_Pt_12.mp3,Atom Man in Metropolis,1945-11-22,1167,Superman_page07,451122-1167_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451123_1168_Atom_Man_In_Metropolis_Pt_13.mp3,Atom Man in Metropolis,1945-11-23,1168,Superman_page07,451123-1168_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451126_1169_Atom_Man_In_Metropolis_Pt_14.mp3,Atom Man in Metropolis,1945-11-26,1169,Superman_page07,451126-1169_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451127_1170_Atom_Man_In_Metropolis_Pt_15.mp3,Atom Man in Metropolis,1945-11-27,1170,Superman_page07,451127-1170_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451128_1171_Atom_Man_In_Metropolis_Pt_16.mp3,Atom Man in Metropolis,1945-11-28,1171,Superman_page07,451128-1171_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451129_1172_Atom_Man_In_Metropolis_Pt_17.mp3,Atom Man in Metropolis,1945-11-29,1172,Superman_page07,451129-1172_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451130_1173_Atom_Man_In_Metropolis_Pt_18.mp3,Atom Man in Metropolis,1945-11-30,1173,Superman_page07,451130-1173_Atom_Man_In_Metropolis.mp3
+superman,duplicate dropped; kept Superman_page07/451203_1174_Atom_Man_In_Metropolis_Pt_19.mp3,Atom Man in Metropolis,1945-12-03,1174,Superman_page07,451203-1174_Atom_Man_In_Metropolis.mp3
+superman,title has a recording note,Mystery of the Little Men (Repeat),1949-12-31,70,Superman_page15,491231_0070_Mystery_Of_The_Little_Men_Repeat.mp3
+superman,title has a recording note,The Story of Marina Baum (Repeat),1950-11-23,123,Superman_page15,501123_0123_The_Story_Of_Marina_Baum_Repeat.mp3
+superman,title tag says: Fred Allen Interviews Writer Jerry Siegel,"The Yellow Mask and the Five Million Dollar Jewel Robbery, Part 2",1940-10-09,104,Superman_page02,401009_0104_The_Yellow_Mask_and_the_Five_Million_Dollar_Jewel_Robbery_Pt_02.mp3
