@@ -105,38 +105,65 @@ textarea {
 /* ---------- Dial screen (test 5) ---------- */
 body.dial-open { overflow: hidden; position: fixed; inset: 0; overscroll-behavior: none; }
 
+/* Wood cabinet */
 #dial-screen {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: var(--brown);
   overscroll-behavior: none;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background-color: #8e3f22;
+  background-image:
+    radial-gradient(140% 50% at 20% 0%, #ffffff1f 0%, #0000 55%),
+    linear-gradient(90deg, #0003, #0000 12%, #0000 88%, #0003),
+    repeating-linear-gradient(91deg, #0000 0 7px, #5a210f22 7px 9px, #0000 9px 19px, #c0643c1a 19px 22px, #0000 22px 31px),
+    repeating-linear-gradient(89deg, #0000 0 23px, #3d16081c 23px 24px, #0000 24px 47px),
+    linear-gradient(#9b4a2a, #82381d 60%, #6e2e17);
 }
 #dial-screen[hidden] { display: none; }
 
+/* Brass trim around a dark interior, holding grille, dials and keys */
 .case {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
-    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-  background:
-    radial-gradient(120% 60% at 30% 0%, #5a3a28 0%, transparent 60%),
-    linear-gradient(#45291c, var(--brown) 40%, #301c12);
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #1d130d;
+  border: 3px solid #c9a24f;
+  box-shadow:
+    0 0 0 1px #6b4a17,
+    inset 0 0 0 1px #f3d98e,
+    inset 0 3px 10px #000c,
+    0 2px 4px #0007;
 }
 
-/* Speaker fabric: decorative, first to shrink */
+/* Speaker grille: light, embossed weave; decorative, first to shrink */
 .fabric {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  border-radius: 14px;
-  background-color: var(--tan);
+  border-radius: 4px;
+  background-color: #ecc9a2;
   background-image:
-    repeating-linear-gradient(0deg, #0000 0 2px, #00000014 2px 3px),
-    repeating-linear-gradient(90deg, #0000 0 2px, #ffffff1f 2px 3px),
-    repeating-linear-gradient(90deg, #0000 0 5px, #0000000d 5px 6px);
-  box-shadow: inset 0 2px 8px #0007, 0 1px 0 #ffffff22;
+    radial-gradient(ellipse 5px 3px at 6px 5px, #fff3 0 60%, #0000 70%),
+    radial-gradient(ellipse 5px 3px at 6px 6px, #7a4a2533 0 60%, #0000 70%),
+    repeating-linear-gradient(0deg, #0000 0 10px, #8b5a3533 10px 11px, #fff5 11px 12px),
+    repeating-linear-gradient(90deg, #0000 0 11px, #8b5a3526 11px 12px, #fff4 12px 13px),
+    linear-gradient(#f2d4b0, #e3bb92);
+  background-size: 12px 12px, 12px 12px, auto, auto, auto;
+  border: 2px solid #b8893f;
+  box-shadow: inset 0 2px 6px #0006, 0 0 0 2px #120b07;
+}
+.fabric .logo {
+  position: absolute;
+  right: 6%;
+  bottom: 10%;
+  width: min(62%, 300px);
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 1px 0 #fff6);
 }
 
 .dial-row {
@@ -241,22 +268,45 @@ body.dial-open { overflow: hidden; position: fixed; inset: 0; overscroll-behavio
   pointer-events: none;
 }
 
-.controls {
+/* Cream key bed with piano keys that press straight in */
+.keybed {
   flex: 0 0 auto;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 6px;
+  background: linear-gradient(#e9dcc0, #d6c4a0);
+  box-shadow: inset 0 2px 4px #0006, inset 0 -1px 0 #fff8;
 }
-.key { min-width: 96px; font-weight: 700; }
-.key.play {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  padding: 0;
+.pkey {
+  flex: 1 1 0;
+  min-height: 80px;
+  min-width: 56px;
+  border-radius: 6px 6px 10px 10px;
+  border: 1px solid #b3a07a;
+  color: var(--text);
+  font-weight: 700;
+  background:
+    linear-gradient(90deg, #0000 0 4%, #ffffff80 8%, #0000 20%, #0000 85%, #0000001a 100%),
+    linear-gradient(#fffaf0, #f1e6cc 55%, #ddcca8);
+  box-shadow:
+    0 4px 6px #0005,
+    inset 0 2px 0 #fff,
+    inset 0 -3px 0 #c9b68f;
+  transition: transform 60ms, box-shadow 60ms, filter 60ms;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.pkey.play { flex: 2 1 0; min-width: 120px; }
+/* Pressed in: smaller and set back into the bed, evenly, without tilting down */
+.pkey:active {
+  transform: scale(0.95);
+  filter: brightness(0.94);
+  box-shadow:
+    0 1px 1px #0005,
+    inset 0 2px 5px #0003,
+    inset 0 -1px 0 #c9b68f;
 }
 
 .choice { border: 1px solid #cbbd9c; border-radius: 10px; margin: 12px 0; padding: 8px 12px; }

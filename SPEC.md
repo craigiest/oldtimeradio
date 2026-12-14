@@ -24,12 +24,16 @@ A web app that lets an elderly listener play old time radio programs from the In
 - No pop-ups, vanishing toasts, ads, accounts or notifications.
 - Error messages are one plain sentence plus one button.
 
-### 2.3 Look: subtly skeuomorphic tabletop radio
-- Materials: brown bakelite case, ivory bakelite buttons and knobs, light tan woven speaker fabric.
-- Starting colors: brown `#3B2418`, ivory `#F3E9D2`, tan `#CDB58A`, text brown `#2A1A10`.
-- Text sits only on solid ivory or solid brown, never on the fabric texture. Contrast at least 7:1.
-- Depth from soft highlights and shadows; buttons visibly press in. Keep decoration quiet.
-- Textures are CSS or small local files, so they work offline. No images of real radio brands.
+### 2.3 Look: subtly skeuomorphic 1950s tabletop radio
+Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). Borrow its materials, not its brand, name or dial markings.
+- **Cabinet:** reddish-brown wood grain with rounded corners, around a thin brass trim line and a dark interior.
+- **Speaker grille:** light peach-cream with an embossed woven pattern. It carries a gold script "Old Time Radio" logo, set at a slight upward angle near the lower right, like a maker's script badge.
+- **Dial windows:** solid ivory, set into the interior. **Wheels:** black bakelite, ridged and raised.
+- **Buttons:** cream piano keys in a cream key bed. A pressed key moves straight in (shrinks slightly and its shadow tightens); it does not tilt or drop down. Round ivory buttons only where a key does not fit.
+- Starting colors: wood `#8E3F22`, brass `#C9A24F`, interior `#1D130D`, grille `#ECC9A2`, ivory `#F3E9D2`, text brown `#2A1A10`.
+- Readable text sits only on solid ivory, cream or solid dark brown, never on the wood or grille texture. Contrast at least 7:1. The logo is decoration, not information, and is exempt.
+- Depth from soft highlights and shadows. Keep decoration quiet.
+- Textures are CSS or small local files, so they work offline. The logo is a local SVG drawn from the Yellowtail font (Apache License 2.0); no font is loaded at run time. No images or names of real radio brands.
 
 ## 3. Screens
 
