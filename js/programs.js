@@ -1,11 +1,12 @@
-// The static catalog in catalog/, built by tools/build-catalog.
+// The static program lists in data/, built by tools/build-catalog.
+// (Not named "catalog": some iPhone content blockers refuse such addresses.)
 
 let showsPromise = null;
 const episodeCache = new Map();
 
 export function loadShows() {
   if (!showsPromise) {
-    showsPromise = fetch('catalog/shows.json').then((r) => {
+    showsPromise = fetch('data/shows.json').then((r) => {
       if (!r.ok) throw new Error(`shows.json: HTTP ${r.status}`);
       return r.json();
     });
@@ -16,7 +17,7 @@ export function loadShows() {
 /** Episodes of one show, in broadcast order. Loaded once, when first needed. */
 export function loadEpisodes(showId) {
   if (!episodeCache.has(showId)) {
-    const p = fetch(`catalog/${encodeURIComponent(showId)}.json`)
+    const p = fetch(`data/${encodeURIComponent(showId)}.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`${showId}.json: HTTP ${r.status}`);
         return r.json();

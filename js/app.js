@@ -1,7 +1,7 @@
 // Old Time Radio: Home (show, year and episode dials) and Player.
 
 import { createDial } from './dial.js';
-import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './catalog.js';
+import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './programs.js';
 import { episodeKey, progressForShow, getState, setState, persist, checkStorage } from './db.js';
 import { createPlayer } from './player.js';
 

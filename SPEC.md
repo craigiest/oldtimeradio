@@ -113,7 +113,7 @@ Home has three dials, one above another: show, then year, then episode. They are
 ## 7. Catalog
 The app never searches archive.org at run time, and never builds catalog entries itself. The catalog is made in advance and served with the app; a show can be offered in Settings only once the script has built it. A script in the repo (`tools/build-catalog`) reads `https://archive.org/metadata/<identifier>` and writes static JSON that is committed to the repo.
 
-**Files:** `catalog/shows.json` (id, name, genre, grouping for the year dial, source identifiers, episode count) and `catalog/<show-id>.json` (episodes: identifier, filename, title, air date, duration, size). Load a show's file only when needed.
+**Files:** `data/shows.json` (id, name, genre, grouping for the year dial, source identifiers, episode count) and `data/<show-id>.json` (episodes: identifier, filename, title, air date, duration, size). Load a show's file only when needed.
 
 **Script rules:**
 - One MP3 per episode; skip PDFs, images, text and duplicate formats.
@@ -121,7 +121,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Parse the date from the filename or metadata. If unknown, show no date and sort by episode number.
 - Remove duplicate broadcasts. Keep multi-part stories in order.
 - A show may draw on several archive items.
-- Write `catalog/review.csv` listing every title it could not parse cleanly. Corrections go in `catalog/overrides.json`, which survives rebuilds.
+- Write `data/review.csv` listing every title it could not parse cleanly. Corrections go in `data/overrides.json`, which survives rebuilds.
 - Fail if an identifier returns no playable files. Never guess an identifier.
 
 **Default favorites:** Suspense, Gunsmoke, Philip Marlowe, The Lone Ranger, Ranger Bill, Superman, Abbott and Costello.

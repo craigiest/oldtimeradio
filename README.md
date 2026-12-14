@@ -9,7 +9,7 @@ Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (Home wi
 | Path | What |
 |---|---|
 | `index.html`, `css/app.css`, `js/` | The app. No build step: plain HTML, CSS and JavaScript modules. |
-| `catalog/` | Static show and episode lists (see below). |
+| `data/` | Static show and episode lists (see below). Not named "catalog": some iPhone content blockers refuse web addresses containing that word. |
 | `tools/` | The catalog script and its tests. |
 | `phase0/` | The Phase 0 test page. Not part of the app. |
 
@@ -33,7 +33,7 @@ Install first, then set up inside the installed app: data set up in Safari does 
 
 ## Rebuild the catalog
 
-The app never searches archive.org. It reads the static files in `catalog/`, which `tools/build-catalog` writes from `https://archive.org/metadata/<identifier>`.
+The app never searches archive.org. It reads the static files in `data/`, which `tools/build-catalog` writes from `https://archive.org/metadata/<identifier>`.
 
 Requirements: Python 3.8 or newer (standard library only) and an internet connection.
 
@@ -45,18 +45,18 @@ It writes:
 
 | File | What it holds |
 |---|---|
-| `catalog/shows.json` | Each show's id, name, genre, `groupBy` (`year`, or `number` for shows sorted by episode number; used by the year dial), archive.org identifiers and episode count, plus the default favorites. |
-| `catalog/<show-id>.json` | That show's episodes in broadcast order: identifier, file, title, air date, episode number, duration (seconds), size (bytes). |
-| `catalog/review.csv` | Everything a person should check: titles that could not be parsed cleanly, duplicates dropped, files excluded. |
+| `data/shows.json` | Each show's id, name, genre, `groupBy` (`year`, or `number` for shows sorted by episode number; used by the year dial), archive.org identifiers and episode count, plus the default favorites. |
+| `data/<show-id>.json` | That show's episodes in broadcast order: identifier, file, title, air date, episode number, duration (seconds), size (bytes). |
+| `data/review.csv` | Everything a person should check: titles that could not be parsed cleanly, duplicates dropped, files excluded. |
 
 It writes nothing if any identifier fails or has no MP3 files.
 
 ### Inputs you edit
 
-- `catalog/sources.json`: the shows, their genre, the names to strip from filenames, the sort order (`date`, or `number` when air dates are missing), patterns for files that are not episodes, and the archive.org identifiers. Add an identifier only after checking the item on archive.org.
-- `catalog/overrides.json`: corrections, keyed by `"<identifier>/<filename>"`. Fields: `title`, `date` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), `number`, `exclude: true`, `reviewed: true` (accept as built), `note` (why; ignored by the script). They survive rebuilds, and any entry marks that file as reviewed so it leaves `review.csv`.
+- `data/sources.json`: the shows, their genre, the names to strip from filenames, the sort order (`date`, or `number` when air dates are missing), patterns for files that are not episodes, and the archive.org identifiers. Add an identifier only after checking the item on archive.org.
+- `data/overrides.json`: corrections, keyed by `"<identifier>/<filename>"`. Fields: `title`, `date` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), `number`, `exclude: true`, `reviewed: true` (accept as built), `note` (why; ignored by the script). They survive rebuilds, and any entry marks that file as reviewed so it leaves `review.csv`.
 
-Workflow: run the script, read `review.csv`, add overrides, run again, commit `catalog/`.
+Workflow: run the script, read `review.csv`, add overrides, run again, commit `data/`.
 
 `--cache DIR` keeps the downloaded metadata in `DIR` and reuses it, which is quicker while adding overrides.
 

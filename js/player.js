@@ -1,7 +1,7 @@
 // Playback: one plain <audio> element (no Web Audio, which can go silent
 // when the iPhone locks), saved positions, lock screen controls.
 
-import { audioUrl } from './catalog.js';
+import { audioUrl } from './programs.js';
 import { episodeKey, putProgress } from './db.js';
 
 const SAVE_EVERY_S = 5;
