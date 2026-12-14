@@ -7,10 +7,22 @@ const DB_NAME = 'oldtimeradio';
 const DB_VERSION = 1;
 let dbPromise = null;
 
+const OPEN_TIMEOUT_MS = 4000;
+export let lastDbError = null;
+
 function open() {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
-    const r = indexedDB.open(DB_NAME, DB_VERSION);
+    // Safari can leave an open request unanswered; give up rather than hang.
+    const timer = setTimeout(() => reject(new Error('database did not open')), OPEN_TIMEOUT_MS);
+    let r;
+    try {
+      r = indexedDB.open(DB_NAME, DB_VERSION);
+    } catch (e) {
+      clearTimeout(timer);
+      reject(e);
+      return;
+    }
     r.onupgradeneeded = () => {
       const db = r.result;
       if (!db.objectStoreNames.contains('progress')) {
@@ -19,8 +31,13 @@ function open() {
       }
       if (!db.objectStoreNames.contains('state')) db.createObjectStore('state');
     };
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
+    r.onsuccess = () => { clearTimeout(timer); resolve(r.result); };
+    r.onerror = () => { clearTimeout(timer); reject(r.error); };
+    r.onblocked = () => { clearTimeout(timer); reject(new Error('database blocked')); };
+  }).catch((e) => {
+    lastDbError = e;
+    throw e; // stays rejected: no saving this session, but no more waiting
+
   });
   return dbPromise;
 }
@@ -43,14 +60,24 @@ export function episodeKey(ep) {
 
 /** All progress records for one show, as a Map keyed by episode key. */
 export async function progressForShow(showId) {
-  const s = await store('progress', 'readonly');
-  const list = await req(s.index('show').getAll(showId));
-  return new Map(list.map((r) => [r.key, r]));
+  try {
+    const s = await store('progress', 'readonly');
+    const list = await req(s.index('show').getAll(showId));
+    return new Map(list.map((r) => [r.key, r]));
+  } catch (e) {
+    lastDbError = e;
+    return new Map();
+  }
 }
 
 export async function putProgress(rec) {
-  const s = await store('progress', 'readwrite');
-  return req(s.put(rec));
+  try {
+    const s = await store('progress', 'readwrite');
+    return await req(s.put(rec));
+  } catch (e) {
+    lastDbError = e;
+    return undefined;
+  }
 }
 
 export async function deleteProgressForShow(showId) {
@@ -60,14 +87,24 @@ export async function deleteProgressForShow(showId) {
 }
 
 export async function getState(key, fallback = null) {
-  const s = await store('state', 'readonly');
-  const v = await req(s.get(key));
-  return v === undefined ? fallback : v;
+  try {
+    const s = await store('state', 'readonly');
+    const v = await req(s.get(key));
+    return v === undefined ? fallback : v;
+  } catch (e) {
+    lastDbError = e;
+    return fallback;
+  }
 }
 
 export async function setState(key, value) {
-  const s = await store('state', 'readwrite');
-  return req(s.put(value, key));
+  try {
+    const s = await store('state', 'readwrite');
+    return await req(s.put(value, key));
+  } catch (e) {
+    lastDbError = e;
+    return undefined;
+  }
 }
 
 /** Ask the browser not to clear our data under storage pressure. */

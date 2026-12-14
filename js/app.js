@@ -2,7 +2,7 @@
 
 import { createDial } from './dial.js';
 import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './catalog.js';
-import { episodeKey, progressForShow, getState, setState, persist } from './db.js';
+import { episodeKey, progressForShow, getState, setState, persist, lastDbError } from './db.js';
 import { createPlayer } from './player.js';
 
 const $ = (id) => document.getElementById(id);
@@ -470,6 +470,14 @@ window.addEventListener('resize', () => { if (!$('player').hidden) drawScale(); 
 
 // ------------------------------------------------------------------ start
 
+// Temporary while testing on phones: show startup problems on screen
+// (the box and its handler are in index.html).
+function reportError(where, e) {
+  const msg = `${where}: ${(e && (e.message || e.name)) || e}`;
+  console.error(msg, e);
+  if (window.__showDebug) window.__showDebug(msg);
+}
+
 async function start() {
   persist();
   try {
@@ -486,6 +494,7 @@ async function start() {
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
   showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
   await selectShow(at, false);
+  if (lastDbError) reportError('Storage', lastDbError);
 }
 
-start();
+start().catch((e) => reportError('Start', e));

@@ -365,3 +365,22 @@ body { position: fixed; inset: 0; }
   font-weight: 600;
   margin-top: -6px;
 }
+
+/* Temporary while testing on phones: error text from index.html. */
+#debug {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  top: calc(env(safe-area-inset-top) + 8px);
+  z-index: 100;
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 40vh;
+  overflow: auto;
+  background: #fffbe6;
+  color: #600;
+  border: 2px solid #600;
+  border-radius: 8px;
+  font: 14px/1.3 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+}

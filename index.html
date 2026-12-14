@@ -114,6 +114,32 @@
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
   </svg>
 
+  <pre id="debug" hidden></pre>
+  <script>
+    // Temporary while testing on phones: show errors on screen, including
+    // ones that stop js/app.js from loading at all.
+    (function () {
+      var box = document.getElementById('debug');
+      function show(msg) {
+        box.hidden = false;
+        box.textContent += (box.textContent ? '\n' : '') + msg;
+      }
+      window.addEventListener('error', function (e) {
+        show('Error: ' + (e.message || (e.error && e.error.message) || 'unknown') +
+          (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        show('Error: ' + ((r && (r.message || r.name)) || r));
+      });
+      setTimeout(function () {
+        if (!document.querySelector('#dial-show .dial-item, #dial-show .dial-empty')) {
+          show('The app did not start (' + navigator.userAgent + ')');
+        }
+      }, 10000);
+      window.__showDebug = show;
+    })();
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
