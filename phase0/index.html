@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Radio Test">
+  <meta name="theme-color" content="#3B2418">
+  <title>Radio Test (Phase 0)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="audio" preload="none"></audio>
+
+  <main id="page">
+    <header class="card">
+      <h1>Radio Test</h1>
+      <p>Phase 0 checks for the radio player. Run each test on the iPhone, answer the Yes/No questions, then send the results.</p>
+      <dl class="env">
+        <dt>Installed app</dt><dd id="env-standalone">…</dd>
+        <dt>Version</dt><dd id="env-ios">…</dd>
+        <dt>Offline cache</dt><dd id="env-sw">…</dd>
+      </dl>
+      <p id="install-hint" class="note" hidden>Tests 2, 3 and 4 must run in the installed app. In Safari tap Share, then “Add to Home Screen”, then open “Radio Test” from the Home Screen.</p>
+    </header>
+
+    <!-- Test 1 -->
+    <section class="card" id="t1">
+      <h2>1. Download from archive.org</h2>
+      <p>Needs internet. Checks that the app can download an MP3 from archive.org (needed for offline saving).</p>
+      <button class="big" data-action="t1-run">Run test 1</button>
+      <pre class="out" id="t1-out"></pre>
+    </section>
+
+    <!-- Test 2 -->
+    <section class="card" id="t2">
+      <h2>2. Play a saved file offline</h2>
+      <ol>
+        <li>In the installed app, with internet, tap “Save test file”.</li>
+        <li>Turn on Airplane mode.</li>
+        <li>Close the app fully (swipe it away), then open it again.</li>
+        <li>Try both players below. Use the seek buttons.</li>
+      </ol>
+      <button class="big" data-action="t2-save">Save test file</button>
+      <pre class="out" id="t2-out"></pre>
+
+      <h3>Player A (stored in IndexedDB)</h3>
+      <div class="row">
+        <button class="big" data-action="t2-play-a">Play A</button>
+      </div>
+      <h3>Player B (served by the offline cache)</h3>
+      <div class="row">
+        <button class="big" data-action="t2-play-b">Play B</button>
+      </div>
+      <div class="transport" data-transport>
+        <button data-action="back30" aria-label="Back 30 seconds">−30</button>
+        <button data-action="toggle" aria-label="Play or pause">⏯</button>
+        <button data-action="fwd30" aria-label="Forward 30 seconds">+30</button>
+        <button data-action="jump5" aria-label="Jump to 5 minutes">5:00</button>
+      </div>
+      <p class="status" data-status></p>
+      <div class="ask" data-q="t2_offline_open" data-text="With Airplane mode on, did the app open?"></div>
+      <div class="ask" data-q="t2_a_play" data-text="Did Player A play with no connection?"></div>
+      <div class="ask" data-q="t2_a_seek" data-text="Did seeking work in Player A?"></div>
+      <div class="ask" data-q="t2_b_play" data-text="Did Player B play with no connection?"></div>
+      <div class="ask" data-q="t2_b_seek" data-text="Did seeking work in Player B?"></div>
+    </section>
+
+    <!-- Test 3 -->
+    <section class="card" id="t3">
+      <h2>3. Locked screen</h2>
+      <ol>
+        <li>In the installed app, with internet, tap “Play episode”.</li>
+        <li>Lock the phone. Listen for 1 minute.</li>
+        <li>Wake the screen (do not unlock). Use the lock screen controls: pause, play, skip back, skip forward.</li>
+        <li>Pause from the lock screen. Leave the phone locked for 10 minutes.</li>
+        <li>Wake the screen and press play on the lock screen.</li>
+        <li>Unlock and answer below.</li>
+      </ol>
+      <button class="big" data-action="t3-play">Play episode</button>
+      <div class="transport" data-transport>
+        <button data-action="back30" aria-label="Back 30 seconds">−30</button>
+        <button data-action="toggle" aria-label="Play or pause">⏯</button>
+        <button data-action="fwd30" aria-label="Forward 30 seconds">+30</button>
+      </div>
+      <p class="status" data-status></p>
+      <div class="ask" data-q="t3_locked_continues" data-text="Did sound continue with the screen locked?"></div>
+      <div class="ask" data-q="t3_lock_controls" data-text="Did the lock screen controls work (pause, play, skip)?"></div>
+      <div class="ask" data-q="t3_lock_title" data-text="Did the lock screen show “Gunsmoke” and the episode title?"></div>
+      <div class="ask" data-q="t3_after_10min" data-text="After 10 minutes paused, did lock screen play start the sound?"></div>
+      <div class="ask" data-q="t3_button_state" data-text="After that, did this page’s status match what you heard?"></div>
+    </section>
+
+    <!-- Test 4 -->
+    <section class="card" id="t4">
+      <h2>4. Sound on the first tap</h2>
+      <ol>
+        <li>Close the installed app fully (swipe it away).</li>
+        <li>Open it from the Home Screen.</li>
+        <li>Scroll here and tap “First tap” <strong>once</strong>. Wait 5 seconds.</li>
+      </ol>
+      <button class="big" data-action="t4-play">First tap</button>
+      <pre class="out" id="t4-out"></pre>
+      <div class="ask" data-q="t4_sound_first_tap" data-text="Did you hear sound after that single tap?"></div>
+      <div class="ask" data-q="t4_sound_after_retry" data-text="If not: after pause and play again, was there sound?"></div>
+    </section>
+
+    <!-- Test 5 -->
+    <section class="card" id="t5">
+      <h2>5. The dial</h2>
+      <p>Opens a full-screen dial like the Home screen. Drag the titles or the ridged wheel up and down. Tap the partly shown title above or below. “Episodes” switches to a long list of Gunsmoke episodes. Tap “Close” when done.</p>
+      <button class="big" data-action="t5-open">Open dial</button>
+      <pre class="out" id="t5-out"></pre>
+      <div class="ask" data-q="t5_smooth" data-text="Did the dial move smoothly and stop centered on one title?"></div>
+      <div class="ask" data-q="t5_no_page_scroll" data-text="Did the page stay still (no scrolling or bouncing) while dragging?"></div>
+      <div class="ask" data-q="t5_taps" data-text="Did tapping the title above or below move one step?"></div>
+      <div class="ask" data-q="t5_listener_ok" data-text="Could the listener use it comfortably?"></div>
+      <label class="note-label" for="t5-note">Notes (optional)</label>
+      <textarea id="t5-note" rows="3"></textarea>
+    </section>
+
+    <!-- Results -->
+    <section class="card" id="results">
+      <h2>Results</h2>
+      <p>Send these back. “Share results” opens the share sheet (Messages, Mail, Notes).</p>
+      <div class="row">
+        <button class="big" data-action="share">Share results</button>
+        <button class="big" data-action="copy">Copy results</button>
+      </div>
+      <pre class="out" id="results-out"></pre>
+      <h3>Event log</h3>
+      <pre class="out log" id="log"></pre>
+      <button class="small" data-action="clear">Clear all results</button>
+    </section>
+  </main>
+
+  <!-- Dial overlay for test 5 -->
+  <div id="dial-screen" hidden>
+    <div class="case">
+      <div class="fabric" aria-hidden="true"></div>
+      <div class="dial-row">
+        <div class="dial" id="dial" role="listbox" aria-label="Shows"></div>
+        <div class="wheel" id="wheel" aria-hidden="true"><div class="ridges"></div></div>
+      </div>
+      <div class="controls">
+        <button class="key" data-action="t5-close">Close</button>
+        <button class="key" id="dial-mode" data-action="t5-mode">Episodes</button>
+        <button class="key play" aria-label="Play" data-action="t5-noop">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dial.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

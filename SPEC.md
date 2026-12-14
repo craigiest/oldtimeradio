@@ -1,0 +1,172 @@
+# SPEC: Old Time Radio player for iPhone
+
+## 1. Purpose
+A web app that lets an elderly listener play old time radio programs from the Internet Archive (https://archive.org/details/oldtimeradio).
+
+**Listener:** uses an iPhone SE (3rd generation, believed) with iOS 26. Has difficulty with multi-step tasks and memory, small text and icons, and precise tapping. Raw filenames such as `3 Dimension X 1950-04-22 03 ReportOnBarnhouseEffect` are hard for them to process.
+
+**Success test:** from the Home Screen icon, the listener can resume their last program in 2 taps or fewer, with no typing and no reading of filenames.
+
+## 2. Design rules (apply to every listener screen)
+
+### 2.1 Size and layout
+- Design for the iPhone SE 3rd generation, portrait: 375 x 667 points. Respect safe areas.
+- Home and Player fit without page scrolling.
+- Body text 18 px or larger; show and episode titles 24 px or larger. Long titles wrap to 2 lines.
+- Tap targets at least 56 x 56 px, at least 12 px apart. Play/Pause at least 96 px across.
+
+### 2.2 Interaction
+- Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back, home, episode list, gear. Each has a VoiceOver label.
+- Actions with no familiar icon keep words: Add, Remove, Export, Import, Delete.
+- Vertical drag is the only gesture, used on the dial (section 3). No horizontal swipe, double-tap or pinch.
+- Ignore repeat taps on the same control within 600 ms.
+- Same position for Back and Play on every screen.
+- No pop-ups, vanishing toasts, ads, accounts or notifications.
+- Error messages are one plain sentence plus one button.
+
+### 2.3 Look: subtly skeuomorphic tabletop radio
+- Materials: brown bakelite case, ivory bakelite buttons and knobs, light tan woven speaker fabric.
+- Starting colors: brown `#3B2418`, ivory `#F3E9D2`, tan `#CDB58A`, text brown `#2A1A10`.
+- Text sits only on solid ivory or solid brown, never on the fabric texture. Contrast at least 7:1.
+- Depth from soft highlights and shadows; buttons visibly press in. Keep decoration quiet.
+- Textures are CSS or small local files, so they work offline. No images of real radio brands.
+
+## 3. Screens
+
+### 3.0 The dial
+The one control for choosing shows and episodes.
+- A window shows the selected item in full, centered, with part of the item above and part of the item below visible.
+- Drag up or down on the titles, or on a large ridged wheel beside them. The wheel is at least 72 px wide.
+- It always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
+- Tapping the partly visible item above or below also moves one step, so dragging is never required.
+- The list does not wrap around.
+- Dragging the dial never starts or stops audio.
+
+### 3.1 Home (favorite shows)
+- Dial of favorite shows, in the order set in Settings. It opens on the last show played.
+- Play button: resumes the selected show (episode in progress, or else next unplayed). Below the show name, the window gives the episode title that will play.
+- Tapping the selected show, or the list button, opens its episodes.
+- The gear button opens Settings only after a 3-second press, with a visible fill while held. A short tap does nothing.
+- Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
+
+### 3.2 Episode list
+- The same dial, holding episodes in broadcast order, oldest first.
+- Opens on the episode in progress, or else the next unplayed one.
+- Play button resumes or plays the centered episode. Tapping the centered title does the same.
+- Each item: readable title, then date ("April 22, 1950").
+- Played: grayed background and a check mark. Text stays at 7:1 contrast.
+- Partly played: background filled from the left in proportion to the amount heard.
+- Saved for offline: a downloaded mark.
+
+### 3.3 Player
+- Show name, episode title, date, time elapsed and time left.
+- Play/Pause, back 30, forward 30.
+- Back (to episodes) and Home.
+- A progress bar that is display only, styled as a radio tuning scale.
+
+### 3.4 Settings (after long press)
+- **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set Home order.
+- **Offline:** on/off, storage used, "Delete saved programs".
+- **Move to a new phone:** "Export" and "Import" (section 6).
+- **Reset a show's progress**, with a confirmation.
+- A large "Done" button returns Home.
+
+## 4. Playback behavior
+- When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.
+- Resume from the saved position minus 5 seconds.
+- Save position every 5 seconds and on pause, `visibilitychange` and `pagehide`.
+- An episode counts as played at 95% or on `ended`.
+- Use one plain `<audio>` element. Do not route audio through Web Audio (`AudioContext`), which can stop sound when the iPhone locks.
+- Playback must continue with the screen locked. Set Media Session metadata (show, title) and handlers for play, pause, seek back 30 and seek forward 30. Re-register them on `playing` and `visibilitychange`.
+- After a phone call or other interruption, show the Play button in the correct state; never show "playing" when there is no sound.
+- There is no volume control in the app. Use the phone's side buttons.
+
+## 5. Offline (internet is sometimes unreliable)
+- Installable PWA. The app shell and catalog work with no connection.
+- For each favorite, save the episode in progress and the next 2. Delete saved copies once played.
+- Download one file at a time, only while the app is open. Do not rely on background download.
+- Prefer a saved copy over streaming.
+- Cap saved audio at 500 MB; save the most recently used shows first. Handle quota errors silently and keep streaming.
+- Request persistent storage (`navigator.storage.persist()`).
+- Offline with an unsaved episode: "No internet. Choose a program with the saved mark." with a button to the list.
+- If a stream stalls, retry 3 times, keeping the position, before showing an error.
+
+## 6. Progress, export and import
+- Store favorites, order, per-episode position and played state in IndexedDB, on the device only.
+- Key episodes by `archive identifier + filename`, so catalog updates do not lose progress.
+- Export: a JSON file `radio-backup-YYYY-MM-DD.json` with `schemaVersion`, offered through the share sheet (file download as fallback). No audio.
+- Import: file picker, validate, show "This will replace the programs and progress on this phone", then confirm. A bad file changes nothing.
+
+## 7. Catalog
+The app never searches archive.org at run time. A script in the repo (`tools/build-catalog`) reads `https://archive.org/metadata/<identifier>` and writes static JSON that is committed to the repo.
+
+**Files:** `catalog/shows.json` (id, name, genre, source identifiers, episode count) and `catalog/<show-id>.json` (episodes: identifier, filename, title, air date, duration, size). Load a show's file only when needed.
+
+**Script rules:**
+- One MP3 per episode; skip PDFs, images, text and duplicate formats.
+- Build a readable title: remove show name, date, episode number and extension; split `ReportOnBarnhouseEffect` into "Report on Barnhouse Effect"; fix underscores.
+- Parse the date from the filename or metadata. If unknown, show no date and sort by episode number.
+- Remove duplicate broadcasts. Keep multi-part stories in order.
+- A show may draw on several archive items.
+- Write `catalog/review.csv` listing every title it could not parse cleanly. Corrections go in `catalog/overrides.json`, which survives rebuilds.
+- Fail if an identifier returns no playable files. Never guess an identifier.
+
+**Default favorites:** Suspense, Gunsmoke, Philip Marlowe, The Lone Ranger, Ranger Bill, Superman, Abbott and Costello.
+
+**Vetted list by genre** (verify a complete, good-quality source for each; drop and report any without one):
+
+| Genre | Shows |
+|---|---|
+| Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape |
+| Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet |
+| Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel |
+| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks |
+| Adventure and family | Superman, Ranger Bill |
+| Science fiction | Dimension X, X Minus One |
+| Drama | Lux Radio Theatre, Theater Five |
+
+**Identifiers seen on archive.org** (check contents before use): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items).
+
+## 8. Technical
+- Static site: HTML, CSS and vanilla JavaScript. No backend, no framework, no required build step to serve.
+- Hosted on GitHub Pages over HTTPS. Portable to any static web server: relative URLs only (including manifest and service worker scope), no GitHub-specific features.
+- Audio URL: `https://archive.org/download/<identifier>/<URL-encoded filename>`.
+- No analytics, cookies or third-party scripts.
+- Service worker updates apply on next launch, never during playback, and must not erase saved data.
+- README: deploy to GitHub Pages, move to another server, rebuild the catalog, install on the iPhone.
+
+**Install note:** add the app to the Home Screen first, then set favorites inside the installed app. Do not assume data set up in Safari carries over.
+
+## 9. Build order
+**Phase 0: prove the risks on a real iPhone before building the UI.** Report results and stop if any fail.
+1. Can JavaScript `fetch` an archive.org MP3 from another origin (CORS, including after redirects)? Offline saving depends on this. If not, propose options (streaming only, or a proxy on a server) and ask.
+2. Does a saved file play in the installed app with no connection, including seeking?
+3. Does audio continue with the screen locked, and do lock screen controls still work after a 10-minute pause?
+4. Does sound actually come out on the first tap in the installed app on iOS 26? A reported WebKit bug (https://bugs.webkit.org/show_bug.cgi?id=295518, not verified) has `audio.play()` succeeding silently there.
+5. Does the dial drag smoothly on the listener's iPhone SE without scrolling the page? Can the listener use it comfortably?
+
+**Phase 1:** catalog script and the default shows.
+**Phase 2:** Home, episode list, player, progress.
+**Phase 3:** Settings, export and import.
+**Phase 4:** offline saving.
+**Phase 5:** remaining vetted shows.
+
+## 10. Acceptance tests (on an iPhone)
+- Resume the last program from the Home Screen in 2 taps or fewer.
+- Close the app mid-episode; reopen; position is within 10 seconds.
+- Episode ends; nothing else starts.
+- A short tap on Settings does nothing; a 3-second press opens it.
+- Airplane mode: the app opens and a saved episode plays.
+- Export, erase the app's data, import: favorites and progress match.
+- On an iPhone SE, Home and Player fit without page scrolling; no control is cut off or overlapping.
+- The listener can move to another show by dragging and by tapping, and play it.
+- No screen shows a raw filename.
+
+## 11. Assumptions to confirm
+- Home opens on the last show played, so one tap on Play resumes it.
+- Episodes use the same dial as shows.
+- The phone is an iPhone SE 3rd generation on iOS 26 (check Settings > General > About).
+- Resume rewinds 5 seconds.
+- Offline keeps 3 episodes per favorite, 500 MB at most.
+- English only; no sleep timer; no search.
+- Cellular data use is acceptable (the app may not be able to tell Wi-Fi from cellular).
