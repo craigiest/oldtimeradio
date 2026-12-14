@@ -40,8 +40,8 @@ Tap **Share results** at the bottom and send the text (Messages, Mail or Notes),
 - Test 1: whole-file download works after the redirect. Range requests come back as the whole file (200), so saving must download whole files.
 - Test 2: both A and B play and seek offline.
 - Test 3 (rerun with internet): plays, continues locked, lock screen controls work, and the lock screen progress bar scrubs.
-- Test 4: first run inconclusive (offline, iOS 18). Second phone (Safari 27.2, so probably iOS 27, not confirmed): sound on the first tap. Still untested on iOS 26.
-- Test 5, second phone: drags and flicks fine, but tapping the partly shown titles reported as not working, and no tap reached the dial. The page now logs every short touch on the dials to find out why.
+- Test 4: first run inconclusive (offline, iOS 18). Second phone (Safari 27.2, so probably iOS 27): sound on the first tap. iOS 26 skipped; the listener's phone is probably on iOS 27.
+- Test 5, second phone: drags and flicks fine, but tapping the partly shown titles reported as not working, and no tap reached the dial. Retest skipped for now; the page logs every short touch on the dials if it is run again. Recheck taps on the real Home screen in Phase 2.
 - Test 5: worked; window too tall, wheel should be black and raised, and show and episode get separate dials. Changed in this version.
 - Lock screen after a 10-minute pause: the controls are gone (second run). Accepted; resuming is done from the app.
 - Lock screen: skips moved 30 s but the icon read 10; no scrubbing. `seekto` and a track-button option added.

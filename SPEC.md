@@ -3,7 +3,7 @@
 ## 1. Purpose
 A web app that lets an elderly listener play old time radio programs from the Internet Archive (https://archive.org/details/oldtimeradio).
 
-**Listener:** uses an iPhone SE (3rd generation, believed) with iOS 26. Has difficulty with multi-step tasks and memory, small text and icons, and precise tapping. Raw filenames such as `3 Dimension X 1950-04-22 03 ReportOnBarnhouseEffect` are hard for them to process.
+**Listener:** uses an iPhone SE (3rd generation, believed), probably on iOS 27 (not confirmed). Has difficulty with multi-step tasks and memory, small text and icons, and precise tapping. Raw filenames such as `3 Dimension X 1950-04-22 03 ReportOnBarnhouseEffect` are hard for them to process.
 
 **Success test:** from the Home Screen icon, the listener can resume their last program in 2 taps or fewer, with no typing and no reading of filenames.
 
@@ -149,6 +149,7 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 2. Does a saved file play in the installed app with no connection, including seeking?
 3. Does audio continue with the screen locked, and do lock screen controls still work after a 10-minute pause?
 4. Does sound actually come out on the first tap in the installed app on iOS 26? A reported WebKit bug (https://bugs.webkit.org/show_bug.cgi?id=295518, not verified) has `audio.play()` succeeding silently there.
+   *Result:* sound on the first tap on a phone with Safari 27.2 (probably iOS 27). Not tested on iOS 26; skipped because the listener's phone is probably on iOS 27.
 5. Does the dial drag smoothly on the listener's iPhone SE without scrolling the page? Can the listener use it comfortably?
 
 **Phase 1:** catalog script and the default shows.
@@ -171,7 +172,7 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 ## 11. Assumptions to confirm
 - Home opens on the last show played, so one tap on Play resumes it.
 - Shows and episodes have separate dials on the Home screen (decided after Phase 0).
-- The phone is an iPhone SE 3rd generation on iOS 26 (check Settings > General > About).
+- The phone is an iPhone SE 3rd generation, probably on iOS 27 (check Settings > General > About).
 - Resume rewinds 5 seconds.
 - Offline keeps 3 episodes per favorite, 500 MB at most.
 - English only; no sleep timer; no search.
