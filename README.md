@@ -2,7 +2,7 @@
 
 A web app for playing old time radio programs from the Internet Archive on an iPhone, designed for an elderly listener. See [`SPEC.md`](SPEC.md).
 
-Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (Home with show, year and episode dials; Player; saved progress) built. Not yet: Settings (Phase 3), offline saving and opening with no connection (Phase 4).
+Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one radio face: tuning scale, show/year/episode dials, keys; saved progress; Settings on the back, reached by a swipe across the speaker grille) built. Not yet: Settings (Phase 3), offline saving and opening with no connection (Phase 4).
 
 ## Files
 
@@ -12,6 +12,10 @@ Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (Home wi
 | `data/` | Static show and episode lists (see below). Not named "catalog": some iPhone content blockers refuse web addresses containing that word. |
 | `tools/` | The catalog script and its tests. |
 | `phase0/` | The Phase 0 test page. Not part of the app. |
+
+## Troubleshooting on a phone
+
+Add `?debug` to the address (`…/oldtimeradio/?debug`) to see startup errors and dial measurements in a box on screen.
 
 ## Put it online (GitHub Pages)
 

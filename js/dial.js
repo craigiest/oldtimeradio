@@ -266,6 +266,8 @@ export function createDial(el, wheelEl, opts = {}) {
       for (const [i, n] of nodes) {
         n.textContent = '';
         n.className = 'dial-item';
+        n.removeAttribute('style');
+        n.removeAttribute('aria-label');
         render(n, items[i], i);
       }
       draw();

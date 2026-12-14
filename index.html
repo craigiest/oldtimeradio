@@ -17,87 +17,64 @@
   <audio id="audio" preload="none"></audio>
 
   <div class="cabinet">
-    <div class="case">
+    <div class="flipper" id="flipper">
 
-      <!-- ============ Home ============ -->
-      <section id="home" class="screen" aria-label="Choose a program">
-        <div class="grille" aria-hidden="true"><img class="logo" src="img/logo.svg" alt=""></div>
+      <!-- ============ Front: the radio ============ -->
+      <section class="face front" id="front" aria-label="Radio">
+        <div class="case">
+          <div class="grille swipe" id="grille-front" aria-hidden="true"><img class="logo" src="img/logo.svg" alt=""></div>
 
-        <div class="dial-row shows">
-          <div class="dial" id="dial-show" aria-label="Show"></div>
-          <div class="wheel" id="wheel-show" aria-hidden="true"><div class="ridges"></div></div>
-        </div>
-        <div class="dial-row years">
-          <div class="dial" id="dial-year" aria-label="Year"></div>
-          <div class="wheel" id="wheel-year" aria-hidden="true"><div class="ridges"></div></div>
-        </div>
-        <div class="dial-row episodes">
-          <div class="dial" id="dial-ep" aria-label="Episode"></div>
-          <div class="wheel" id="wheel-ep" aria-hidden="true"><div class="ridges"></div></div>
-        </div>
+          <div class="tuner" id="tuner" aria-label="Position in the program" role="slider">
+            <div class="scale" id="scale"></div>
+            <div class="ghost" id="ghost" hidden aria-label="Go back to where you were" role="button"></div>
+            <div class="needle" id="needle"></div>
+            <div class="readout" id="readout" hidden></div>
+            <div class="tuner-msg" id="tuner-msg" hidden aria-live="polite"></div>
+          </div>
+          <div class="times" aria-live="polite">
+            <span id="t-elapsed">0:00</span>
+            <span id="t-status"></span>
+            <span id="t-left"></span>
+          </div>
 
-        <div class="keybed">
-          <button class="pkey gear" id="gear" aria-label="Settings (press and hold)">
-            <span class="hold-fill" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg>
-          </button>
-          <button class="pkey play" id="home-play" aria-label="Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
-          </button>
-        </div>
-      </section>
+          <div class="dial-row">
+            <div class="dial" id="dial-show" aria-label="Show"></div>
+            <div class="wheel" id="wheel-show" aria-hidden="true"><div class="ridges"></div></div>
+          </div>
+          <div class="dial-row">
+            <div class="dial" id="dial-year" aria-label="Year"></div>
+            <div class="wheel" id="wheel-year" aria-hidden="true"><div class="ridges"></div></div>
+          </div>
+          <div class="dial-row episodes">
+            <div class="dial" id="dial-ep" aria-label="Episode"></div>
+            <div class="wheel" id="wheel-ep" aria-hidden="true"><div class="ridges"></div></div>
+          </div>
 
-      <!-- ============ Player ============ -->
-      <section id="player" class="screen" aria-label="Now playing" hidden>
-        <div class="grille small" aria-hidden="true"><img class="logo" src="img/logo.svg" alt=""></div>
-
-        <div class="panel info">
-          <div class="p-show" id="p-show"></div>
-          <div class="p-title" id="p-title"></div>
-          <div class="p-date" id="p-date"></div>
-          <div class="p-status" id="p-status" aria-live="polite"></div>
-          <div class="p-error" id="p-error" hidden>
-            <p id="p-error-text"></p>
-            <button class="pkey wide" id="p-error-btn"></button>
+          <div class="keybed">
+            <button class="pkey" id="k-back" aria-label="Back 30 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back30"/></svg>
+            </button>
+            <button class="pkey play" id="k-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <button class="pkey" id="k-fwd" aria-label="Forward 30 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fwd30"/></svg>
+            </button>
           </div>
         </div>
-
-        <div class="tuner" id="tuner" aria-label="Position in the program" role="slider">
-          <div class="scale" id="scale"></div>
-          <div class="ghost" id="ghost" hidden aria-label="Go back to where you were" role="button"></div>
-          <div class="needle" id="needle"></div>
-          <div class="readout" id="readout" hidden></div>
-        </div>
-        <div class="times">
-          <span id="t-elapsed">0:00</span>
-          <span id="t-left">0:00 left</span>
-        </div>
-
-        <div class="keybed">
-          <button class="pkey" id="p-home" aria-label="Home">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
-          </button>
-          <button class="pkey" id="p-back" aria-label="Back 30 seconds">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back30"/></svg>
-          </button>
-          <button class="pkey play" id="p-play" aria-label="Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
-          </button>
-          <button class="pkey" id="p-fwd" aria-label="Forward 30 seconds">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fwd30"/></svg>
-          </button>
-        </div>
       </section>
 
-      <!-- ============ Settings (Phase 3) ============ -->
-      <section id="settings" class="screen" aria-label="Settings" hidden>
-        <div class="panel info">
-          <div class="p-show">Settings</div>
-          <p class="p-date">Favorites, offline saving and moving to a new phone come in the next version.</p>
-        </div>
-        <div class="spacer"></div>
-        <div class="keybed">
-          <button class="pkey wide" id="s-done">Done</button>
+      <!-- ============ Back: Settings (Phase 3) ============ -->
+      <section class="face back" id="back" aria-label="Settings" aria-hidden="true">
+        <div class="backboard">
+          <div class="vents swipe" id="vents" aria-hidden="true"></div>
+          <div class="label-card">
+            <h1>Settings</h1>
+            <p>Favorites, offline saving and moving to a new phone come in the next version.</p>
+          </div>
+          <div class="keybed">
+            <button class="pkey wide" id="k-done" tabindex="-1">Done</button>
+          </div>
         </div>
       </section>
 
@@ -108,20 +85,19 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 4 3 11.5h2.5V20h5v-5h3v5h5v-8.5H21z" fill="currentColor"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></symbol>
     <symbol id="i-back30" viewBox="0 0 24 24"><path d="M12 4V1L7 5l5 4V6a7 7 0 1 1-7 7H3a9 9 0 1 0 9-9z" fill="currentColor"/><text x="12.2" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
   </svg>
 
-  <div id="build">test build 6</div>
-  <pre id="debug" hidden></pre>
+    <pre id="debug" hidden></pre>
   <script>
     // Temporary while testing on phones: show errors on screen, including
     // ones that stop js/app.js from loading at all.
     (function () {
       var box = document.getElementById('debug');
+      var debug = /[?&]debug\b/.test(location.search);
       function show(msg) {
+        if (!debug) { console.warn(msg); return; }
         box.hidden = false;
         box.textContent += (box.textContent ? '\n' : '') + msg;
       }
@@ -142,6 +118,14 @@
       // When the app's code fails to load, try each file on its own and
       // report what Safari says about it.
       window.__moduleFailed = function () {
+        // Plain words for the listener (seen when an ad blocker refused a file).
+        var d = document.getElementById('dial-show');
+        if (d && !d.querySelector('.dial-item')) {
+          var m = document.createElement('div');
+          m.className = 'dial-empty';
+          m.textContent = 'The radio did not start. An ad blocker may be stopping it.';
+          d.appendChild(m);
+        }
         show('Error: js/app.js or a file it uses did not load');
         var files = ['db.js', 'programs.js', 'dial.js', 'player.js', 'app.js'];
         files.reduce(function (p, f) {
@@ -160,8 +144,8 @@
           });
         }, Promise.resolve());
       };
-      // Test build: always report what the dials look like after 6 seconds.
-      setTimeout(function () {
+      // With ?debug: report what the dials look like after 6 seconds.
+      if (debug) setTimeout(function () {
         var out = ['Stages: ' + (window.__stages || []).join(' > ')];
         ['dial-show', 'dial-year', 'dial-ep'].forEach(function (id) {
           var d = document.getElementById(id);

@@ -11,16 +11,15 @@ A web app that lets an elderly listener play old time radio programs from the In
 
 ### 2.1 Size and layout
 - Design for the iPhone SE 3rd generation, portrait: 375 x 667 points. Respect safe areas.
-- Home and Player fit without page scrolling.
-- Body text 18 px or larger; show and episode titles 24 px or larger. Long titles wrap to 2 lines.
+- Everything for choosing and playing is on one screen (the radio's front), which fits without page scrolling.
+- Body text 18 px or larger; dial items 20 px (episode dates 16 px). Dial items are one line; a title too long for the window ends in "…".
 - Tap targets at least 56 x 56 px, at least 12 px apart. Play/Pause at least 96 px across.
 
 ### 2.2 Interaction
-- Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back, home, gear. Each has a VoiceOver label.
+- Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back. Each has a VoiceOver label.
 - Actions with no familiar icon keep words: Add, Remove, Export, Import, Delete.
-- Only two drag gestures: vertical drag on the dials (section 3.0) and sideways drag of the Player's tuning needle (section 3.3). No horizontal swipe, double-tap or pinch.
+- Two drag gestures for listening: vertical drag on the dials (section 3.0) and sideways drag of the tuning needle (section 3.2). One swipe for the helper: a full-width swipe across the speaker grille turns the radio around to Settings (section 3.4). No double-tap or pinch.
 - Ignore repeat taps on the same control within 600 ms.
-- Same position for Back and Play on every screen.
 - No pop-ups, vanishing toasts, ads, accounts or notifications.
 - Error messages are one plain sentence plus one button.
 
@@ -38,15 +37,16 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 ## 3. Screens
 
 ### 3.0 The dials
-Home has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
-- Each dial has a window that shows the selected item in full, centered, with part of the item above and part of the item below visible. Keep the window no taller than that needs.
+The radio's front has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
+- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. All three windows are the same height. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
 - Drag up or down on the titles, or on a ridged wheel beside them. The wheel is at least 72 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
 - A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
 - The list does not wrap around.
 - Dragging a dial never starts or stops audio.
 
-### 3.1 Home
+### 3.1 The radio's front (the only listening screen)
+From top to bottom: speaker grille, tuning scale with time elapsed and time left, show dial, year dial, episode dial, then the keys (back 30, Play/Pause, forward 30). There is no separate player screen.
 - **Show dial:** favorite shows, in the order set in Settings. It opens on the last show played.
 - **Year dial:** the years the selected show has episodes in, oldest first ("1952"). It lets the listener cross a long run (The Lone Ranger has over 2,000 episodes) in a few steps.
   - For a show sorted by episode number (`groupBy: "number"` in `shows.json`), the items are ranges of 50: "1–50", "51–100", and so on.
@@ -54,34 +54,32 @@ Home has three dials, one above another: show, then year, then episode. They are
   - A year in which every episode has been played is dimmed (text still at 7:1 contrast) and shows a check mark. Stepping the dial jumps past dimmed years. They stay visible, and the episode dial can still reach their episodes.
   - Turning the year dial moves the episode dial to that year's episode in progress, or else its first unplayed episode, or else its first episode.
   - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
-  - Its window holds one line, so it is shorter than the other two. On a small screen the speaker fabric shrinks first.
 - **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
-- Each episode item: readable title, then date ("April 22, 1950").
+- Each episode item, on one line: title, then date as mm/dd/yyyy ("04/22/1950"; "04/1950" or "1950" when only part is known). VoiceOver reads the date in full.
   - Played: grayed background and a check mark. Text stays at 7:1 contrast.
   - Partly played: background filled from the left in proportion to the amount heard.
   - Saved for offline: a downloaded mark.
-- Play button: resumes or plays the centered episode. Tapping the centered episode title does the same.
-- The gear button opens Settings only after a 3-second press, with a visible fill while held. A short tap does nothing.
+- **The scale and keys refer to the episode centered in the episode window.** If it is the episode loaded in the player, they show it live. Otherwise the scale shows its saved place, back 30 and forward 30 are disabled, and Play starts it (the episode playing before stops). The lock screen controls always control the loaded episode.
+- Play/Pause: plays, pauses or resumes the centered episode. Tapping the centered episode title does the same. After "Finished", Play starts the next episode and the dials follow.
+- Status (Loading…, Paused, Finished, Played) shows between the times. An error shows as one sentence over the scale; Play is then the one button (it tries again).
 - Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
 
-### 3.3 Player
-- Show name, episode title, date, time elapsed and time left.
-- Play/Pause, back 30, forward 30.
-- Home (returns to the dials).
-- **Tuning scale:** progress shown as a needle in a window, like a radio's tuning scale. Drag the needle sideways to move through the episode (scrub).
+### 3.2 Tuning scale
+- Progress shown as a needle in a window, like a radio's tuning scale. Drag the needle sideways to move through the episode (scrub). Only the loaded episode's needle can be dragged.
   - The needle's touch area is at least 56 px wide and the full height of the window.
   - While dragging, show the time the needle points to in large text.
   - When a scrub ends, a fainter needle stays at the old position. Tapping it returns to that point and removes it.
-  - The fainter needle goes away after another scrub, after 20 seconds of playback, or when the episode changes.
+  - The fainter needle goes away after another scrub, after 20 seconds of playback, or when the episode changes (including turning the episode dial away).
   - If the two needles overlap, a tap there returns to the old point and a drag scrubs.
   - Scrubbing works while paused and does not start or stop audio.
 
-### 3.4 Settings (after long press)
-- **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set Home order.
+### 3.4 Settings (the back of the radio)
+A swipe across at least half the width of the speaker grille turns the radio around (a 3D flip; no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe across the vents, or the Done key, turns it back. Audio keeps playing.
+- **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set the show dial's order.
 - **Offline:** on/off, storage used, "Delete saved programs".
 - **Move to a new phone:** "Export" and "Import" (section 6).
 - **Reset a show's progress**, with a confirmation.
-- A large "Done" button returns Home.
+- A large "Done" key turns the radio back around.
 
 ## 4. Playback behavior
 - When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.
@@ -160,7 +158,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 5. Does the dial drag smoothly on the listener's iPhone SE without scrolling the page? Can the listener use it comfortably?
 
 **Phase 1:** catalog script and the default shows.
-**Phase 2:** Home (show, year and episode dials), player, progress.
+**Phase 2:** the radio's front (show, year and episode dials, tuning scale, keys), progress.
 **Phase 3:** Settings, export and import.
 **Phase 4:** offline saving.
 **Phase 5:** remaining vetted shows.
@@ -169,16 +167,16 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Resume the last program from the Home Screen in 2 taps or fewer.
 - Close the app mid-episode; reopen; position is within 10 seconds.
 - Episode ends; nothing else starts.
-- A short tap on Settings does nothing; a 3-second press opens it.
+- A short or slow swipe on the speaker grille does nothing; a full swipe turns the radio around to Settings.
 - Airplane mode: the app opens and a saved episode plays.
 - Export, erase the app's data, import: favorites and progress match.
-- On an iPhone SE, Home and Player fit without page scrolling; no control is cut off or overlapping.
+- On an iPhone SE, the radio's front fits without page scrolling; no control is cut off or overlapping.
 - The listener can move to another show by dragging and by tapping, and play it.
 - No screen shows a raw filename.
 
 ## 11. Assumptions to confirm
-- Home opens on the last show played, so one tap on Play resumes it.
-- Shows and episodes have separate dials on the Home screen (decided after Phase 0).
+- The radio opens on the last show and episode played, so one tap on Play resumes it.
+- Shows and episodes have separate dials on the same screen (decided after Phase 0). Choosing and playing share one screen (decided in Phase 2 testing).
 - The phone is an iPhone SE 3rd generation, probably on iOS 27 (check Settings > General > About).
 - Resume rewinds 5 seconds.
 - Offline keeps 3 episodes per favorite, 500 MB at most.

@@ -1,7 +1,8 @@
-// Old Time Radio: Home (show, year and episode dials) and Player.
+// Old Time Radio: one radio face (tuning scale, show/year/episode dials, keys);
+// Settings on its back.
 
 import { createDial } from './dial.js';
-import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatTime } from './programs.js';
+import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatShortDate, formatTime } from './programs.js';
 import { episodeKey, progressForShow, getState, setState, persist, checkStorage } from './db.js';
 import { createPlayer } from './player.js';
 
@@ -9,7 +10,6 @@ import { createPlayer } from './player.js';
 const $ = (id) => document.getElementById(id);
 const REPEAT_TAP_MS = 600;
 const RETURN_NEEDLE_S = 20; // seconds of playback the "return" needle stays
-const SETTINGS_HOLD_MS = 3000;
 
 // ------------------------------------------------------------------ state
 
@@ -31,18 +31,18 @@ const showProgress = (id) => {
 };
 const recOf = (ep, showId = currentShow().id) => showProgress(showId).get(episodeKey(ep)) || null;
 const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
-const isPartly = (ep) => { const r = recOf(ep); return !!(r && !r.played && r.pos > 5); };
 
 // ------------------------------------------------------------------ player
 
 const player = createPlayer({
   audio: $('audio'),
-  onState: renderPlayerState,
+  onState: render,
   onProgress: (rec, important) => {
     showProgress(rec.show).set(rec.key, rec);
     if (important && currentShow() && rec.show === currentShow().id) {
       epDial.refresh();
       yearDial.refresh();
+      render();
     }
   },
 });
@@ -55,38 +55,42 @@ const showDial = createDial($('dial-show'), $('wheel-show'), {
 
 const yearDial = createDial($('dial-year'), $('wheel-year'), {
   render: (n, g) => {
+    if (groupDone(g)) {
+      n.classList.add('done');
+      n.appendChild(checkMark());
+      n.setAttribute('aria-label', `${g.title}, all played`);
+    }
     const t = document.createElement('div');
     t.className = 'dial-title';
     t.textContent = g.title;
-    if (groupDone(g)) {
-      n.classList.add('done');
-      t.appendChild(checkMark());
-    }
     n.appendChild(t);
   },
   isSkipped: (i) => groupDone(app.groups[i]),
   onChange: (i) => {
     const g = app.groups[i];
     epDial.set(resumeIndexIn(g.start, g.end), true);
-    renderHomePlay();
+    render();
   },
 });
 
 const epDial = createDial($('dial-ep'), $('wheel-ep'), {
   render: (n, ep) => {
+    const r = recOf(ep);
     const t = document.createElement('div');
     t.className = 'dial-title';
     t.textContent = ep.title;
-    n.appendChild(t);
     const s = document.createElement('div');
-    s.className = 'dial-sub';
-    s.textContent = formatDate(ep.date);
-    const r = recOf(ep);
+    s.className = 'dial-date';
+    s.textContent = formatShortDate(ep.date);
     if (r && r.played) {
       n.classList.add('played');
-      s.prepend(checkMark());
-      n.setAttribute('aria-label', `${ep.title}, played`);
-    } else if (r && r.pos > 5) {
+      n.appendChild(checkMark());
+      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}, played`);
+    } else {
+      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}`);
+    }
+    n.appendChild(t);
+    if (r && !r.played && r.pos > 5) {
       const d = r.dur || ep.duration || 0;
       const pct = d ? Math.min(100, Math.round((100 * r.pos) / d)) : 0;
       n.classList.add('partial');
@@ -96,9 +100,9 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
   },
   onChange: (i) => {
     yearDial.set(groupIndexOf(i), true);
-    renderHomePlay();
+    render();
   },
-  onSelect: () => playCentered(),
+  onSelect: () => playPressed(),
 });
 
 function checkMark() {
@@ -168,7 +172,7 @@ async function selectShow(i, byUser) {
     if (token !== app.token) return;
     setDialMessage('dial-ep', 'This show will not load. Check the internet.');
   }
-  renderHomePlay();
+  render();
 }
 
 function setDialMessage(id, text) {
@@ -186,17 +190,17 @@ function centeredEpisode() {
 }
 
 function isCurrent(ep) {
-  return ep && player.episode && episodeKey(ep) === episodeKey(player.episode);
+  return !!(ep && player.episode && episodeKey(ep) === episodeKey(player.episode));
 }
 
-/** Play the centered episode, or pause/resume it if it is the one loaded. */
-function playCentered() {
+/** Play key: play the centered episode, or pause/resume/retry it if it is the one loaded. */
+function playPressed() {
   const ep = centeredEpisode();
   if (!ep) return;
   if (isCurrent(ep)) {
     if (player.status === 'finished') { playNext(); return; }
+    if (player.status === 'error') { player.play(player.episode, player.show, player.record); return; }
     player.toggle();
-    if (player.status !== 'paused') showScreen('player');
     return;
   }
   startEpisode(ep, currentShow());
@@ -208,10 +212,10 @@ function startEpisode(ep, show) {
   setState('lastEpisode', app.lastEpisode);
   setState('lastShow', show.id);
   clearReturnNeedle();
-  showScreen('player');
+  render();
 }
 
-/** After an episode finishes: Play starts the next one. */
+/** After an episode finishes: Play starts the next one, and the dials follow. */
 function playNext() {
   const ep = player.episode;
   if (!ep || !currentShow()) return;
@@ -226,85 +230,64 @@ function playNext() {
   startEpisode(next, show);
 }
 
-function playerPlayPressed() {
-  if (player.status === 'finished') playNext();
-  else player.toggle();
-}
-
-// ------------------------------------------------------------------ screens
-
-function showScreen(name) {
-  for (const id of ['home', 'player', 'settings']) $(id).hidden = id !== name;
-  if (name === 'home' && player.episode && currentShow() && player.show.id === currentShow().id) {
-    // Keep the dials on what is playing.
-    const i = app.episodes.findIndex((e) => episodeKey(e) === episodeKey(player.episode));
-    if (i >= 0) {
-      epDial.set(i);
-      yearDial.set(groupIndexOf(i));
-    }
-  }
-  if (name === 'home') {
-    epDial.refresh();
-    yearDial.refresh();
-    renderHomePlay();
-  }
-  if (name === 'player') drawScale();
-}
+// ------------------------------------------------------------------ the radio face
 
 function setIcon(btn, icon, label) {
   btn.querySelector('use').setAttribute('href', `#i-${icon}`);
   btn.setAttribute('aria-label', label);
 }
 
-function renderHomePlay() {
+/**
+ * The tuning scale and keys always refer to the episode centered in the
+ * episode window. If that is the loaded one, they show it live; otherwise
+ * they show its saved place.
+ */
+function subject() {
   const ep = centeredEpisode();
-  const playing = isCurrent(ep) && (player.status === 'playing' || player.status === 'loading');
-  setIcon($('home-play'), playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
-  $('home-play').disabled = !ep;
+  if (!ep) return null;
+  if (isCurrent(ep)) {
+    return { ep, live: true, time: player.currentTime(), duration: player.duration() };
+  }
+  const r = recOf(ep);
+  const duration = (r && r.dur) || ep.duration || 0;
+  return { ep, live: false, rec: r, time: r && !r.played ? r.pos : 0, duration };
 }
 
-let lastScaleDuration = 0;
+const ERRORS = {
+  offline: 'No internet. Choose a program with the saved mark.',
+  failed: 'This program will not load. Press Play to try again.',
+};
 
-function renderPlayerState(s) {
-  renderHomePlay();
-  if (!s.ep) return;
-  $('p-show').textContent = s.show ? s.show.name : '';
-  $('p-title').textContent = s.ep.title;
-  $('p-date').textContent = formatDate(s.ep.date);
+let scaleKey = '';
 
-  const playing = s.status === 'playing' || s.status === 'loading';
-  setIcon($('p-play'), playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
+function render() {
+  const s = subject();
+  const live = !!(s && s.live);
+  const st = live ? player.status : 'idle';
+  const playing = st === 'playing' || st === 'loading';
+  setIcon($('k-play'), playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
+  $('k-play').disabled = !s;
+  $('k-back').disabled = !live;
+  $('k-fwd').disabled = !live;
 
-  const statusText = {
-    loading: 'Loading…',
-    playing: '',
-    paused: 'Paused',
-    finished: 'Finished',
-    idle: '',
-    error: '',
-  }[s.status];
-  $('p-status').textContent = statusText;
-  $('p-status').hidden = s.status === 'error';
+  let status = '';
+  if (live) status = { loading: 'Loading…', paused: 'Paused', finished: 'Finished' }[st] || '';
+  else if (s && s.rec && s.rec.played) status = 'Played';
+  $('t-status').textContent = status;
 
-  const err = $('p-error');
-  err.hidden = s.status !== 'error';
-  if (s.status === 'error') {
-    if (s.error === 'offline') {
-      $('p-error-text').textContent = 'No internet. Choose a program with the saved mark.';
-      $('p-error-btn').textContent = 'Episodes';
-      $('p-error-btn').dataset.action = 'home';
-    } else {
-      $('p-error-text').textContent = 'This program will not load right now.';
-      $('p-error-btn').textContent = 'Try again';
-      $('p-error-btn').dataset.action = 'retry';
-    }
-  }
+  const msg = $('tuner-msg');
+  msg.hidden = !(live && st === 'error');
+  if (!msg.hidden) msg.textContent = ERRORS[player.error] || ERRORS.failed;
 
-  if (s.duration && s.duration !== lastScaleDuration) drawScale();
-  trackReturnNeedle(s);
-  if (!scrub) placeNeedle(player.currentTime());
-  $('t-elapsed').textContent = formatTime(player.currentTime());
-  $('t-left').textContent = `${formatTime(Math.max(0, (s.duration || 0) - player.currentTime()))} left`;
+  const key = s ? `${episodeKey(s.ep)}|${Math.round(s.duration)}` : '';
+  if (key !== scaleKey) { scaleKey = key; drawScale(); }
+  if (live) trackReturnNeedle(st);
+  else if (returnTo) clearReturnNeedle();
+  if (!scrub) placeNeedle(s ? s.time : 0);
+  const t = s ? s.time : 0;
+  const d = s ? s.duration : 0;
+  $('t-elapsed').textContent = s ? formatTime(t) : '';
+  $('t-left').textContent = s && d ? `${formatTime(Math.max(0, d - t))} left` : '';
 }
 
 // ------------------------------------------------------------------ tuning scale
@@ -318,14 +301,15 @@ const NEEDLE_GRAB_PX = 32;
 let scrub = null;
 let returnTo = null; // { time, playedSince }
 
+const scaleDuration = () => { const s = subject(); return s ? s.duration : 0; };
+
 function scaleBox() {
   const r = scaleEl.getBoundingClientRect();
   return { left: r.left, width: r.width, offset: r.left - tuner.getBoundingClientRect().left };
 }
 
 function drawScale() {
-  const d = player.duration();
-  lastScaleDuration = d;
+  const d = scaleDuration();
   scaleEl.textContent = '';
   if (!d) return;
   const mins = d / 60;
@@ -344,17 +328,16 @@ function drawScale() {
       scaleEl.appendChild(l);
     }
   }
-  placeNeedle(player.currentTime());
 }
 
 function xForTime(t) {
-  const d = player.duration();
+  const d = scaleDuration();
   const b = scaleBox();
   return b.offset + (d ? (Math.max(0, Math.min(d, t)) / d) * b.width : 0);
 }
 
 function timeForClientX(x) {
-  const d = player.duration();
+  const d = scaleDuration();
   const b = scaleBox();
   return d ? Math.max(0, Math.min(1, (x - b.left) / b.width)) * d : 0;
 }
@@ -370,9 +353,9 @@ function clearReturnNeedle() {
 }
 
 let lastTrackT = null;
-function trackReturnNeedle(s) {
+function trackReturnNeedle(st) {
   const t = player.currentTime();
-  if (returnTo && s.status === 'playing' && lastTrackT != null) {
+  if (returnTo && st === 'playing' && lastTrackT != null) {
     const dt = t - lastTrackT;
     if (dt > 0 && dt < 2) returnTo.playedSince += dt;
     if (returnTo.playedSince >= RETURN_NEEDLE_S) clearReturnNeedle();
@@ -380,8 +363,10 @@ function trackReturnNeedle(s) {
   lastTrackT = t;
 }
 
+// The needle can be dragged only for the episode that is loaded.
 tuner.addEventListener('pointerdown', (ev) => {
-  if (!player.episode || !player.duration()) return;
+  const s = subject();
+  if (!s || !s.live || !s.duration) return;
   const x = ev.clientX - tuner.getBoundingClientRect().left;
   const nearNeedle = Math.abs(x - xForTime(player.currentTime())) <= NEEDLE_GRAB_PX;
   const nearGhost = returnTo && Math.abs(x - xForTime(returnTo.time)) <= 28;
@@ -442,32 +427,49 @@ function onKey(el, fn) {
   });
 }
 
-onKey($('home-play'), playCentered);
-onKey($('p-play'), playerPlayPressed);
-onKey($('p-back'), () => player.seekBy(-30));
-onKey($('p-fwd'), () => player.seekBy(30));
-onKey($('p-home'), () => showScreen('home'));
-onKey($('s-done'), () => showScreen('home'));
-onKey($('p-error-btn'), (e) => {
-  if (e.currentTarget.dataset.action === 'home') showScreen('home');
-  else if (player.episode) player.play(player.episode, player.show, player.record);
-});
+onKey($('k-play'), playPressed);
+onKey($('k-back'), () => player.seekBy(-30));
+onKey($('k-fwd'), () => player.seekBy(30));
+onKey($('k-done'), () => flip(false));
 
-// Gear: opens Settings only after a 3-second press. A short tap does nothing.
-(function gear() {
-  const g = $('gear');
-  let timer = 0;
-  const stop = () => { clearTimeout(timer); g.classList.remove('holding', 'pressed'); };
-  g.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    g.classList.add('holding', 'pressed');
-    timer = setTimeout(() => { stop(); showScreen('settings'); }, SETTINGS_HOLD_MS);
+// ------------------------------------------------------------------ turning the radio around
+
+// A deliberate swipe across the speaker grille turns the radio around to
+// Settings on its back; a swipe across the back's vents (or Done) turns it back.
+const SWIPE_FRACTION = 0.5; // of the area's width
+const SWIPE_MAX_MS = 1200;
+
+function flip(toBack) {
+  $('flipper').classList.toggle('flipped', toBack);
+  $('front').inert = toBack;
+  $('back').inert = !toBack;
+  $('front').setAttribute('aria-hidden', toBack ? 'true' : 'false');
+  $('back').setAttribute('aria-hidden', toBack ? 'false' : 'true');
+  $('k-done').tabIndex = toBack ? 0 : -1;
+}
+
+function swipeArea(el, onSwipe) {
+  let s = null;
+  el.addEventListener('pointerdown', (e) => {
+    s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+    el.setPointerCapture(e.pointerId);
   });
-  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) g.addEventListener(ev, stop);
-  g.addEventListener('contextmenu', (e) => e.preventDefault());
-})();
+  el.addEventListener('pointerup', (e) => {
+    if (!s || e.pointerId !== s.id) return;
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    const fast = performance.now() - s.t <= SWIPE_MAX_MS;
+    s = null;
+    if (fast && Math.abs(dx) >= el.clientWidth * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6) onSwipe();
+  });
+  el.addEventListener('pointercancel', () => { s = null; });
+  el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+}
+swipeArea($('grille-front'), () => flip(true));
+swipeArea($('vents'), () => flip(false));
+flip(false);
 
-window.addEventListener('resize', () => { if (!$('player').hidden) drawScale(); });
+window.addEventListener('resize', () => { scaleKey = ''; render(); });
 
 // ------------------------------------------------------------------ start
 
@@ -498,7 +500,7 @@ async function start() {
     // Do not look normal when progress cannot be saved.
     setDialMessage('dial-show', 'The radio cannot save your place. Close it and open it again.');
     reportError('Storage', e);
-    $('home-play').disabled = true;
+    $('k-play').disabled = true;
     return;
   }
   const byId = new Map(app.catalog.shows.map((s) => [s.id, s]));
