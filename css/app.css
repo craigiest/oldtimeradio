@@ -144,24 +144,25 @@ body { position: fixed; inset: 0; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  /* --shade (set by dial.js) is the space above and below the centered item.
-     The shading fades gradually and eases out to nothing at the item's edge,
-     so no light line appears where it ends (a sudden stop reads as a bright
-     band). Stops follow (1 - t)^2. */
+  /* Shading runs from each edge all the way to the center line, so there is
+     no flat area for a light edge to show against. --shade (set by dial.js)
+     is the space above and below the centered item: the neighbours there are
+     well darkened, and the centered item only slightly toward its edges.
+     The middle 2px is unshaded. */
   --s: var(--shade, 22px);
   background: linear-gradient(
-    #2a1a10b8 0,
-    #2a1a1081 calc(var(--s) * 0.2),
-    #2a1a1053 calc(var(--s) * 0.4),
-    #2a1a102e calc(var(--s) * 0.6),
-    #2a1a1014 calc(var(--s) * 0.8),
-    #2a1a1000 var(--s),
-    #2a1a1000 calc(100% - var(--s)),
-    #2a1a1014 calc(100% - var(--s) * 0.8),
-    #2a1a102e calc(100% - var(--s) * 0.6),
-    #2a1a1053 calc(100% - var(--s) * 0.4),
-    #2a1a1081 calc(100% - var(--s) * 0.2),
-    #2a1a10b8 100%);
+    #2a1a10e0 0,
+    #2a1a10b0 calc(var(--s) * 0.5),
+    #2a1a1070 var(--s),
+    #2a1a1030 calc(var(--s) + (50% - var(--s)) * 0.4),
+    #2a1a1010 calc(var(--s) + (50% - var(--s)) * 0.75),
+    #2a1a1000 calc(50% - 1px),
+    #2a1a1000 calc(50% + 1px),
+    #2a1a1010 calc(100% - var(--s) - (50% - var(--s)) * 0.75),
+    #2a1a1030 calc(100% - var(--s) - (50% - var(--s)) * 0.4),
+    #2a1a1070 calc(100% - var(--s)),
+    #2a1a10b0 calc(100% - var(--s) * 0.5),
+    #2a1a10e0 100%);
 }
 .dial-item {
   position: absolute;

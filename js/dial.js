@@ -1,17 +1,17 @@
 // The dial: a vertical selector that always rests centered on one item.
 // Drag the titles or the wheel; tap the partly visible item above or below to step.
-// A normal drag moves one item; a fast flick moves at most 3. No wrap-around.
-// Items for which isSkipped(i) is true are passed over when stepping.
+// A drag follows the finger as far as it goes (also outside the window), and a
+// flick coasts and slows down before settling on an item. No wrap-around.
+// Items for which isSkipped(i) is true are passed over when stepping or settling.
 // Items may differ in height (an episode title can wrap to two lines); the
 // gap between items stays the same, and the window shows less of the
 // neighbours around a taller item.
 
 const TUNING = {
-  flick2: 0.9, // px/ms release speed for a 2-item flick
-  flick3: 1.6, // px/ms release speed for a 3-item flick
+  coastMs: 325, // a flick travels (release speed x this) before stopping
+  minFlick: 0.25, // px/ms; slower releases just settle on the nearest item
   tapSlop: 10, // px of movement still counted as a tap
   tapLockMs: 600, // ignore repeat taps within this time
-  dragThreshold: 0.2, // fraction of an item a slow drag must move to step
   ridgePeriod: 12, // px; must match .ridges in app.css
 };
 
@@ -122,17 +122,18 @@ export function createDial(el, wheelEl, opts = {}) {
     return lastGood;
   }
 
+  // Past either end of the list, the dial gives a little and springs back.
   function resist(value, min, max) {
-    if (value < min) return min - Math.min(0.5, (min - value) * 0.3);
-    if (value > max) return max + Math.min(0.5, (value - max) * 0.3);
+    if (value < min) return min - Math.min(0.6, (min - value) * 0.35);
+    if (value > max) return max + Math.min(0.6, (value - max) * 0.35);
     return value;
   }
 
-  function animateTo(target, reason) {
+  function animateTo(target, reason, durMs) {
     cancelAnimationFrame(anim);
     const from = pos;
     const dist = Math.abs(target - from);
-    const dur = 160 + 70 * Math.min(3, dist);
+    const dur = durMs || 160 + 70 * Math.min(3, dist);
     const t0 = performance.now();
     const tick = (now) => {
       const k = Math.min(1, (now - t0) / dur);
@@ -168,6 +169,8 @@ export function createDial(el, wheelEl, opts = {}) {
       id: ev.pointerId,
       src: ev.currentTarget,
       startY: ev.clientY,
+      lastY: ev.clientY,
+      raw: index, // position following the finger, before edge resistance
       maxMove: 0,
       samples: [{ t: performance.now(), y: ev.clientY }],
     };
@@ -183,9 +186,10 @@ export function createDial(el, wheelEl, opts = {}) {
     drag.samples.push({ t: now, y: ev.clientY });
     while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
     if (drag.maxMove < TUNING.tapSlop) return;
-    const unit = dy < 0 ? gapAfter(index) : (index > 0 ? gapAfter(index - 1) : H);
-    const raw = index - dy / unit;
-    pos = resist(raw, Math.max(0, index - 1), Math.min(items.length - 1, index + 1));
+    // Follow the finger, item by item (items can differ in height).
+    drag.raw -= (ev.clientY - drag.lastY) / unitAt(drag.raw);
+    drag.lastY = ev.clientY;
+    pos = resist(drag.raw, 0, items.length - 1);
     draw();
     ev.preventDefault();
   }
@@ -213,15 +217,30 @@ export function createDial(el, wheelEl, opts = {}) {
     const a = d.samples[0];
     const b = d.samples[d.samples.length - 1];
     const v = b.t > a.t ? -(b.y - a.y) / (b.t - a.t) : 0; // px/ms, + = finger moving up
-    const speed = Math.abs(v);
-    const disp = pos - index;
-    let steps = 0;
-    if (speed >= TUNING.flick3) steps = 3;
-    else if (speed >= TUNING.flick2) steps = 2;
-    else if (Math.abs(disp) >= TUNING.dragThreshold) steps = 1;
-    const dir = Math.sign(steps >= 2 ? v : disp);
-    if (steps >= 2 && Math.sign(disp) !== 0 && Math.sign(disp) !== dir) steps = 0;
-    animateTo(stepTarget(index, dir * steps), steps >= 2 ? 'flick' : 'drag');
+    let end = pos;
+    if (Math.abs(v) >= TUNING.minFlick && now - b.t < 100) {
+      end = pos + (v / unitAt(pos)) * TUNING.coastMs; // coast
+    }
+    let target = clamp(Math.round(end));
+    target = settle(target, Math.sign(end - index) || 1);
+    const dist = Math.abs(target - pos);
+    const dur = Math.min(1400, 180 + 200 * Math.sqrt(dist));
+    animateTo(target, dist > 1.5 ? 'flick' : 'drag', dur);
+  }
+
+  /** Item height used to turn finger movement into list movement, at position p. */
+  function unitAt(p) {
+    const i = Math.floor(p);
+    if (i < 0 || i >= items.length - 1) return H;
+    return gapAfter(i);
+  }
+
+  /** A resting place: t, or the nearest item that is not skipped (ahead first). */
+  function settle(t, dir) {
+    if (!isSkipped(t)) return t;
+    for (let i = t + dir; i >= 0 && i < items.length; i += dir) if (!isSkipped(i)) return i;
+    for (let i = t - dir; i >= 0 && i < items.length; i -= dir) if (!isSkipped(i)) return i;
+    return t;
   }
 
   function onCancel(ev) {

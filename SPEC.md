@@ -38,9 +38,9 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 
 ### 3.0 The dials
 The radio's front has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
-- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading fades gradually from the window's edge and eases out to nothing at the middle item's edge. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
+- Each dial has a window that shows the selected item centered on one line, with the item above and the item below partly cut off. The show and year windows are the same height; the episode window is a little taller so titles can wrap to two lines. Every item keeps the same small gap above and below it, so a two-line title in the middle cuts off more of its neighbors. The shading runs from each edge to the center line: neighbors are well darkened, the middle item only slightly toward its edges. No frame lines: shading at the top and bottom of the window, like the curve of a drum, dims the neighbors.
 - Drag up or down on the titles, or on a ridged wheel beside them. The wheel is 56 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
-- A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
+- A dial always comes to rest centered on one item. A drag follows the finger as far as it goes, including outside the window or wheel. A flick coasts, slows down and settles on an item, passing over dimmed (fully played) years.
 - Tapping the partly visible item above or below also moves one step, so dragging is never required.
 - The list does not wrap around.
 - Dragging a dial never starts or stops audio.
