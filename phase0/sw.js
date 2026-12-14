@@ -3,7 +3,7 @@
 // 2. Serves saved audio from Cache Storage at ./saved/<name>, answering
 //    Range requests with 206 so <audio> can seek.
 
-const SHELL_CACHE = 'p0-shell-v3';
+const SHELL_CACHE = 'p0-shell-v4';
 const AUDIO_CACHE = 'p0-audio';
 const SHELL = [
   './',

@@ -127,6 +127,7 @@ function createDial(el, wheelEl, items, opts = {}) {
   }
 
   function onDown(ev) {
+    onStat('down', { type: ev.pointerType, button: ev.button });
     if (ev.button !== undefined && ev.button !== 0) return;
     cancelAnimationFrame(anim);
     pos = index; // settle any interrupted animation to the current item
@@ -163,10 +164,12 @@ function createDial(el, wheelEl, items, opts = {}) {
   }
 
   function onUp(ev) {
+    onStat('up', { tracked: !!drag && ev.pointerId === drag.id });
     if (!drag || ev.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
     const now = performance.now();
+    onStat('release', { move: Math.round(d.maxMove), ms: Math.round(now - d.startT), onWheel: d.src !== el });
 
     if (d.maxMove < T.tapSlop) {
       pos = index;
@@ -213,6 +216,7 @@ function createDial(el, wheelEl, items, opts = {}) {
   }
 
   function onCancel(ev) {
+    onStat('cancel', { tracked: !!drag && ev.pointerId === drag.id });
     if (!drag || ev.pointerId !== drag.id) return;
     drag = null;
     animateTo(index, 'cancel');

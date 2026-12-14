@@ -406,7 +406,7 @@ let sampleEpisodes = null; // { show: [[title, date], ...] }, from sample-episod
 
 let showDial = null;
 let epDial = null;
-const stats = { drag: 0, flick: 0, 'tap-up': 0, 'tap-down': 0, 'tap-select': 0, 'tap-ignored': 0, maxSpeed: 0, pageScrolls: 0 };
+const stats = { down: 0, up: 0, cancel: 0, drag: 0, flick: 0, 'tap-up': 0, 'tap-down': 0, 'tap-select': 0, 'tap-ignored': 0, maxSpeed: 0, pageScrolls: 0 };
 function onScrollDuringDial() { stats.pageScrolls++; }
 
 let savedScrollY = 0;
@@ -432,6 +432,12 @@ async function test5Open() {
 }
 
 const statHook = (k, d) => {
+  if (k === 'release') {
+    // Short touches are where taps go missing; log them in detail.
+    if (d.move < 40) log(`dial touch: moved ${d.move}px in ${d.ms}ms${d.onWheel ? ' (wheel)' : ''}`);
+    return;
+  }
+  if (k === 'cancel' || (k === 'up' && !d.tracked)) log(`dial pointer ${k}${d && 'tracked' in d ? ' tracked=' + d.tracked : ''}`);
   stats[k] = (stats[k] || 0) + 1;
   if (d && d.speed > stats.maxSpeed) stats.maxSpeed = +d.speed.toFixed(2);
 };
