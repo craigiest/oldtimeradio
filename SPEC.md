@@ -18,7 +18,7 @@ A web app that lets an elderly listener play old time radio programs from the In
 ### 2.2 Interaction
 - Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back, home, gear. Each has a VoiceOver label.
 - Actions with no familiar icon keep words: Add, Remove, Export, Import, Delete.
-- Vertical drag is the only gesture, used on the dial (section 3). No horizontal swipe, double-tap or pinch.
+- Only two drag gestures: vertical drag on the dials (section 3.0) and sideways drag of the Player's tuning needle (section 3.3). No horizontal swipe, double-tap or pinch.
 - Ignore repeat taps on the same control within 600 ms.
 - Same position for Back and Play on every screen.
 - No pop-ups, vanishing toasts, ads, accounts or notifications.
@@ -57,7 +57,13 @@ Home has two dials, one above the other: shows on top, episodes below. They are 
 - Show name, episode title, date, time elapsed and time left.
 - Play/Pause, back 30, forward 30.
 - Home (returns to the dials).
-- A progress bar that is display only in the app, styled as a radio tuning scale. (Scrubbing is on the lock screen only; see section 4.)
+- **Tuning scale:** progress shown as a needle in a window, like a radio's tuning scale. Drag the needle sideways to move through the episode (scrub).
+  - The needle's touch area is at least 56 px wide and the full height of the window.
+  - While dragging, show the time the needle points to in large text.
+  - When a scrub ends, a fainter needle stays at the old position. Tapping it returns to that point and removes it.
+  - The fainter needle goes away after another scrub, after 2 minutes of playback, or when the episode changes.
+  - If the two needles overlap, a tap there returns to the old point and a drag scrubs.
+  - Scrubbing works while paused and does not start or stop audio.
 
 ### 3.4 Settings (after long press)
 - **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set Home order.
@@ -164,4 +170,5 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 - Resume rewinds 5 seconds.
 - Offline keeps 3 episodes per favorite, 500 MB at most.
 - English only; no sleep timer; no search.
+- The fainter "return" needle lasts 2 minutes of playback after a scrub.
 - Cellular data use is acceptable (the app may not be able to tell Wi-Fi from cellular).
