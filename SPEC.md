@@ -61,7 +61,7 @@ Home has two dials, one above the other: shows on top, episodes below. They are 
   - The needle's touch area is at least 56 px wide and the full height of the window.
   - While dragging, show the time the needle points to in large text.
   - When a scrub ends, a fainter needle stays at the old position. Tapping it returns to that point and removes it.
-  - The fainter needle goes away after another scrub, after 2 minutes of playback, or when the episode changes.
+  - The fainter needle goes away after another scrub, after 20 seconds of playback, or when the episode changes.
   - If the two needles overlap, a tap there returns to the old point and a drag scrubs.
   - Scrubbing works while paused and does not start or stop audio.
 
@@ -170,5 +170,5 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 - Resume rewinds 5 seconds.
 - Offline keeps 3 episodes per favorite, 500 MB at most.
 - English only; no sleep timer; no search.
-- The fainter "return" needle lasts 2 minutes of playback after a scrub.
+- The fainter "return" needle lasts 20 seconds of playback after a scrub.
 - Cellular data use is acceptable (the app may not be able to tell Wi-Fi from cellular).
