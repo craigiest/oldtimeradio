@@ -14,6 +14,7 @@
       "id": "suspense",
       "name": "Suspense",
       "genre": "Mystery and suspense",
+      "groupBy": "year",
       "identifiers": [
         "OTRR_Suspense_Singles"
       ],
@@ -23,6 +24,7 @@
       "id": "gunsmoke",
       "name": "Gunsmoke",
       "genre": "Western",
+      "groupBy": "year",
       "identifiers": [
         "OTRR_Gunsmoke_Singles"
       ],
@@ -32,6 +34,7 @@
       "id": "philip-marlowe",
       "name": "Philip Marlowe",
       "genre": "Detective and police",
+      "groupBy": "year",
       "identifiers": [
         "OTRR_Philip_Marlowe_Singles"
       ],
@@ -41,6 +44,7 @@
       "id": "lone-ranger",
       "name": "The Lone Ranger",
       "genre": "Western",
+      "groupBy": "year",
       "identifiers": [
         "OTRR_LoneRanger_Singles"
       ],
@@ -50,6 +54,7 @@
       "id": "ranger-bill",
       "name": "Ranger Bill",
       "genre": "Adventure and family",
+      "groupBy": "number",
       "identifiers": [
         "OTRR_Ranger_Bill_Singles"
       ],
@@ -59,6 +64,7 @@
       "id": "superman",
       "name": "Superman",
       "genre": "Adventure and family",
+      "groupBy": "year",
       "identifiers": [
         "Superman_page01",
         "Superman_page02",
@@ -82,6 +88,7 @@
       "id": "abbott-costello",
       "name": "Abbott and Costello",
       "genre": "Comedy",
+      "groupBy": "year",
       "identifiers": [
         "OTRR_Abbott_Costello_Singles"
       ],

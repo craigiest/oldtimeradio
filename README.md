@@ -18,7 +18,7 @@ It writes:
 
 | File | What it holds |
 |---|---|
-| `catalog/shows.json` | Each show's id, name, genre, archive.org identifiers and episode count, plus the default favorites. |
+| `catalog/shows.json` | Each show's id, name, genre, `groupBy` (`year`, or `number` for shows sorted by episode number; used by the year dial), archive.org identifiers and episode count, plus the default favorites. |
 | `catalog/<show-id>.json` | That show's episodes in broadcast order: identifier, file, title, air date, episode number, duration (seconds), size (bytes). |
 | `catalog/review.csv` | Everything a person should check: titles that could not be parsed cleanly, duplicates dropped, files excluded. |
 

@@ -74,6 +74,7 @@ def main():
             "id": show["id"],
             "name": show["name"],
             "genre": show["genre"],
+            "groupBy": "number" if show.get("sort") == "number" else "year",
             "identifiers": show["identifiers"],
             "episodeCount": len(episodes),
         })

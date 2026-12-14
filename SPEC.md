@@ -38,7 +38,7 @@ Reference: a 1950s European tabletop radio (the photo supplied during Phase 0). 
 ## 3. Screens
 
 ### 3.0 The dials
-Home has two dials, one above the other: shows on top, episodes below. They are the only controls for choosing.
+Home has three dials, one above another: show, then year, then episode. They are the only controls for choosing.
 - Each dial has a window that shows the selected item in full, centered, with part of the item above and part of the item below visible. Keep the window no taller than that needs.
 - Drag up or down on the titles, or on a ridged wheel beside them. The wheel is at least 72 px wide, black bakelite, and raised from the case; the window is lighter (ivory).
 - A dial always comes to rest centered on one item. A normal drag moves one item; a fast flick moves no more than 3.
@@ -48,7 +48,14 @@ Home has two dials, one above the other: shows on top, episodes below. They are 
 
 ### 3.1 Home
 - **Show dial:** favorite shows, in the order set in Settings. It opens on the last show played.
-- **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one.
+- **Year dial:** the years the selected show has episodes in, oldest first ("1952"). It lets the listener cross a long run (The Lone Ranger has over 2,000 episodes) in a few steps.
+  - For a show sorted by episode number (`groupBy: "number"` in `shows.json`), the items are ranges of 50: "1–50", "51–100", and so on.
+  - Episodes with no date (or no number) form a last item, "Undated" (or "Unnumbered").
+  - A year in which every episode has been played is dimmed (text still at 7:1 contrast) and shows a check mark. Stepping the dial jumps past dimmed years. They stay visible, and the episode dial can still reach their episodes.
+  - Turning the year dial moves the episode dial to that year's episode in progress, or else its first unplayed episode, or else its first episode.
+  - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
+  - Its window holds one line, so it is shorter than the other two. On a small screen the speaker fabric shrinks first.
+- **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
 - Each episode item: readable title, then date ("April 22, 1950").
   - Played: grayed background and a check mark. Text stays at 7:1 contrast.
   - Partly played: background filled from the left in proportion to the amount heard.
@@ -104,9 +111,9 @@ Home has two dials, one above the other: shows on top, episodes below. They are 
 - Import: file picker, validate, show "This will replace the programs and progress on this phone", then confirm. A bad file changes nothing.
 
 ## 7. Catalog
-The app never searches archive.org at run time. A script in the repo (`tools/build-catalog`) reads `https://archive.org/metadata/<identifier>` and writes static JSON that is committed to the repo.
+The app never searches archive.org at run time, and never builds catalog entries itself. The catalog is made in advance and served with the app; a show can be offered in Settings only once the script has built it. A script in the repo (`tools/build-catalog`) reads `https://archive.org/metadata/<identifier>` and writes static JSON that is committed to the repo.
 
-**Files:** `catalog/shows.json` (id, name, genre, source identifiers, episode count) and `catalog/<show-id>.json` (episodes: identifier, filename, title, air date, duration, size). Load a show's file only when needed.
+**Files:** `catalog/shows.json` (id, name, genre, grouping for the year dial, source identifiers, episode count) and `catalog/<show-id>.json` (episodes: identifier, filename, title, air date, duration, size). Load a show's file only when needed.
 
 **Script rules:**
 - One MP3 per episode; skip PDFs, images, text and duplicate formats.
@@ -153,7 +160,7 @@ The app never searches archive.org at run time. A script in the repo (`tools/bui
 5. Does the dial drag smoothly on the listener's iPhone SE without scrolling the page? Can the listener use it comfortably?
 
 **Phase 1:** catalog script and the default shows.
-**Phase 2:** Home, player, progress.
+**Phase 2:** Home (show, year and episode dials), player, progress.
 **Phase 3:** Settings, export and import.
 **Phase 4:** offline saving.
 **Phase 5:** remaining vetted shows.
