@@ -41,6 +41,7 @@ Tap **Share results** at the bottom and send the text (Messages, Mail or Notes),
 - Test 2: both A and B play and seek offline.
 - Tests 3 and 4: the phone was most likely offline, so streaming stalled. Rerun test 3 with internet. Test 4 needs a phone on iOS 26.
 - Test 5: worked; window too tall, wheel should be black and raised, and show and episode get separate dials. Changed in this version.
+- Lock screen after a 10-minute pause: the controls are gone (second run). Accepted; resuming is done from the app.
 - Lock screen: skips moved 30 s but the icon read 10; no scrubbing. `seekto` and a track-button option added.
 
 ## Things this page decides for the real app

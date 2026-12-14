@@ -84,6 +84,7 @@ Home has two dials, one above the other: shows on top, episodes below. They are 
 - Use one plain `<audio>` element. Do not route audio through Web Audio (`AudioContext`), which can stop sound when the iPhone locks.
 - Playback must continue with the screen locked. Set Media Session metadata (show, title) and handlers for play, pause, seek back 30, seek forward 30, and seek to a position (so the lock screen progress bar can be dragged). Keep the position state current. Re-register them on `playing` and `visibilitychange`.
 - After a phone call or other interruption, show the Play button in the correct state; never show "playing" when there is no sound.
+- After about 10 minutes paused, iOS removes the lock screen controls (seen in Phase 0, iOS 18). That is accepted: to resume, the listener opens the app, which must open on the paused episode with the correct position, so one tap on Play resumes it.
 - There is no volume control in the app. Use the phone's side buttons.
 
 ## 5. Offline (internet is sometimes unreliable)
