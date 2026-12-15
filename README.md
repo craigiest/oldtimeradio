@@ -2,7 +2,7 @@
 
 A web app for playing old time radio programs from the Internet Archive on an iPhone, designed for an elderly listener. See [`SPEC.md`](SPEC.md).
 
-Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one radio face: tuning scale, show/year/episode dials, keys; saved progress) and Phase 3 (Settings on the back, reached by a swipe across the speaker grille: favorites and their order, resetting a show, export and import for moving to a new phone) built. Phase 5 (the remaining vetted shows: 29 in all) built. Phase 4 (opening without the internet, saving programs for offline listening, updates from Settings) built.
+Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one radio face: tuning scale, show/year/episode dials, keys; saved progress) and Phase 3 (Settings on the back, reached by a swipe across the speaker grille: favorites and their order, resetting a show, export and import for moving to a new phone) built. Phase 5 (the vetted shows: 50 in all) built. Phase 4 (opening without the internet, saving programs for offline listening, updates from Settings) built.
 
 ## Files
 
@@ -64,7 +64,7 @@ It writes nothing if any identifier fails or has no MP3 files.
 
 ### Inputs you edit
 
-- `data/sources.json`: the shows, their genre, the names to strip from filenames, the sort order (`date`, or `number` when air dates are missing), patterns for files that are not episodes, the archive.org identifiers, and `addOnly`: identifiers that only fill gaps (a file from one is kept only if it has a full date and no other item has a broadcast that day). Add an identifier only after checking the item on archive.org.
+- `data/sources.json`: the shows, their genre, the names to strip from filenames, the sort order (`date`, or `number` when air dates are missing), patterns for files that are not episodes, the archive.org identifiers, `titles: "tag"` for items whose ID3 title tags are cleaner than their filenames, and `addOnly`: identifiers that only fill gaps (a file from one is kept only if it has a full date and no other item has a broadcast that day). Add an identifier only after checking the item on archive.org.
 - `data/overrides.json`: corrections, keyed by `"<identifier>/<filename>"`. Fields: `title`, `date` (`YYYY-MM-DD`, `YYYY-MM` or `YYYY`), `number`, `exclude: true`, `reviewed: true` (accept as built), `note` (why; ignored by the script). They survive rebuilds, and any entry marks that file as reviewed so it leaves `review.csv`.
 
 Workflow: run the script, read `review.csv`, add overrides, run again, commit `data/`.

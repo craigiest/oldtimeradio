@@ -132,23 +132,26 @@ The app never searches archive.org at run time, and never builds catalog entries
 
 | Genre | Shows |
 |---|---|
-| Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape, CBS Radio Mystery Theater |
-| Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet |
-| Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel |
-| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks |
-| Adventure and family | Superman, Ranger Bill |
+| Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape, CBS Radio Mystery Theater, The Shadow, I Love a Mystery |
+| Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet, This Is Your FBI, Calling All Cars, Broadway Is My Beat, Nick Carter |
+| Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel, Wild Bill Hickok |
+| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks, Lum and Abner, Burns and Allen, Phil Harris and Alice Faye, Fred Allen, The Life of Riley, Father Knows Best, My Favorite Husband |
+| Adventure and family | Superman, Ranger Bill, Dangerous Assignment, Challenge of the Yukon, Speed Gibson |
 | Science fiction | Dimension X, X Minus One |
-| Drama | Lux Radio Theatre, Theater Five |
+| Drama | Lux Radio Theatre, Theater Five, Cavalcade of America, Screen Guild Theater, Dr. Christian |
 | Sports | Classic Baseball |
+| Variety | Command Performance |
 
-**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded). CBS Radio Mystery Theater uses `cbsrmt-74-02-08-33-conspiracy-to-defraud` (the complete series, 1,399 episodes). Our Miss Brooks uses `Our_Miss_Brooks_190_Episodes` (about 9 MB an episode) rather than `OTRR_Our_Miss_Brooks_Singles` (about 71 MB an episode, 320 kbps); its titles were checked by date against the OTRR item's titles. Classic Baseball uses `cbotrarchive` (CBOTR, Classic Baseball on the Radio: whole game broadcasts 1934–1974, about 2½ hours each), plus games from `vintagebaseballradio` only on days CBOTR has no broadcast (`addOnly` in `sources.json`); `classicmlbbaseballradio` is contained in `vintagebaseballradio` and is not used.
+The genres of the 21 shows added last (Lum and Abner through Command Performance) were assigned by Claude; the list named only the shows and their archive.org items.
+
+**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded). CBS Radio Mystery Theater uses `cbsrmt-74-02-08-33-conspiracy-to-defraud` (the complete series, 1,399 episodes). Our Miss Brooks uses `Our_Miss_Brooks_190_Episodes` (about 9 MB an episode) rather than `OTRR_Our_Miss_Brooks_Singles` (about 71 MB an episode, 320 kbps); its titles were checked by date against the OTRR item's titles. Classic Baseball uses `cbotrarchive` (CBOTR, Classic Baseball on the Radio: whole game broadcasts 1934–1974, about 2½ hours each), plus games from `vintagebaseballradio` only on days CBOTR has no broadcast (`addOnly` in `sources.json`); `classicmlbbaseballradio` is contained in `vintagebaseballradio` and is not used. Fred Allen (`otr_fredallen`) keeps only his own programs: the item's guest spots on other shows, tributes and clips are excluded. Dangerous Assignment leaves out four files with short DOS names and no title or date.
 
 ## 8. Technical
 - Static site: HTML, CSS and vanilla JavaScript. No backend, no framework, no required build step to serve.
 - Hosted on GitHub Pages over HTTPS. Portable to any static web server: relative URLs only (including manifest and service worker scope), no GitHub-specific features.
 - Audio URL: `https://archive.org/download/<identifier>/<URL-encoded filename>`.
 - No analytics, cookies or third-party scripts.
-- Service worker (`sw.js`): keeps the page, code, look and every program list (about 2.5 MB) so the radio opens with no internet; sound is never stored by it. Updates apply on next launch or Update now in Settings, never during playback, and must not erase saved data.
+- Service worker (`sw.js`): keeps the page, code, look and every program list (about 5 MB) so the radio opens with no internet; sound is never stored by it. Updates apply on next launch or Update now in Settings, never during playback, and must not erase saved data.
 - README: deploy to GitHub Pages, move to another server, rebuild the catalog, install on the iPhone.
 
 **Install note:** add the app to the Home Screen first, then set favorites inside the installed app. Do not assume data set up in Safari carries over.
