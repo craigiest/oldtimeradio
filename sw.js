@@ -14,8 +14,8 @@
 //
 // tools/bump-version rewrites VERSION and DATA.
 
-const VERSION = 39;
-const DATA = ["abbott-costello", "baseball", "boston-blackie", "burns-allen", "cbsrmt", "dimension-x", "dragnet", "escape", "father-knows-best", "fibber-mcgee", "fred-allen", "gildersleeve", "gunsmoke", "harris-faye", "have-gun", "inner-sanctum", "jack-benny", "johnny-dollar", "let-george-do-it", "life-of-riley", "lone-ranger", "lum-abner", "lux", "my-favorite-husband", "nero-wolfe", "our-miss-brooks", "philip-marlowe", "ranger-bill", "richard-diamond", "six-shooter", "superman", "suspense", "texas-rangers", "theater-five", "whistler", "x-minus-one"];
+const VERSION = 40;
+const DATA = ["abbott-costello", "baseball", "boston-blackie", "broadway", "burns-allen", "calling-all-cars", "cbsrmt", "dimension-x", "dragnet", "escape", "father-knows-best", "fbi", "fibber-mcgee", "fred-allen", "gildersleeve", "gunsmoke", "harris-faye", "have-gun", "i-love-a-mystery", "inner-sanctum", "jack-benny", "johnny-dollar", "let-george-do-it", "life-of-riley", "lone-ranger", "lum-abner", "lux", "my-favorite-husband", "nero-wolfe", "nick-carter", "our-miss-brooks", "philip-marlowe", "ranger-bill", "richard-diamond", "shadow", "six-shooter", "superman", "suspense", "texas-rangers", "theater-five", "whistler", "x-minus-one"];
 
 const CACHE = `radio-v${VERSION}`;
 const AUDIO_CACHE = 'radio-audio';

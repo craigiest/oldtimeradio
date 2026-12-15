@@ -100,6 +100,23 @@
       "identifiers": ["cbsrmt-74-02-08-33-conspiracy-to-defraud"]
     },
     {
+      "id": "shadow",
+      "name": "The Shadow",
+      "genre": "Mystery and suspense",
+      "names": ["The Shadow"],
+      "sort": "date",
+      "identifiers": ["the-shadow-1938-10-09-141-death-stalks-the-shadow"]
+    },
+    {
+      "id": "i-love-a-mystery",
+      "name": "I Love a Mystery",
+      "genre": "Mystery and suspense",
+      "names": ["I Love a Mystery", "ILAM"],
+      "sort": "date",
+      "exclude": ["interview_"],
+      "identifiers": ["otr_iloveamystery"]
+    },
+    {
       "id": "johnny-dollar",
       "name": "Yours Truly, Johnny Dollar",
       "genre": "Detective and police",
@@ -146,6 +163,39 @@
       "names": ["Dragnet"],
       "sort": "date",
       "identifiers": ["OTRR_Dragnet_Singles"]
+    },
+    {
+      "id": "fbi",
+      "name": "This Is Your FBI",
+      "genre": "Detective and police",
+      "names": ["This Is Your FBI", "TIYFBI"],
+      "sort": "date",
+      "identifiers": ["OTRR_This_Is_Your_FBI_Singles"]
+    },
+    {
+      "id": "calling-all-cars",
+      "name": "Calling All Cars",
+      "genre": "Detective and police",
+      "names": ["Calling All Cars"],
+      "sort": "date",
+      "identifiers": ["OTRR_Calling_All_Cars_Singles"]
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway Is My Beat",
+      "genre": "Detective and police",
+      "names": ["Broadway Is My Beat", "BIMB"],
+      "sort": "date",
+      "identifiers": ["OTRR_Broadway_Is_My_Beat_Singles"]
+    },
+    {
+      "id": "nick-carter",
+      "name": "Nick Carter",
+      "genre": "Detective and police",
+      "names": ["Nick Carter, Master Detective", "Nick Carter Master Detective", "Nick Carter"],
+      "sort": "date",
+      "exclude": ["Biography"],
+      "identifiers": ["OTRR_Nick_Carter_Master_Detective_Singles"]
     },
     {
       "id": "six-shooter",

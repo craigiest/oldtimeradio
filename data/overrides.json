@@ -1196,5 +1196,553 @@
   },
   "otr_fredallen/Fred_Allen_-_470323_Suing_Fred_Over_Copyrights.mp3": {
     "reviewed": true
+  },
+  "otr_iloveamystery/1939-01-17_RoxyCityMob_Pt2of14.mp3": {
+    "title": "Roxy City Mob, Part 2"
+  },
+  "otr_iloveamystery/1939-01-18_RoxyCityMob_Pt3of14.mp3": {
+    "title": "Roxy City Mob, Part 3"
+  },
+  "otr_iloveamystery/1940-03-11_MurderInTurquoisePass_Pt1of15.mp3": {
+    "title": "Murder in Turquoise Pass, Part 1"
+  },
+  "otr_iloveamystery/1940-03-12_MurderInTurquoisePass_Pt2of15.mp3": {
+    "title": "Murder in Turquoise Pass, Part 2"
+  },
+  "otr_iloveamystery/1940-06-00_SnakeWithDiamondEyes_Pt__Of26.mp3": {
+    "title": "Snake with the Diamond Eyes (part unknown)",
+    "date": "1940-06"
+  },
+  "otr_iloveamystery/1940-06-13_SnakeWithDiamondEyes_Pt11of26.mp3": {
+    "title": "Snake with the Diamond Eyes, Part 11"
+  },
+  "otr_iloveamystery/1941-06-30_Eight_Kinds_Of_Murder_Pt7.mp3": {
+    "title": "Eight Kinds of Murder, Part 7"
+  },
+  "otr_iloveamystery/1941-11-03_MonsterInTheMansion_Pt9of16.mp3": {
+    "title": "Monster in the Mansion, Part 9"
+  },
+  "otr_iloveamystery/1941-11-10_MonsterInTheMansion_Pt11of16.mp3": {
+    "title": "Monster in the Mansion, Part 11"
+  },
+  "otr_iloveamystery/1942-04-13_PirateLootOfIslandOfSkull_Pt1of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 1"
+  },
+  "otr_iloveamystery/1942-04-16_PirateLootOfIslandOfSkull_Pt2of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 2"
+  },
+  "otr_iloveamystery/1942-04-20_PirateLootOfIslandOfSkull_Pt3of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 3"
+  },
+  "otr_iloveamystery/1942-04-23_PirateLootOfIslandOfSkull_Pt4of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 4"
+  },
+  "otr_iloveamystery/1942-04-27_PirateLootOfIslandOfSkull_Pt5of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 5"
+  },
+  "otr_iloveamystery/1942-04-30_PirateLootOfIslandOfSkull_Pt6of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 6"
+  },
+  "otr_iloveamystery/1942-05-04_PirateLootOfIslandOfSkulls_Pt7of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 7"
+  },
+  "otr_iloveamystery/1942-05-07_PirateLootOfIslandOfSkulls_Pt8of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 8"
+  },
+  "otr_iloveamystery/1942-05-14_PirateLootOfIslandOfSkulls_Pt10of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 10"
+  },
+  "otr_iloveamystery/1942-05-18_PirateLootOfIslandOfSkulls_Pt11of26.mp3": {
+    "title": "Pirate Loot of Island of Skull, Part 11"
+  },
+  "otr_iloveamystery/1943-03-30_GirlInTheGildedCage_Pt7of15.mp3": {
+    "title": "Girl in the Gilded Cage, Part 7"
+  },
+  "otr_iloveamystery/1943-11-08_HermitOfSanFelipeAtabaro_Pt1of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 1"
+  },
+  "otr_iloveamystery/1943-11-09_HermitOfSanFelipeAtapapo_Pt2of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 2"
+  },
+  "otr_iloveamystery/1943-11-10_HermitOfSanFelipeAtapapo_Pt3of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 3"
+  },
+  "otr_iloveamystery/1943-11-11_HermitOfSanFelipeAtapapo_Pt4of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 4"
+  },
+  "otr_iloveamystery/1943-11-12_HermitOfSanFelipeAtabaro_Pt5of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 5"
+  },
+  "otr_iloveamystery/1943-11-15_HermitOfSanFelipeAtabaro_Pt6of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 6"
+  },
+  "otr_iloveamystery/1943-11-16_HermitOfSanFelipeAtabaro_Pt7of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 7"
+  },
+  "otr_iloveamystery/1943-11-17_HermitOfSanFelipeAtabaro_Pt8of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 8"
+  },
+  "otr_iloveamystery/1943-11-18_HermitOfSanFelipeAtapapo_Pt9of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 9"
+  },
+  "otr_iloveamystery/1943-11-19_HermitOfSanFelipeAtapapo_Pt10of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 10"
+  },
+  "otr_iloveamystery/1943-11-22_HermitOfSanFelipeAtabaro_Pt11of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 11"
+  },
+  "otr_iloveamystery/1943-11-23_HermitOfSanFelipeAtabaro_Pt12of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 12"
+  },
+  "otr_iloveamystery/1943-11-24_HermitOfSanFelipeAtapapo_Pt13of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 13"
+  },
+  "otr_iloveamystery/1943-11-29_HermitOfSanFelipeAtabaro_Pt16of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 16"
+  },
+  "otr_iloveamystery/1943-11-30_HermitOfSanFelipeAtabaro_Pt17of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 17"
+  },
+  "otr_iloveamystery/1943-12-02_HermitOfSanFelipeAtabaro_Pt19of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 19"
+  },
+  "otr_iloveamystery/1943-12-03_HermitOfSanFelipeAtabaro_Pt20of20.mp3": {
+    "title": "Hermit of San Felipe Atabaro, Part 20"
+  },
+  "otr_iloveamystery/1944-05-12_IAmDestroyerOfWomen_Pt15of15.mp3": {
+    "title": "I Am Destroyer of Women, Part 15"
+  },
+  "otr_iloveamystery/1944-09-21_BrideOfTheWerewolf_Pt30f15.mp3": {
+    "title": "Bride of the Werewolf, Part 30"
+  },
+  "otr_iloveamystery/1944-11-03_Monster_Mansion_Pt5_2nd.mp3": {
+    "title": "Monster in the Mansion, Part 5 (second half)"
+  },
+  "otr_iloveamystery/1944-11-10_Monster_Mansion_Pt6_1st.mp3": {
+    "title": "Monster in the Mansion, Part 6 (first half)"
+  },
+  "otr_iloveamystery/1949-10-03_FearCreepsLikeACat_Pt1of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 1"
+  },
+  "otr_iloveamystery/1949-10-04_FearCreepsLikeACat_Pt2of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 2"
+  },
+  "otr_iloveamystery/1949-10-05_FearCreepsLikeACat_Pt3of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 3"
+  },
+  "otr_iloveamystery/1949-10-06_FearCreepsLikeACat_Pt4of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 4"
+  },
+  "otr_iloveamystery/1949-10-07_FearCreepsLikeACat_Pt5of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 5"
+  },
+  "otr_iloveamystery/1949-10-10_FearCreepsLikeACat_Pt6of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 6"
+  },
+  "otr_iloveamystery/1949-10-11_FearCreepsLikeACat_Pt7of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 7"
+  },
+  "otr_iloveamystery/1949-10-12_FearCreepsLikeACat_Pt8of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 8"
+  },
+  "otr_iloveamystery/1949-10-13_FearCreepsLikeACat_Pt9of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 9"
+  },
+  "otr_iloveamystery/1949-10-14_FearCreepsLikeACat_Pt10of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 10"
+  },
+  "otr_iloveamystery/1949-10-17_FearCreepsLikeACat_Pt11of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 11"
+  },
+  "otr_iloveamystery/1949-10-18_FearCreepsLikeACat_Pt12of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 12"
+  },
+  "otr_iloveamystery/1949-10-19_FearCreepsLikeACat_Pt13of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 13"
+  },
+  "otr_iloveamystery/1949-10-20_FearCreepsLikeACat_Pt14of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 14"
+  },
+  "otr_iloveamystery/1949-10-21_FearCreepsLikeACat_Pt15of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 15"
+  },
+  "otr_iloveamystery/1949-10-24_FearCreepsLikeACat_Pt16of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 16"
+  },
+  "otr_iloveamystery/1949-10-25_FearCreepsLikeACat_Pt17of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 17"
+  },
+  "otr_iloveamystery/1949-10-26_FearCreepsLikeACat_Pt18of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 18"
+  },
+  "otr_iloveamystery/1949-10-27_FearCreepsLikeACat_Pt19of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 19"
+  },
+  "otr_iloveamystery/1949-10-28_FearCreepsLikeACat_Pt20of20.mp3": {
+    "title": "Fear Creeps Like a Cat, Part 20"
+  },
+  "otr_iloveamystery/1949-10-31_ThingThatCriesInTheNight_Pt1of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 1"
+  },
+  "otr_iloveamystery/1949-11-02_ThingThatCriesInTheNight_Pt3of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 3"
+  },
+  "otr_iloveamystery/1949-11-03_ThingThatCriesInTheNight_Pt4of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 4"
+  },
+  "otr_iloveamystery/1949-11-04_ThingThatCriesInTheNight_Pt5of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 5"
+  },
+  "otr_iloveamystery/1949-11-07_ThingThatCriesInTheNight_Pt6of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 6"
+  },
+  "otr_iloveamystery/1949-11-08_ThingThatCriesInTheNight_Pt7of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 7"
+  },
+  "otr_iloveamystery/1949-11-09_ThingThatCriesInTheNight_Pt8of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 8"
+  },
+  "otr_iloveamystery/1949-11-10_ThingThatCriesInTheNight_Pt9of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 9"
+  },
+  "otr_iloveamystery/1949-11-11_ThingThatCriesInTheNight_E10of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 10"
+  },
+  "otr_iloveamystery/1949-11-14_ThingThatCriesInTheNight_Pt11of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 11"
+  },
+  "otr_iloveamystery/1949-11-15_ThingThatCriesInTheNight_Pt12of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 12"
+  },
+  "otr_iloveamystery/1949-11-16_ThingThatCriesInTheNight_Pt13of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 13"
+  },
+  "otr_iloveamystery/1949-11-17_ThingThatCriesInTheNight_Pt14of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 14"
+  },
+  "otr_iloveamystery/1949-11-18_ThingThatCriesInTheNight_Pt15of15.mp3": {
+    "title": "Thing That Cries in the Night, Part 15"
+  },
+  "otr_iloveamystery/1949-11-21_BuryYourDeadArizona_Pt10f15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 1",
+    "note": "Filename says Pt10f15: part 1 of 15."
+  },
+  "otr_iloveamystery/1949-11-22_BuryYourDeadArizona_Pt2of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 2"
+  },
+  "otr_iloveamystery/1949-11-23_BuryYourDeadArizona_Pt3of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 3"
+  },
+  "otr_iloveamystery/1949-11-24_BuryYourDeadArizona_Pt4of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 4"
+  },
+  "otr_iloveamystery/1949-11-25_BuryYourDeadArizona_Pt5of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 5"
+  },
+  "otr_iloveamystery/1949-11-28_BuryYourDeadArizona_Pt6of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 6"
+  },
+  "otr_iloveamystery/1949-11-29_BuryYourDeadArizona_Pt7of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 7"
+  },
+  "otr_iloveamystery/1949-11-30_BuryYourDeadArizona_Pt8of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 8"
+  },
+  "otr_iloveamystery/1949-12-01_BuryYourDeadArizona_Pt9of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 9"
+  },
+  "otr_iloveamystery/1949-12-02_BuryYourDeadArizona_Pt10of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 10"
+  },
+  "otr_iloveamystery/1949-12-05_BuryYourDeadArizona_Pt11of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 11"
+  },
+  "otr_iloveamystery/1949-12-06_BuryYourDeadArizona_Pt12of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 12"
+  },
+  "otr_iloveamystery/1949-12-07_BuryYourDeadArizona_Pt13of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 13"
+  },
+  "otr_iloveamystery/1949-12-08_BuryYourDeadArizona_Pt14of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 14"
+  },
+  "otr_iloveamystery/1949-12-09_BuryYourDeadArizona_Pt15of15.mp3": {
+    "title": "Bury Your Dead, Arizona, Part 15"
+  },
+  "otr_iloveamystery/1949-12-12_MillionDollarCurse_Pt1of15.mp3": {
+    "title": "Million Dollar Curse, Part 1"
+  },
+  "otr_iloveamystery/1949-12-13_MillionDollarCurse_Pt2of15.mp3": {
+    "title": "Million Dollar Curse, Part 2"
+  },
+  "otr_iloveamystery/1949-12-14_MillionDollarCurse_Pt3of15.mp3": {
+    "title": "Million Dollar Curse, Part 3"
+  },
+  "otr_iloveamystery/1949-12-15_MillionDollarCurse_Pt4of15.mp3": {
+    "title": "Million Dollar Curse, Part 4"
+  },
+  "otr_iloveamystery/1949-12-16_MillionDollarCurse_Pt5of15.mp3": {
+    "title": "Million Dollar Curse, Part 5"
+  },
+  "otr_iloveamystery/1949-12-19_MillionDollarCurse_Pt6of15.mp3": {
+    "title": "Million Dollar Curse, Part 6"
+  },
+  "otr_iloveamystery/1949-12-20_MillionDollarCurse_Pt7of15.mp3": {
+    "title": "Million Dollar Curse, Part 7"
+  },
+  "otr_iloveamystery/1949-12-21_MillionDollarCurse_Pt8of15.mp3": {
+    "title": "Million Dollar Curse, Part 8"
+  },
+  "otr_iloveamystery/1949-12-22_MillionDollarCurse_Pt9of15.mp3": {
+    "title": "Million Dollar Curse, Part 9"
+  },
+  "otr_iloveamystery/1949-12-26_MillionDollarCurse_Pt11of15.mp3": {
+    "title": "Million Dollar Curse, Part 11"
+  },
+  "otr_iloveamystery/1949-12-27_MillionDollarCurse_Pt12of15.mp3": {
+    "title": "Million Dollar Curse, Part 12"
+  },
+  "otr_iloveamystery/1949-12-28_MillionDollarCurse_Pt13of15.mp3": {
+    "title": "Million Dollar Curse, Part 13"
+  },
+  "otr_iloveamystery/1949-12-29._MillionDollarCurse_Pt14of15.mp3": {
+    "title": "Million Dollar Curse, Part 14"
+  },
+  "otr_iloveamystery/1949-12-30_MillionDollarCurse_Pt15of15.mp3": {
+    "title": "Million Dollar Curse, Part 15"
+  },
+  "otr_iloveamystery/1950-01-02_TempleOfVampires_Pt1of20.mp3": {
+    "title": "Temple of Vampires, Part 1"
+  },
+  "otr_iloveamystery/1950-01-03_TempleOfVampires_Pt2of20.mp3": {
+    "title": "Temple of Vampires, Part 2"
+  },
+  "otr_iloveamystery/1950-01-04_TempleOfVampires_Pt3of20.mp3": {
+    "title": "Temple of Vampires, Part 3"
+  },
+  "otr_iloveamystery/1950-01-05_TempleOfVampires_Pt4of20.mp3": {
+    "title": "Temple of Vampires, Part 4"
+  },
+  "otr_iloveamystery/1950-01-06_TempleOfVampires_Pt5of20.mp3": {
+    "title": "Temple of Vampires, Part 5"
+  },
+  "otr_iloveamystery/1950-01-09_TempleOfVampires_Pt6of20.mp3": {
+    "title": "Temple of Vampires, Part 6"
+  },
+  "otr_iloveamystery/1950-01-10_TempleOfVampires_Pt7of20.mp3": {
+    "title": "Temple of Vampires, Part 7"
+  },
+  "otr_iloveamystery/1950-01-11_TempleOfVampires_Pt8of20.mp3": {
+    "title": "Temple of Vampires, Part 8"
+  },
+  "otr_iloveamystery/1950-01-12_TempleOfVampires_Pt9of20.mp3": {
+    "title": "Temple of Vampires, Part 9"
+  },
+  "otr_iloveamystery/1950-01-13_TempleOfVampires_Pt10of20.mp3": {
+    "title": "Temple of Vampires, Part 10"
+  },
+  "otr_iloveamystery/1950-01-16_TempleOfVampires_Pt11of20.mp3": {
+    "title": "Temple of Vampires, Part 11"
+  },
+  "otr_iloveamystery/1950-01-17_TempleOfVampires_Pt12of20.mp3": {
+    "title": "Temple of Vampires, Part 12"
+  },
+  "otr_iloveamystery/1950-01-18_TempleOfVampires_Pt13of20.mp3": {
+    "title": "Temple of Vampires, Part 13"
+  },
+  "otr_iloveamystery/1950-01-19_TempleOfVampires_Pt14of20.mp3": {
+    "title": "Temple of Vampires, Part 14"
+  },
+  "otr_iloveamystery/1950-01-20_TempleOfVampires_Pt15of20.mp3": {
+    "title": "Temple of Vampires, Part 15"
+  },
+  "otr_iloveamystery/1950-01-23_TempleOfVampires_Pt16of20.mp3": {
+    "title": "Temple of Vampires, Part 16"
+  },
+  "otr_iloveamystery/1950-01-24_TempleOfVampires_Pt17of20.mp3": {
+    "title": "Temple of Vampires, Part 17"
+  },
+  "otr_iloveamystery/1950-01-25_TempleOfVampires_Pt18of20.mp3": {
+    "title": "Temple of Vampires, Part 18"
+  },
+  "otr_iloveamystery/1950-01-26_TempleOfVampires_Pt19of20.mp3": {
+    "title": "Temple of Vampires, Part 19"
+  },
+  "otr_iloveamystery/1950-01-27_TempleOfVampires_Pt20of20.mp3": {
+    "title": "Temple of Vampires, Part 20"
+  },
+  "otr_iloveamystery/1950-01-30_BattleOfTheCentury_Pt01of18.mp3": {
+    "title": "Battle of the Century, Part 1"
+  },
+  "otr_iloveamystery/1950-01-31_BattleOfTheCentury_Pt02of18.mp3": {
+    "title": "Battle of the Century, Part 2"
+  },
+  "otr_iloveamystery/1950-02-01_BattleOfTheCentury_Pt03of18.mp3": {
+    "title": "Battle of the Century, Part 3"
+  },
+  "otr_iloveamystery/1950-02-02_BattleOfTheCentury_Pt04of18.mp3": {
+    "title": "Battle of the Century, Part 4"
+  },
+  "otr_iloveamystery/1950-02-07_BattleOfTheCentury_Pt07of18.mp3": {
+    "title": "Battle of the Century, Part 7"
+  },
+  "otr_iloveamystery/1950-02-08_BattleOfTheCentury_Pt08of18.mp3": {
+    "title": "Battle of the Century, Part 8"
+  },
+  "otr_iloveamystery/1950-02-09_BattleOfTheCentury_Pt09of18.mp3": {
+    "title": "Battle of the Century, Part 9"
+  },
+  "otr_iloveamystery/1950-02-13_BattleOfTheCentury_Pt11of18.mp3": {
+    "title": "Battle of the Century, Part 11"
+  },
+  "otr_iloveamystery/1950-02-14_BattleOfTheCentury_Pt12of18.mp3": {
+    "title": "Battle of the Century, Part 12"
+  },
+  "otr_iloveamystery/1950-02-15_BattleOfTheCentury_Pt13of18.mp3": {
+    "title": "Battle of the Century, Part 13"
+  },
+  "otr_iloveamystery/1950-02-16_BattleOfTheCentury_Pt14of18.mp3": {
+    "title": "Battle of the Century, Part 14"
+  },
+  "otr_iloveamystery/1950-02-20_BattleOfTheCentury_Pt16of18.mp3": {
+    "title": "Battle of the Century, Part 16"
+  },
+  "otr_iloveamystery/1950-02-21_BattleOfTheCentury_Pt17of18.mp3": {
+    "title": "Battle of the Century, Part 17"
+  },
+  "otr_iloveamystery/1950-02-22_BattleOfTheCentury_Pt18of18.mp3": {
+    "title": "Battle of the Century, Part 18"
+  },
+  "otr_iloveamystery/1950-03-30_TropicsDontCallItMurder_Pt26of26.mp3": {
+    "title": "Tropics Don't Call It Murder, Part 26"
+  },
+  "otr_iloveamystery/1950-04-20_CaseOfTheNevadaManKiller_Pt15of25.mp3": {
+    "title": "Case of the Nevada Man Killer, Part 15"
+  },
+  "otr_iloveamystery/1950-04-20_CaseOfTheNevadaManKiller_Pt20of25.mp3": {
+    "title": "Case of the Nevada Man Killer, Part 20"
+  },
+  "otr_iloveamystery/1950-06-23_SnakeWithTheDiamondEyes_Pt1of26.mp3": {
+    "title": "Snake with the Diamond Eyes, Part 1"
+  },
+  "otr_iloveamystery/1950-07-28_SnakeWithTheDiamondEyes_Pt26of26.mp3": {
+    "title": "Snake with the Diamond Eyes, Part 26"
+  },
+  "otr_iloveamystery/1950-08-30_MurderInTurquoisePass_Pt8of15.mp3": {
+    "title": "Murder in Turquoise Pass, Part 8"
+  },
+  "otr_iloveamystery/1950-08-31_MurderInTurquoisePass_Pt9of15.mp3": {
+    "title": "Murder in Turquoise Pass, Part 9"
+  },
+  "otr_iloveamystery/1950-12-12_Incident_Concerning_Death_Pt10of15.mp3": {
+    "title": "Incident Concerning Death, Part 10"
+  },
+  "otr_iloveamystery/1951-11-19_KillerOfTheCircleM_Pt1of20.mp3": {
+    "title": "Killer of the Circle M, Part 1"
+  },
+  "otr_iloveamystery/1951-11-20_KillerOfTheCircleM_Pt2of20.mp3": {
+    "title": "Killer of the Circle M, Part 2"
+  },
+  "otr_iloveamystery/1951-11-30_KillerOfTheCircleM_Pt10of20.mp3": {
+    "title": "Killer of the Circle M, Part 10"
+  },
+  "otr_iloveamystery/1951-12-03_KillerOfTheCircleM_Pt11of20.mp3": {
+    "title": "Killer of the Circle M, Part 11"
+  },
+  "otr_iloveamystery/1951-12-17_MurderIsWordForIt_Pt1of15.mp3": {
+    "title": "Murder Is Word for It, Part 1"
+  },
+  "otr_iloveamystery/1951-12-18_MurderIsWordForIt_Pt2of15.mp3": {
+    "title": "Murder Is Word for It, Part 2"
+  },
+  "otr_iloveamystery/1951-12-20_MurderIsWordForIt_Pt4of15.mp3": {
+    "title": "Murder Is Word for It, Part 4"
+  },
+  "otr_iloveamystery/1952-01-04_MurderIsWordForIt_Pt15of15.mp3": {
+    "title": "Murder Is Word for It, Part 15"
+  },
+  "otr_iloveamystery/1952-02-00_GravesOfWamperjaw_Pt1of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 1",
+    "date": "1952-02"
+  },
+  "otr_iloveamystery/1952-02-00_GravesOfWamperjaw_Pt2of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 2",
+    "date": "1952-02"
+  },
+  "otr_iloveamystery/1952-02-18_GravesOfWhamperjawTexas_Pt1of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 1"
+  },
+  "otr_iloveamystery/1952-02-19_GravesOfWhamperjawTexas_Pt2of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 2"
+  },
+  "otr_iloveamystery/1952-02-27_GravesOfWhamperjawTexas_Pt8of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 8"
+  },
+  "otr_iloveamystery/1952-02-28_GravesOfWhamperjawTexas_Pt9of15.mp3": {
+    "title": "Graves of Whamperjaw, Texas, Part 9"
+  },
+  "otr_iloveamystery/1952-05-16_MyBelovedIsAVampire_Pt25of25.mp3": {
+    "title": "My Beloved Is a Vampire, Part 25"
+  },
+  "otr_iloveamystery/1952-11-13_IAmDestroyerOfWomen_Pt13of15.mp3": {
+    "title": "I Am Destroyer of Women, Part 13"
+  },
+  "otr_iloveamystery/1952-11-18_IAmDestroyerOfWomen_Pt15of15.mp3": {
+    "title": "I Am Destroyer of Women, Part 15"
+  },
+  "otr_iloveamystery/1952-12-05_BrideOfWerewolf_Pt12of15.mp3": {
+    "title": "Bride of the Werewolf, Part 12"
+  },
+  "otr_iloveamystery/1941_Secret_Passage_To_Death.mp3": {
+    "title": "Secret Passage to Death",
+    "date": "1941"
+  },
+  "otr_iloveamystery/1945-05-21_GrandmaWhatBigTeethYouHaveaudition.mp3": {
+    "title": "Grandma, What Big Teeth You Have (audition)"
+  },
+  "otr_iloveamystery/1954-05-11_audition_1.mp3": {
+    "title": "Audition, Part 1"
+  },
+  "otr_iloveamystery/1954-05-11_audition_2.mp3": {
+    "title": "Audition, Part 2"
+  },
+  "otr_iloveamystery/1954-05-11_audition_3.mp3": {
+    "title": "Audition, Part 3"
+  },
+  "otr_iloveamystery/Australian_Goddess_Statue.mp3": {
+    "title": "Goddess Statue (Australian production)",
+    "note": "No date in the item."
+  },
+  "otr_iloveamystery/MurderAtTurquoisePass.mp3": {
+    "title": "Murder in Turquoise Pass",
+    "note": "No date or part number in the item."
+  },
+  "the-shadow-1938-10-09-141-death-stalks-the-shadow/The Shadow 1947-01-26 (394) Death by Imagination (Partial 1st Half Only).mp3": {
+    "title": "Death by Imagination (first half only)"
+  },
+  "the-shadow-1938-10-09-141-death-stalks-the-shadow/The Shadow 1947-02-23 (398) The Witch of the Crescent Moon (Partial 1st Half Only).mp3": {
+    "title": "The Witch of the Crescent Moon (first half only)"
+  },
+  "the-shadow-1938-10-09-141-death-stalks-the-shadow/The Shadow 1947-04-27 (407) Death Takes a Handout (Partial 2nd Half Only).mp3": {
+    "title": "Death Takes a Handout (second half only)"
+  },
+  "the-shadow-1938-10-09-141-death-stalks-the-shadow/The Shadow 1947-05-04 (408) Suicide League (Partial 2nd Half Only).mp3": {
+    "title": "Suicide League (second half only)"
+  },
+  "OTRR_Calling_All_Cars_Singles/Calling All Cars 34-01-17 (008) The Steele Kidnapping.mp3": {
+    "reviewed": true
+  },
+  "OTRR_Calling_All_Cars_Singles/Calling_All_Cars_35-03-19_ep069_The_Mae_West_Jewel_Robber_epre-dramatization.mp3": {
+    "title": "The Mae West Jewel Robber (re-dramatization)"
+  },
+  "otr_iloveamystery/1949-11-01_ThingThatCriesInTheNight_Pt2pf15.mp3": {
+    "title": "Thing That Cries in the Night, Part 2"
+  },
+  "otr_iloveamystery/1952-11-18_IAmDestroyerOfWomen_Pt14of15v1.mp3": {
+    "title": "I Am Destroyer of Women, Part 14"
+  },
+  "otr_iloveamystery/1952-11-18_IAmDestroyerOfWomen_Pt14of15v2.mp3": {
+    "exclude": true,
+    "note": "Second copy of part 14."
   }
 }

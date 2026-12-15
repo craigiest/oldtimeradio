@@ -135,6 +135,26 @@
       "episodeCount": 1399
     },
     {
+      "id": "shadow",
+      "name": "The Shadow",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "the-shadow-1938-10-09-141-death-stalks-the-shadow"
+      ],
+      "episodeCount": 239
+    },
+    {
+      "id": "i-love-a-mystery",
+      "name": "I Love a Mystery",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "otr_iloveamystery"
+      ],
+      "episodeCount": 173
+    },
+    {
       "id": "johnny-dollar",
       "name": "Yours Truly, Johnny Dollar",
       "genre": "Detective and police",
@@ -193,6 +213,46 @@
         "OTRR_Dragnet_Singles"
       ],
       "episodeCount": 310
+    },
+    {
+      "id": "fbi",
+      "name": "This Is Your FBI",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_This_Is_Your_FBI_Singles"
+      ],
+      "episodeCount": 356
+    },
+    {
+      "id": "calling-all-cars",
+      "name": "Calling All Cars",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Calling_All_Cars_Singles"
+      ],
+      "episodeCount": 296
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway Is My Beat",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Broadway_Is_My_Beat_Singles"
+      ],
+      "episodeCount": 153
+    },
+    {
+      "id": "nick-carter",
+      "name": "Nick Carter",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Nick_Carter_Master_Detective_Singles"
+      ],
+      "episodeCount": 149
     },
     {
       "id": "six-shooter",
