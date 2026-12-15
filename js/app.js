@@ -592,105 +592,146 @@ onKey($('k-fwd'), () => player.seekBy(30));
 // A deliberate swipe across the speaker grille turns the radio around, in the
 // direction of the swipe, to Settings on its back. A swipe anywhere on the
 // back turns it around again.
-const SWIPE_FRACTION = 0.5; // of the area's width
-const SWIPE_MAX_MS = 1200;
-const FLIP_MS = 800;
+// The radio is turned by hand: a sideways drag on the speaker grille (or
+// anywhere on the back) turns it with the finger, a full width being half a
+// turn. Let go past edge-on, or with a quick flick, and it finishes turning;
+// otherwise it falls back. It turns as a box with depth: each side of the box
+// gets its own transform with the perspective built in, and only the sides
+// facing the viewer are drawn (in a box, those never overlap), so nothing
+// depends on a browser hiding the back of a face or sorting faces by depth.
+const DRAG_START_PX = 12; // sideways movement before the radio starts to turn
+const FLICK_PX_PER_MS = 0.5;
+const FINISH_MS = 650; // a half turn finishing on its own
 let back = false;
-let flipping = false;
+let turning = false; // being dragged or finishing a turn
 
 const showingBack = () => back;
+const stillOnly = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Turn the radio around, as a box with depth: dir 1 turns it to the right,
- * -1 to the left. Each side of the box gets its own transform with the
- * perspective built in, and each frame only the sides facing the viewer are
- * drawn (in a box, those never overlap), so nothing depends on a browser
- * hiding the back of a face or sorting faces by depth.
- */
-function flip(dir) {
-  if (flipping) return;
-  flipping = true;
-  const fromBack = back;
-  back = !back;
+const boxSides = () => [
+  { el: $('front'), turn: 0, deep: false },
+  { el: $('back'), turn: 180, deep: false },
+  { el: $('side-r'), turn: 90, deep: true },
+  { el: $('side-l'), turn: -90, deep: true },
+];
+
+/** Draw the box turned to `angle` degrees (0 front, ±180 back). */
+function pose(angle) {
+  const W = $('flipper').clientWidth;
+  const depth = Math.round(W * 0.3);
+  const eye = Math.max(900, W * 2.4); // perspective distance
+  const away = depth / 2 + W * 0.55 * Math.abs(Math.sin(angle * Math.PI / 180)); // drawn back mid-turn
+  $('flipper').style.setProperty('--depth', `${depth}px`);
+  for (const s of boxSides()) {
+    const a = angle + s.turn;
+    const half = s.deep ? W / 2 : depth / 2;
+    const cos = Math.cos(a * Math.PI / 180);
+    // Facing the viewer when the eye is in front of this side's plane.
+    const seen = cos > half / (eye + away);
+    s.el.style.visibility = seen ? 'visible' : 'hidden';
+    if (!seen) continue;
+    s.el.style.transform =
+      `perspective(${eye}px) translateZ(${-away}px) rotateY(${a}deg) translateZ(${half}px)`;
+    s.el.style.setProperty('--shade', ((1 - cos) * 0.45).toFixed(3));
+  }
+}
+
+/** Settle with the back showing or not, flat and unturned. */
+function rest(toBack) {
+  const was = back;
+  back = toBack;
+  for (const s of boxSides()) {
+    s.el.style.transform = '';
+    s.el.style.visibility = '';
+    s.el.style.removeProperty('--shade');
+  }
   $('front').inert = back;
   $('back').inert = !back;
   $('front').setAttribute('aria-hidden', back ? 'true' : 'false');
   $('back').setAttribute('aria-hidden', back ? 'false' : 'true');
-  if (back) { $('back-scroll').scrollTop = 0; settings.open(); } // drawn while still hidden
+  $('flipper').classList.toggle('flipped', back);
+  if (!back) settings.close();
+  else if (!was) $('back-scroll').scrollTop = 0;
+  turning = false;
+}
 
-  const sides = [
-    { el: $('front'), turn: 0, deep: false },
-    { el: $('back'), turn: 180, deep: false },
-    { el: $('side-r'), turn: 90, deep: true },
-    { el: $('side-l'), turn: -90, deep: true },
-  ];
-  const done = () => {
-    for (const s of sides) {
-      s.el.style.transform = '';
-      s.el.style.visibility = '';
-      s.el.style.removeProperty('--shade');
-    }
-    $('flipper').classList.toggle('flipped', back);
-    if (!back) settings.close();
-    flipping = false;
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+/** Before the back can be seen: draw Settings while still hidden. */
+function prepareBack() {
+  if (back) return;
+  $('back-scroll').scrollTop = 0;
+  settings.open();
+}
 
-  const W = $('flipper').clientWidth;
-  const depth = Math.round(W * 0.3);
-  const eye = Math.max(900, W * 2.4); // perspective distance
-  const lift = W * 0.55; // how far the radio is drawn back mid-turn
-  $('flipper').style.setProperty('--depth', `${depth}px`);
-  const start = fromBack ? 180 : 0;
+/** Turn from `from` degrees to `to`, then rest. */
+function finishTurn(from, to, start) {
+  const toBack = Math.abs(Math.round((to - start) / 180)) % 2 === 1 ? !back : back;
+  if (stillOnly() || from === to) { rest(toBack); return; }
+  turning = true;
+  const ms = Math.max(160, FINISH_MS * Math.abs(to - from) / 180);
   const t0 = performance.now();
-
   const frame = (now) => {
-    const p = Math.min(1, (now - t0) / FLIP_MS);
-    const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // ease in and out
-    const angle = start + dir * 180 * e;
-    const away = depth / 2 + lift * Math.sin(Math.PI * e);
-    for (const s of sides) {
-      const a = angle + s.turn;
-      const half = s.deep ? W / 2 : depth / 2;
-      const cos = Math.cos(a * Math.PI / 180);
-      // Facing the viewer when the eye is in front of this side's plane.
-      const seen = cos > half / (eye + away);
-      s.el.style.visibility = seen ? 'visible' : 'hidden';
-      if (!seen) continue;
-      s.el.style.transform =
-        `perspective(${eye}px) translateZ(${-away}px) rotateY(${a}deg) translateZ(${half}px)`;
-      s.el.style.setProperty('--shade', ((1 - cos) * 0.45).toFixed(3));
-    }
+    const p = Math.min(1, (now - t0) / ms);
+    const e = 1 - Math.pow(1 - p, 3); // eases to a stop
+    pose(from + (to - from) * e);
     if (p < 1) requestAnimationFrame(frame);
-    else done();
+    else rest(toBack);
   };
   requestAnimationFrame(frame);
 }
 
-// A swipe is judged from where the finger went down to where it came up.
-// No pointer capture, so taps on the back's buttons still reach them, and on
-// the back nothing stops the list from scrolling up and down (a vertical
-// scroll cancels the pointer, which cancels the swipe).
-function swipeArea(el, enabled, blockScroll) {
-  let s = null;
+function turnArea(el, enabled, blockScroll) {
+  let s = null; // the finger, from down to up
+  let justTurned = false;
   el.addEventListener('pointerdown', (e) => {
-    if (!enabled() || (e.button !== undefined && e.button !== 0)) return;
-    s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), w: el.clientWidth };
+    if (turning || !enabled() || (e.button !== undefined && e.button !== 0)) return;
+    s = { id: e.pointerId, x: e.clientX, y: e.clientY, w: $('flipper').clientWidth,
+      start: back ? 180 : 0, angle: null, last: [] };
   });
-  window.addEventListener('pointerup', (e) => {
+  el.addEventListener('pointermove', (e) => {
     if (!s || e.pointerId !== s.id) return;
     const dx = e.clientX - s.x;
     const dy = e.clientY - s.y;
-    const ok = performance.now() - s.t <= SWIPE_MAX_MS &&
-      Math.abs(dx) >= s.w * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6;
-    s = null;
-    if (ok) flip(Math.sign(dx)); // right swipe turns it to the right
+    if (s.angle === null) {
+      if (Math.abs(dx) < DRAG_START_PX || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      // Sideways: the radio is in hand. Keep the finger even off the area.
+      s.angle = s.start;
+      turning = true;
+      try { el.setPointerCapture(e.pointerId); } catch {}
+      prepareBack();
+      s.x = e.clientX - Math.sign(dx) * DRAG_START_PX; // no jump as it starts
+    }
+    const d = Math.max(-180, Math.min(180, (e.clientX - s.x) / s.w * 180));
+    s.angle = s.start + d;
+    s.last.push({ x: e.clientX, t: e.timeStamp });
+    if (s.last.length > 5) s.last.shift();
+    if (!stillOnly()) pose(s.angle); // right drag turns it to the right
   });
-  window.addEventListener('pointercancel', (e) => { if (s && e.pointerId === s.id) s = null; });
+  const end = (e, cancelled) => {
+    if (!s || e.pointerId !== s.id) return;
+    const f = s;
+    s = null;
+    if (f.angle === null) return; // a tap or a scroll, not a turn
+    justTurned = true;
+    setTimeout(() => { justTurned = false; }, 400);
+    const d = f.angle - f.start;
+    const first = f.last[0];
+    const last = f.last[f.last.length - 1];
+    const v = first && last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
+    let to = f.start;
+    if (!cancelled) {
+      if (Math.abs(d) >= 90) to = f.start + Math.sign(d) * 180;
+      else if (Math.abs(v) >= FLICK_PX_PER_MS && Math.sign(v) === Math.sign(d)) to = f.start + Math.sign(d) * 180;
+    }
+    finishTurn(f.angle, to, f.start);
+  };
+  el.addEventListener('pointerup', (e) => end(e, false));
+  el.addEventListener('pointercancel', (e) => end(e, true));
+  // A turn that started on one of the back's buttons does not press it.
+  el.addEventListener('click', (e) => { if (justTurned) { e.preventDefault(); e.stopPropagation(); } }, true);
   if (blockScroll) el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 }
-swipeArea($('grille-front'), () => !showingBack(), true);
-swipeArea($('backboard'), () => showingBack(), false);
+turnArea($('grille-front'), () => !showingBack(), true);
+turnArea($('backboard'), () => showingBack(), false);
 $('back').inert = true;
 
 // ------------------------------------------------------------------ settings

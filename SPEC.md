@@ -18,7 +18,7 @@ A web app that lets an elderly listener play old time radio programs from the In
 ### 2.2 Interaction
 - Playback and navigation buttons use familiar icons, not words: play, pause, back 30, forward 30 (circular arrows marked "30"), back. Each has a VoiceOver label.
 - Actions with no familiar icon keep words: Add, Remove, Export, Import, Delete.
-- Two drag gestures for listening: vertical drag on the dials (section 3.0) and sideways drag of the tuning needle (section 3.2). One swipe for the helper: a full-width swipe across the speaker grille turns the radio around to Settings (section 3.4). No double-tap or pinch.
+- Two drag gestures for listening: vertical drag on the dials (section 3.0) and sideways drag of the tuning needle (section 3.2). One gesture for the helper: dragging sideways on the speaker grille turns the radio around to Settings, following the finger (section 3.4). No double-tap or pinch.
 - Ignore repeat taps on the same control within 600 ms.
 - No pop-ups, vanishing toasts, ads, accounts or notifications.
 - Error messages are one plain sentence plus one button.
@@ -75,7 +75,7 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Scrubbing works while paused and does not start or stop audio.
 
 ### 3.4 Settings (the back of the radio)
-A swipe across at least half the width of the speaker grille turns the radio around (no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. It turns in the direction of the swipe. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe anywhere on the back turns it around again, also in the swipe's direction. There is no Done button. Audio keeps playing.
+Dragging sideways on the speaker grille turns the radio around by hand to its back: dark hardboard with vent holes and a paper label. The radio follows the finger, a drag across the full width being half a turn, in the direction of the drag. Let go past edge-on (half the width), or with a quick flick, and it finishes turning; let go sooner and it falls back, so a stray touch only rocks it. A drag anywhere on the back turns it around again the same way; a drag that starts on a button does not press it, and an up-and-down drag scrolls the list. With Reduce Motion the radio does not move with the finger: it turns at once on letting go, by the same rule. There is no Done button. Audio keeps playing.
 
 The turn: the radio turns as a wooden box with depth, in perspective, over a black background: the side turning away grows smaller, the side turning in grows larger, the cabinet's wooden side passes by mid-turn, and the radio is drawn back a little while it turns. Each frame only the sides of the box facing the viewer are drawn, so nothing shows mirrored.
 The back is a scrolling stack of paper labels. Every control is a piano key at least 56 px tall.
@@ -177,7 +177,7 @@ The genres of the 21 shows added last (Lum and Abner through Command Performance
 - Resume the last program from the Home Screen in 2 taps or fewer.
 - Close the app mid-episode; reopen; position is within 10 seconds.
 - Episode ends; nothing else starts.
-- A short or slow swipe on the speaker grille does nothing; a full swipe turns the radio around to Settings.
+- A sideways drag on the speaker grille turns the radio with the finger; let go before edge-on and it falls back to the front, past edge-on (or with a flick) and it finishes turning to Settings.
 - Airplane mode: the app opens and a saved episode plays.
 - Export, erase the app's data, import: favorites and progress match.
 - On an iPhone SE, the radio's front fits without page scrolling; no control is cut off or overlapping.
