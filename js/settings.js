@@ -18,6 +18,9 @@ const REPEAT_TAP_MS = 600;
  *   setHideFinished(b) change that
  *   offlineOn()        true when programs are saved for listening offline
  *   setOfflineOn(b)    change that
+ *   saveAhead()        how many episodes after the current one are saved
+ *   aheadChoices       the numbers offered
+ *   setSaveAhead(n)    change that
  *   offlineInfo()      { count, bytes, busy } of saved programs
  *   deleteSaved()      delete every saved program
  *   version            this release's number
@@ -174,6 +177,17 @@ export function createSettings(opts) {
       b.classList.toggle('pressed', pressed);
       b.setAttribute('aria-pressed', String(pressed));
       box.appendChild(b);
+    }
+    const ahead = $('ahead-keys');
+    ahead.textContent = '';
+    const n = opts.saveAhead();
+    for (const c of opts.aheadChoices) {
+      const b = key(String(c), 'ahead', String(c), { aria: `Save ${c} after the current program` });
+      b.classList.add('num');
+      b.classList.toggle('pressed', c === n);
+      b.setAttribute('aria-pressed', String(c === n));
+      b.disabled = !on;
+      ahead.appendChild(b);
     }
     const mb = Math.round(bytes / (1024 * 1024));
     let text = count === 1 ? `1 program saved, ${mb} MB.` : `${count} programs saved, ${mb} MB.`;
@@ -396,6 +410,7 @@ export function createSettings(opts) {
       case 'offline-off':
         saved = opts.setOfflineOn(action === 'offline-on');
         break;
+      case 'ahead': saved = opts.setSaveAhead(Number(id)); break;
       case 'offline-delete': confirmingDelete = true; break;
       case 'offline-delete-no': confirmingDelete = false; break;
       case 'offline-delete-yes':

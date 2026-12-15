@@ -34,6 +34,7 @@ export function createOffline(opts) {
   let again = false;
   let timer = 0;
   let current = null; // { key, controller } while downloading
+  let trimNext = false; // the plan was made smaller: let go of what is outside it
 
   const usable = () => 'caches' in self && !!(navigator.serviceWorker && navigator.serviceWorker.controller);
   const urlFor = (key) => new URL(`saved/${encodeURIComponent(key)}`, document.baseURI).href;
@@ -65,6 +66,12 @@ export function createOffline(opts) {
     let n = 0;
     for (const v of saved.values()) n += v.size;
     return n;
+  }
+
+  /** Fewer programs wanted now: delete the ones outside the plan at the next look. */
+  function trim() {
+    trimNext = true;
+    schedule(500);
   }
 
   /** Something changed: look again in a few seconds. */
@@ -114,8 +121,9 @@ export function createOffline(opts) {
     const keep = opts.keepKey();
     let changed = false;
     for (const [key, v] of [...saved]) {
-      if (key !== keep && !wantedKeys.has(key) && opts.done(key, v.show)) { await remove(key); changed = true; }
+      if (key !== keep && !wantedKeys.has(key) && (trimNext || opts.done(key, v.show))) { await remove(key); changed = true; }
     }
+    trimNext = false;
     if (changed) opts.onChange();
 
     for (const item of wanted) {
@@ -184,7 +192,7 @@ export function createOffline(opts) {
   window.addEventListener('online', () => schedule(1000));
 
   return {
-    init, schedule, stop, deleteAll, sourceFor, isSaved,
+    init, schedule, trim, stop, deleteAll, sourceFor, isSaved,
     get count() { return saved.size; },
     get bytes() { return usedBytes(); },
     get busy() { return !!current; },

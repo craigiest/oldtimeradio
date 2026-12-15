@@ -534,6 +534,8 @@ body { position: fixed; inset: 0; }
 .move-msg p { margin-top: 12px; font-weight: 700; }
 .move-msg .row-keys { margin-top: 4px; }
 p.move-msg { margin-top: 12px; font-weight: 700; }
+.pkey.small.num { min-width: 56px; }
+#h-ahead { margin-top: 14px; }
 
 /* Error text from index.html, shown only with ?debug in the address. */
 #debug {
