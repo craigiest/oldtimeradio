@@ -186,4 +186,4 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Offline keeps 3 episodes per favorite, 500 MB at most.
 - English only; no sleep timer; no search.
 - The fainter "return" needle lasts 20 seconds of playback after a scrub.
-- Cellular data use is acceptable (the app may not be able to tell Wi-Fi from cellular).
+- Cellular data use is acceptable. Confirmed: Safari on iPhone does not tell web pages whether they are on Wi-Fi or cellular (no `navigator.connection`), so there is no Wi-Fi-only saving.
