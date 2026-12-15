@@ -16,7 +16,7 @@ const MAX_RETRIES = 3;
  * status: 'idle' | 'loading' | 'playing' | 'paused' | 'finished' | 'error'
  * error:  'offline' | 'failed' | null
  */
-export function createPlayer({ audio, onState, onProgress, sourceFor = () => null }) {
+export function createPlayer({ audio, onState, onProgress, sourceFor = () => null, canSeek = () => true }) {
   let ep = null;
   let show = null; // { id, name }
   let rec = null; // progress record of ep
@@ -261,9 +261,12 @@ export function createPlayer({ audio, onState, onProgress, sourceFor = () => nul
     };
     set('play', () => play(ep, show, rec));
     set('pause', () => pause());
-    set('seekbackward', () => seekBy(-30));
-    set('seekforward', () => seekBy(30));
-    set('seekto', (d) => seekTo(d.seekTime));
+    // With moving within a program turned off (Settings), the lock screen
+    // offers play and pause only.
+    const seek = canSeek();
+    set('seekbackward', seek ? () => seekBy(-30) : null);
+    set('seekforward', seek ? () => seekBy(30) : null);
+    set('seekto', seek ? (d) => seekTo(d.seekTime) : null);
   }
 
   function updatePositionState() {
@@ -281,6 +284,8 @@ export function createPlayer({ audio, onState, onProgress, sourceFor = () => nul
 
   return {
     play, pause, stop, toggle, seekTo, seekBy, currentTime, duration, inFinishWindow,
+    /** Settings changed what the lock screen may do. */
+    refreshControls: () => registerMediaSession(),
     get episode() { return ep; },
     get show() { return show; },
     get status() { return status; },

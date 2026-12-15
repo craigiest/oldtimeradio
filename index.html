@@ -11,22 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=50">
+  <link rel="stylesheet" href="css/app.css?v=51">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=50",
-      "./js/dial.js": "./js/dial.js?v=50",
-      "./js/db.js": "./js/db.js?v=50",
-      "./js/programs.js": "./js/programs.js?v=50",
-      "./js/player.js": "./js/player.js?v=50",
-      "./js/settings.js": "./js/settings.js?v=50",
-      "./js/backup.js": "./js/backup.js?v=50",
-      "./js/update.js": "./js/update.js?v=50",
-      "./js/offline.js": "./js/offline.js?v=50"
+      "./js/app.js": "./js/app.js?v=51",
+      "./js/dial.js": "./js/dial.js?v=51",
+      "./js/db.js": "./js/db.js?v=51",
+      "./js/programs.js": "./js/programs.js?v=51",
+      "./js/player.js": "./js/player.js?v=51",
+      "./js/settings.js": "./js/settings.js?v=51",
+      "./js/backup.js": "./js/backup.js?v=51",
+      "./js/update.js": "./js/update.js?v=51",
+      "./js/offline.js": "./js/offline.js?v=51"
     }
   }
   </script>
@@ -68,7 +68,7 @@
             <div class="wheel" id="wheel-ep" aria-hidden="true"><div class="ridges"></div></div>
           </div>
 
-          <div class="keybed">
+          <div class="keybed" id="keybed">
             <button class="pkey" id="k-back" aria-label="Back 30 seconds">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back30"/></svg>
             </button>
@@ -115,6 +115,19 @@
               <h2 id="h-finished">Finished episodes</h2>
               <p id="finished-help"></p>
               <div class="row-keys" id="finished-keys"></div>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-autoplay">
+              <h2 id="h-autoplay">Keep playing</h2>
+              <h3 id="h-autoplay-count">Programs that play by themselves after one ends</h3>
+              <div class="row-keys" id="autoplay-keys" role="group" aria-labelledby="h-autoplay-count"></div>
+              <p id="autoplay-help"></p>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-moving">
+              <h2 id="h-moving">Moving within a program</h2>
+              <p id="moving-help"></p>
+              <div class="row-keys" id="moving-keys"></div>
             </section>
 
             <section class="label-card" aria-labelledby="h-offline">
@@ -251,7 +264,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=50" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=51" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

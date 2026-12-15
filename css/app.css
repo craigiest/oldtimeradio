@@ -606,3 +606,16 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Moving within a program turned off: Play is the only key. */
+.keybed.play-only #k-back, .keybed.play-only #k-fwd { display: none; }
+
+/* "Pause to change": lit from behind, pulsing once a second. */
+.times #t-status.warn { animation: backlit 1s ease-in-out infinite; }
+@keyframes backlit {
+  0%, 100% { color: #ff6a52; text-shadow: 0 0 2px #ff6a5244; }
+  50% { color: #ffb4a3; text-shadow: 0 0 6px #ff6a52, 0 0 14px #ff3b1fbb; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .times #t-status.warn { animation: none; }
+}

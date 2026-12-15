@@ -16,6 +16,11 @@ const REPEAT_TAP_MS = 600;
  *   startOver(id)      erase one show's progress
  *   hideFinished()     true when finished episodes are left off the episode dial
  *   setHideFinished(b) change that
+ *   autoplay()         programs that play by themselves after one ends (0: stop)
+ *   autoplayChoices    the numbers offered
+ *   setAutoplay(n)     change that
+ *   moving()           true when the needle drags and the ±30 keys show
+ *   setMoving(b)       change that
  *   savePerShow()      episodes not yet started saved for each show (0: none)
  *   saveChoices        the numbers offered
  *   setSavePerShow(n)  change that
@@ -166,6 +171,38 @@ export function createSettings(opts) {
     }
   }
 
+  function renderAutoplay() {
+    const n = opts.autoplay();
+    const box = $('autoplay-keys');
+    box.textContent = '';
+    for (const c of opts.autoplayChoices) {
+      const b = key(c ? String(c) : 'Off', 'autoplay', String(c), { aria: c ? `Play ${c} more by themselves` : 'Stop after each program' });
+      b.classList.add('num');
+      b.classList.toggle('pressed', c === n);
+      b.setAttribute('aria-pressed', String(c === n));
+      box.appendChild(b);
+    }
+    $('autoplay-help').textContent = !n
+      ? 'Off: the radio stops when a program ends. Play starts the next one.'
+      : `When a program ends, the next one starts by itself, ${n === 1 ? 'once' : `up to ${n} times`}; then the radio stops. ` +
+        'Pressing Play or Pause starts the count again.';
+  }
+
+  function renderMoving() {
+    const on = opts.moving();
+    $('moving-help').textContent = on
+      ? 'On: the needle can be dragged to another place in the program, and the keys beside Play go back or ahead 30 seconds.'
+      : 'Off: the needle only shows the place in the program, and Play is the only key. The lock screen offers only play and pause.';
+    const box = $('moving-keys');
+    box.textContent = '';
+    for (const [label, action, sel] of [['On', 'moving-on', on], ['Off', 'moving-off', !on]]) {
+      const b = key(label, action, null, { aria: `Moving within a program ${label.toLowerCase()}` });
+      b.classList.toggle('pressed', sel);
+      b.setAttribute('aria-pressed', String(sel));
+      box.appendChild(b);
+    }
+  }
+
   function renderOffline() {
     const n = opts.savePerShow();
     const on = n > 0;
@@ -213,6 +250,8 @@ export function createSettings(opts) {
     renderFavorites();
     renderMore();
     renderFinished();
+    renderAutoplay();
+    renderMoving();
     renderOffline();
   }
 
@@ -398,6 +437,11 @@ export function createSettings(opts) {
       case 'finished-hide':
       case 'finished-show':
         saved = opts.setHideFinished(action === 'finished-hide');
+        break;
+      case 'autoplay': saved = opts.setAutoplay(Number(id)); break;
+      case 'moving-on':
+      case 'moving-off':
+        saved = opts.setMoving(action === 'moving-on');
         break;
       case 'update-now': updateNow(); return;
       case 'save-count': saved = opts.setSavePerShow(Number(id)); break;

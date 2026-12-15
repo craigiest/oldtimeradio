@@ -24,6 +24,8 @@ const app = {
   allEpisodes: [], // of the selected show
   episodes: [], // the ones on the episode dial (finished ones left out when hidden)
   hideFinished: true,
+  autoplay: 0, // programs played by themselves after one ends (0: stop)
+  moving: true, // the needle drags and the ±30 keys show
   savePerShow: 1, // episodes not yet started saved for each show (0: none)
   keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
@@ -42,17 +44,23 @@ const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
 
 // ------------------------------------------------------------------ player
 
+const AUTOPLAY_CHOICES = [0, 1, 2, 3]; // Keep playing (Settings)
+
 let lastStatus = 'idle';
 const player = createPlayer({
   audio: $('audio'),
   onState: (st) => {
     const ended = st.status === 'finished' && lastStatus !== 'finished';
     const pausedAtEnd = st.status === 'paused' && lastStatus !== 'paused' && player.inFinishWindow();
-    if (ended || pausedAtEnd) scheduleAdvance();
+    if (st.status === 'paused' && !autoStarting) autoLeft = app.autoplay; // the listener took over
+    if (st.status === 'playing' || st.status === 'error') autoStarting = false;
+    if (ended && autoLeft > 0) autoContinue();
+    else if (ended || pausedAtEnd) scheduleAdvance();
     lastStatus = st.status;
     render();
   },
   sourceFor: (ep) => offline.sourceFor(ep),
+  canSeek: () => app.moving,
   onProgress: (rec, important) => {
     showProgress(rec.show).set(rec.key, rec);
     if (rec.played) offline.schedule(); // a finished copy can go, the next one come
@@ -286,6 +294,7 @@ function isCurrent(ep) {
 function playPressed() {
   const ep = centeredEpisode();
   if (!ep) return;
+  autoLeft = app.autoplay;
   if (isCurrent(ep)) {
     if (player.status === 'finished') { playNext(); return; }
     if (player.status === 'error') { player.play(player.episode, player.show, player.record); return; }
@@ -309,16 +318,17 @@ function startEpisode(ep, show) {
 /** After an episode finishes: Play starts the next one, and the dials follow. */
 function playNext() {
   const ep = player.episode;
-  if (!ep || !currentShow()) return;
+  if (!ep || !currentShow()) return false;
   const show = app.favorites.find((s) => s.id === player.show.id) || currentShow();
   const i = app.episodes.findIndex((e) => episodeKey(e) === episodeKey(ep));
   const next = i >= 0 ? app.episodes[i + 1] : null;
-  if (!next) return;
+  if (!next) return false;
   if (show.id === currentShow().id) {
     epDial.set(i + 1);
     yearDial.set(groupIndexOf(i + 1));
   }
   startEpisode(next, show);
+  return true;
 }
 
 /**
@@ -353,6 +363,31 @@ function scheduleAdvance() {
     }
     render();
   }, ADVANCE_AFTER_MS);
+}
+
+/**
+ * Keep playing (Settings, off by default): when a program plays to its end,
+ * the next one starts by itself, up to `app.autoplay` programs after the
+ * one the listener started; then the radio stops as usual. With the screen
+ * on, "Finished" shows for two seconds first; with the screen off or the
+ * app in the background, the next one starts at once.
+ */
+let autoLeft = 0;
+let autoStarting = false;
+
+function autoContinue() {
+  clearTimeout(advanceTimer);
+  const ep = player.episode;
+  const go = () => {
+    if (player.status !== 'finished' || player.episode !== ep) return;
+    const cur = centeredEpisode();
+    if (!document.hidden && (!cur || episodeKey(cur) !== episodeKey(ep))) return; // the dials were moved
+    autoStarting = true;
+    if (playNext()) autoLeft -= 1;
+    else { autoStarting = false; scheduleAdvance(); } // the show's last episode: stop as usual
+  };
+  if (document.hidden) go();
+  else advanceTimer = setTimeout(go, ADVANCE_AFTER_MS);
 }
 
 /** A finger on a locked dial: say why for two seconds, in red. */
@@ -445,6 +480,7 @@ function render() {
   $('k-play').disabled = !s;
   $('k-back').disabled = !live;
   $('k-fwd').disabled = !live;
+  $('keybed').classList.toggle('play-only', !app.moving);
 
   let status = '';
   if (live) {
@@ -548,6 +584,7 @@ function trackReturnNeedle(st) {
 
 // The needle can be dragged only for the episode that is loaded.
 tuner.addEventListener('pointerdown', (ev) => {
+  if (!app.moving) return; // moving within a program turned off in Settings
   const s = subject();
   if (!s || !s.live || !s.duration) return;
   const x = ev.clientX - tuner.getBoundingClientRect().left;
@@ -680,7 +717,43 @@ function rest(toBack) {
   if (!back) settings.close();
   else if (!was) $('back-scroll').scrollTop = 0;
   turning = false;
+  backTouched();
 }
+
+// The back turns to the front by itself after a minute without a touch, and
+// the radio reopens on its front after being away (another app, or the
+// screen off) for half a minute or more. A shorter absence, such as choosing
+// a backup file to import, leaves the back as it was.
+const BACK_IDLE_MS = 60000;
+const AWAY_MS = 30000;
+let lastBackTouch = 0;
+let idleTimer = 0;
+let hiddenAt = 0;
+
+function backTouched() {
+  lastBackTouch = Date.now();
+  clearTimeout(idleTimer);
+  if (back) idleTimer = setTimeout(backIdle, BACK_IDLE_MS);
+}
+
+function backIdle() {
+  if (!back) return;
+  const left = BACK_IDLE_MS - (Date.now() - lastBackTouch);
+  if (turning || left > 0) { idleTimer = setTimeout(backIdle, Math.max(1000, left)); return; }
+  if (document.hidden) return; // turned when the radio is seen again
+  finishTurn(180, 360, 180);
+}
+
+for (const type of ['pointerdown', 'keydown', 'scroll']) {
+  $('back').addEventListener(type, () => { if (back) backTouched(); }, { capture: true, passive: true });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!back || turning) return;
+  const away = hiddenAt && Date.now() - hiddenAt >= AWAY_MS;
+  if (away) rest(false); // straight to the front, no turning
+  else if (Date.now() - lastBackTouch >= BACK_IDLE_MS) finishTurn(180, 360, 180);
+});
 
 /** Before the back can be seen: draw Settings while still hidden. */
 function prepareBack() {
@@ -866,6 +939,11 @@ const settings = createSettings({
   startOver,
   hideFinished: () => app.hideFinished,
   setHideFinished,
+  autoplay: () => app.autoplay,
+  autoplayChoices: AUTOPLAY_CHOICES,
+  setAutoplay,
+  moving: () => app.moving,
+  setMoving,
   version: new URL(import.meta.url).searchParams.get('v') || '?',
   updater,
   // Never change releases mid-program: pause first (pausing saves the place).
@@ -883,6 +961,22 @@ function setHideFinished(hide) {
   if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
   render();
   return setState('hideFinished', hide);
+}
+
+function setAutoplay(n) {
+  if (n === app.autoplay || !AUTOPLAY_CHOICES.includes(n)) return null;
+  app.autoplay = n;
+  autoLeft = n;
+  return setState('autoplay', n);
+}
+
+function setMoving(on) {
+  if (on === app.moving) return null;
+  app.moving = on;
+  if (!on) clearReturnNeedle();
+  player.refreshControls();
+  render();
+  return setState('moving', on);
 }
 
 /** New favorites (ids, in dial order): save them and rebuild the show dial. */
@@ -952,6 +1046,10 @@ async function start() {
   if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
   app.hideFinished = (await getState('hideFinished', true)) !== false;
+  const auto = await getState('autoplay', 0);
+  app.autoplay = AUTOPLAY_CHOICES.includes(auto) ? auto : 0;
+  autoLeft = app.autoplay;
+  app.moving = (await getState('moving', true)) !== false;
   app.savePerShow = await loadSavePerShow();
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
