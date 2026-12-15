@@ -440,7 +440,7 @@ function render() {
   if (live) {
     status = { loading: 'Loading…', playing: 'Playing', paused: 'Paused', finished: 'Finished' }[st] || '';
     if (st === 'paused' && player.inFinishWindow()) status = 'Finished';
-  } else if (s && s.rec && s.rec.played) status = 'Played';
+  } else if (s && s.rec && s.rec.played) status = 'Finished';
   const blocked = dialsLocked && performance.now() < blockedUntil;
   if (blocked) status = 'Pause to change';
   $('t-status').textContent = status;
