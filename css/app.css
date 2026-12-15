@@ -143,11 +143,11 @@ body { position: fixed; inset: 0; }
   flex: 0 0 auto;
   display: flex;
   gap: 10px;
-  height: 74px;
+  height: 56px;
 }
 /* Episode titles may wrap to two lines (50px); the window then shows less
    of the neighbours, but the gap around every item stays the same. */
-.dial-row.episodes { height: 82px; }
+.dial-row.episodes { height: 62px; }
 
 .dial {
   position: relative;
