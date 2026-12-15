@@ -305,35 +305,39 @@ body { position: fixed; inset: 0; }
 .dial-item.done { background: var(--played); color: var(--played-text); }
 .dial-item.done .check { background: var(--played-text); }
 
-/* The wheel: black bakelite, raised, in a brass rim like the tuning
-   scale's, so it stands out from the dark case. */
+/* The wheel: brown bakelite, turning in a hole in the case. The hole is
+   dark, with a small gap all round the wheel; its upper edge casts a
+   shadow onto the wheel and its lower lip catches the light. */
 .wheel {
   flex: 0 0 56px;
   position: relative;
   overflow: hidden;
   border-radius: 10px;
   touch-action: none;
-  background: #14110f;
-  border: 2px solid #b8893f;
-  box-shadow: 0 4px 0 #0b0806, 0 6px 10px #000c, 0 0 0 1px #120b07, inset 0 1px 0 #ffffff40;
+  background: #070403; /* the hole, seen through the gap */
+  box-shadow: 0 -1px 0 #0009, 0 1px 0 #ffffff26; /* the hole's edge: shadowed above, lit below */
 }
 .wheel .ridges {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 3px;
+  right: 3px;
   top: 0;
   height: calc(100% + 24px);
+  border-radius: 7px;
   background:
-    linear-gradient(90deg, #0009 0%, #0000 22%, #ffffff26 42%, #ffffff17 55%, #0000 78%, #000a 100%),
-    repeating-linear-gradient(180deg, #3a3430 0 5px, #6b625a 5px 6px, #0a0807 6px 9px, #26211d 9px 12px);
+    linear-gradient(90deg, #0006 0%, #0000 16%, #ffffff26 42%, #ffffff16 56%, #0000 84%, #0007 100%),
+    repeating-linear-gradient(180deg, #6b4a33 0 5px, #a07a5a 5px 6px, #2a1a10 6px 9px, #55392a 9px 12px);
   will-change: transform;
 }
+/* Over the turning ridges: the wheel's roundness (lightly), the gap
+   at the top and bottom of the hole, and the shadow under its upper edge. */
 .wheel::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(#000b, #0000 30%, #ffffff12 50%, #0000 70%, #000b);
+  background: linear-gradient(#0007, #0000 22%, #ffffff10 50%, #0000 78%, #0007);
+  box-shadow: inset 0 0 0 3px #070403, inset 0 6px 6px -2px #000c, inset 0 -3px 4px -2px #0008;
   pointer-events: none;
 }
 
