@@ -66,7 +66,7 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
 - Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
 
 ### 3.2 Tuning scale
-- Progress shown as a needle in a window, like a radio's tuning scale. Drag the needle sideways to move through the episode (scrub). Only the loaded episode's needle can be dragged.
+- Progress shown as a needle in a window, like a radio's tuning scale. Minute marks with numbers: every 5 minutes up to 45 minutes long, 10 up to 90, 15 up to 2 hours, then every half hour ("1:30") with marks every 5 minutes, so there are never more than about 8 numbers. Drag the needle sideways to move through the episode (scrub). Only the loaded episode's needle can be dragged.
   - The needle's touch area is at least 56 px wide and the full height of the window.
   - While dragging, show the time the needle points to in large text.
   - When a scrub ends, a fainter needle stays at the old position. Tapping it returns to that point and removes it.
@@ -79,7 +79,7 @@ A swipe across at least half the width of the speaker grille turns the radio aro
 The back is a scrolling stack of paper labels. Every control is a piano key at least 56 px tall.
 - **Shows on the radio:** the favorites in dial order. Each has a handle (three lines, 56 px) to drag it up or down; the other shows make room, and the list scrolls when the show is carried near its top or bottom. Arrow keys on the handle do the same for VoiceOver and keyboards. Each also has Reset and Remove (the last show cannot be removed). Changes reach the show dial at once; if the show on the dial is removed, the dial moves to the first show.
   - Reset asks in place, "Mark every Suspense episode as not played?", with Reset and Keep. It erases that show's progress and its last episode; if one of its episodes is loaded, it stops.
-- **More shows:** the rest of the program list, grouped by genre, each with Add (added shows go to the end of the dial). "Every show is on the radio." when there are none.
+- **More shows:** the rest of the program list, grouped by genre (each genre name in light letters on a dark band across the card), each with Add (added shows go to the end of the dial). "Every show is on the radio." when there are none.
 - **Finished episodes:** Hide (the default) or Show. Hidden, the episode dial leaves out played episodes, and the year dial years with none left; the episode just finished stays until the dials move on. Shown, they have check marks and fully played years are passed over. If every episode of a show is hidden, the episode window says "Every episode is finished. Settings can show them." Kept in backups.
 - **Move to a new phone:** Export and Import (section 6). The instructions name the file, with today's date ("radio-backup-2026-12-15.json").
 - **Updates:** "Version N. The radio is kept on this phone, so it opens without the internet." Check for update asks the web site: "This is the newest version.", "No internet. Try again later.", or "A new version is ready." with Update now, which pauses any program (saving its place) and starts the radio again on the new version. A new version found in the background also shows as ready here.
@@ -132,15 +132,16 @@ The app never searches archive.org at run time, and never builds catalog entries
 
 | Genre | Shows |
 |---|---|
-| Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape |
+| Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape, CBS Radio Mystery Theater |
 | Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet |
 | Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel |
-| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve |
+| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks |
 | Adventure and family | Superman, Ranger Bill |
 | Science fiction | Dimension X, X Minus One |
 | Drama | Lux Radio Theatre, Theater Five |
+| Sports | Classic Baseball |
 
-**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded). Our Miss Brooks was dropped: the complete copy is about 64 MB an episode, and the smaller copies are of poor quality.
+**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded). CBS Radio Mystery Theater uses `cbsrmt-74-02-08-33-conspiracy-to-defraud` (the complete series, 1,399 episodes). Our Miss Brooks uses `Our_Miss_Brooks_190_Episodes` (about 9 MB an episode) rather than `OTRR_Our_Miss_Brooks_Singles` (about 71 MB an episode, 320 kbps); its titles were checked by date against the OTRR item's titles. Classic Baseball uses `cbotrarchive` (CBOTR, Classic Baseball on the Radio: whole game broadcasts 1934–1974, about 2½ hours each), plus games from `vintagebaseballradio` only on days CBOTR has no broadcast (`addOnly` in `sources.json`); `classicmlbbaseballradio` is contained in `vintagebaseballradio` and is not used.
 
 ## 8. Technical
 - Static site: HTML, CSS and vanilla JavaScript. No backend, no framework, no required build step to serve.

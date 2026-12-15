@@ -467,8 +467,10 @@ function drawScale() {
   scaleEl.textContent = '';
   if (!d) return;
   const mins = d / 60;
-  const labelEvery = mins > 45 ? 10 : 5;
-  for (let m = 0; m <= mins; m++) {
+  // About 8 numbers at most; long broadcasts (ball games) count in hours.
+  const labelEvery = mins <= 45 ? 5 : mins <= 90 ? 10 : mins <= 120 ? 15 : mins <= 240 ? 30 : 60;
+  const tickEvery = labelEvery > 10 ? 5 : 1;
+  for (let m = 0; m <= mins; m += tickEvery) {
     const x = (100 * m * 60) / d;
     const t = document.createElement('div');
     t.className = m % labelEvery === 0 ? 'tick major' : 'tick';
@@ -478,7 +480,7 @@ function drawScale() {
       const l = document.createElement('div');
       l.className = 'tick-label';
       l.style.left = `${x}%`;
-      l.textContent = String(m);
+      l.textContent = m < 60 ? String(m) : `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
       scaleEl.appendChild(l);
     }
   }
