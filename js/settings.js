@@ -154,7 +154,7 @@ export function createSettings(opts) {
   function renderFinished() {
     const hide = opts.hideFinished();
     $('finished-help').textContent = hide
-      ? 'Hidden: the episode dial leaves them out.'
+      ? 'Hidden: the episode dial leaves them out, except the one finished last in each show.'
       : 'Shown on the episode dial, with a check mark.';
     const box = $('finished-keys');
     box.textContent = '';

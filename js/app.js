@@ -194,14 +194,31 @@ function indexOnDial(ep) {
   return Math.max(0, app.episodes.length - 1);
 }
 
-/** The episodes for the dial: all of them, or only unfinished ones (plus the loaded one). */
-function onDial(ep) {
-  return !app.hideFinished || !isPlayed(ep) || episodeKey(ep) === app.keepKey;
+/** The show's most recently finished episode, by the time its record last changed. */
+function lastFinishedKey() {
+  let key = null;
+  let t = -1;
+  for (const ep of app.allEpisodes) {
+    const r = recOf(ep);
+    if (r && r.played && (r.t || 0) > t) { key = episodeKey(ep); t = r.t || 0; }
+  }
+  return key;
+}
+
+/**
+ * The episodes for the dial: all of them, or only unfinished ones plus the
+ * loaded one and the show's most recently finished one (which goes once
+ * another episode of the show is finished).
+ */
+function dialFilter() {
+  if (!app.hideFinished) return () => true;
+  const last = lastFinishedKey();
+  return (ep) => !isPlayed(ep) || episodeKey(ep) === app.keepKey || episodeKey(ep) === last;
 }
 
 /** Fill the year and episode dials again, keeping `centerEp` (or the next one) centered. */
 function rebuildDials(centerEp) {
-  app.episodes = app.allEpisodes.filter(onDial);
+  app.episodes = app.allEpisodes.filter(dialFilter());
   app.groups = groupEpisodes(app.episodes, currentShow().groupBy);
   const at = centerEp ? indexOnDial(centerEp) : resumeIndexForShow(currentShow().id);
   epDial.setItems(app.episodes, at);
