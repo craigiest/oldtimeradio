@@ -82,6 +82,7 @@ The back is a scrolling stack of paper labels. Every control is a piano key at l
 - **More shows:** the rest of the program list, grouped by genre, each with Add (added shows go to the end of the dial). "Every show is on the radio." when there are none.
 - **Finished episodes:** Hide (the default) or Show. Hidden, the episode dial leaves out played episodes, and the year dial years with none left; the episode just finished stays until the dials move on. Shown, they have check marks and fully played years are passed over. If every episode of a show is hidden, the episode window says "Every episode is finished. Settings can show them." Kept in backups.
 - **Move to a new phone:** Export and Import (section 6). The instructions name the file, with today's date ("radio-backup-2026-12-15.json").
+- **Updates:** "Version N. The radio is kept on this phone, so it opens without the internet." Check for update asks the web site: "This is the newest version.", "No internet. Try again later.", or "A new version is ready." with Update now, which pauses any program (saving its place) and starts the radio again on the new version. A new version found in the background also shows as ready here.
 - **Offline:** on/off, storage used, "Delete saved programs" (Phase 4).
 
 ## 4. Playback behavior
@@ -146,7 +147,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Hosted on GitHub Pages over HTTPS. Portable to any static web server: relative URLs only (including manifest and service worker scope), no GitHub-specific features.
 - Audio URL: `https://archive.org/download/<identifier>/<URL-encoded filename>`.
 - No analytics, cookies or third-party scripts.
-- Service worker updates apply on next launch, never during playback, and must not erase saved data.
+- Service worker (`sw.js`): keeps the page, code, look and every program list (about 2.5 MB) so the radio opens with no internet; sound is never stored by it. Updates apply on next launch or Update now in Settings, never during playback, and must not erase saved data.
 - README: deploy to GitHub Pages, move to another server, rebuild the catalog, install on the iPhone.
 
 **Install note:** add the app to the Home Screen first, then set favorites inside the installed app. Do not assume data set up in Safari carries over.

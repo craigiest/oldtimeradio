@@ -11,20 +11,21 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=28">
+  <link rel="stylesheet" href="css/app.css?v=29">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=28",
-      "./js/dial.js": "./js/dial.js?v=28",
-      "./js/db.js": "./js/db.js?v=28",
-      "./js/programs.js": "./js/programs.js?v=28",
-      "./js/player.js": "./js/player.js?v=28",
-      "./js/settings.js": "./js/settings.js?v=28",
-      "./js/backup.js": "./js/backup.js?v=28"
+      "./js/app.js": "./js/app.js?v=29",
+      "./js/dial.js": "./js/dial.js?v=29",
+      "./js/db.js": "./js/db.js?v=29",
+      "./js/programs.js": "./js/programs.js?v=29",
+      "./js/player.js": "./js/player.js?v=29",
+      "./js/settings.js": "./js/settings.js?v=29",
+      "./js/backup.js": "./js/backup.js?v=29",
+      "./js/update.js": "./js/update.js?v=29"
     }
   }
   </script>
@@ -116,6 +117,15 @@
               </div>
               <input type="file" id="import-file" accept="application/json,.json" hidden>
               <div class="move-msg" id="move-msg" aria-live="polite"></div>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-update">
+              <h2 id="h-update">Updates</h2>
+              <p id="update-help">The radio is kept on this phone, so it opens without the internet.</p>
+              <div class="row-keys">
+                <button class="pkey small" id="k-check-update">Check for update</button>
+              </div>
+              <div class="move-msg" id="update-msg" aria-live="polite"></div>
             </section>
           </div>
         </div>
@@ -218,7 +228,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=28" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=29" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

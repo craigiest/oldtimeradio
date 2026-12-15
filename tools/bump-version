@@ -3,8 +3,10 @@
 
 Run before committing any change to css/ or js/ (or anything index.html loads):
     tools/bump-version
-It replaces every ?v=N in index.html and data-file fetches with N+1.
+It replaces every ?v=N in index.html and data-file fetches with N+1, and
+sets sw.js to the same release (and the list of program files it keeps).
 """
+import json
 import os
 import re
 import sys
@@ -23,6 +25,16 @@ def main():
         text = open(p, encoding="utf-8").read()
         text = re.sub(r"\?v=\d+", f"?v={new}", text)
         open(p, "w", encoding="utf-8").write(text)
+    # The service worker: its release number and the program lists it keeps.
+    p = os.path.join(ROOT, "sw.js")
+    text = open(p, encoding="utf-8").read()
+    text = re.sub(r"const VERSION = \d+;", f"const VERSION = {new};", text)
+    ids = sorted(
+        n[:-5] for n in os.listdir(os.path.join(ROOT, "data"))
+        if n.endswith(".json") and n not in ("shows.json", "sources.json", "overrides.json")
+    )
+    text = re.sub(r"const DATA = \[.*\];", "const DATA = " + json.dumps(ids) + ";", text)
+    open(p, "w", encoding="utf-8").write(text)
     print(f"version {new}")
 
 if __name__ == "__main__":

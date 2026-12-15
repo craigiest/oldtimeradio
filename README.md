@@ -10,12 +10,15 @@ Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one rad
 |---|---|
 | `index.html`, `css/app.css`, `js/` | The app. No build step: plain HTML, CSS and JavaScript modules. |
 | `data/` | Static show and episode lists (see below). Not named "catalog": some iPhone content blockers refuse web addresses containing that word. |
+| `sw.js` | Service worker: keeps the page, code and program lists on the phone so the radio opens without the internet. |
 | `tools/` | The catalog script and its tests. |
 | `phase0/` | The Phase 0 test page. Not part of the app. |
 
 ## Releasing a change
 
-Run `tools/bump-version` before committing any change to `index.html`, `css/`, `js/` or `data/`. Every file the page loads is asked for with that version number (`?v=8`), so a phone never mixes an old cached file with a new page.
+Run `tools/bump-version` before committing any change to `index.html`, `css/`, `js/` or `data/`. Every file the page loads is asked for with that version number (`?v=8`), so a phone never mixes an old cached file with a new page. It also sets `sw.js` to the same version and lists the program files it keeps.
+
+Phones keep the release they have until the radio is next opened (a new release downloads in the background), or until Settings → Updates → Check for update → Update now.
 
 ## Troubleshooting on a phone
 

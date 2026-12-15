@@ -6,6 +6,7 @@ import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatShortDate, fo
 import { episodeKey, progressForShow, deleteProgressForShow, getState, setState, persist, checkStorage } from './db.js';
 import { createSettings } from './settings.js';
 import { createPlayer } from './player.js';
+import { createUpdater } from './update.js';
 
 (window.__stages = window.__stages || []).push('code loaded');
 const $ = (id) => document.getElementById(id);
@@ -619,6 +620,8 @@ $('back').inert = true;
 
 // ------------------------------------------------------------------ settings
 
+const updater = createUpdater();
+
 const settings = createSettings({
   shows: () => (app.catalog ? app.catalog.shows : []),
   favorites: () => app.favorites.map((s) => s.id),
@@ -626,6 +629,10 @@ const settings = createSettings({
   startOver,
   hideFinished: () => app.hideFinished,
   setHideFinished,
+  version: new URL(import.meta.url).searchParams.get('v') || '?',
+  updater,
+  // Never change releases mid-program: pause first (pausing saves the place).
+  beforeUpdate: () => { if (player.status === 'playing' || player.status === 'loading') player.pause(); },
 });
 
 function setHideFinished(hide) {
@@ -677,6 +684,7 @@ const stage = (name) => { (window.__stages = window.__stages || []).push(name); 
 async function start() {
   stage('start');
   persist();
+  updater.register();
   try {
     app.catalog = await loadShows();
     stage(`shows ${app.catalog.shows.length}`);

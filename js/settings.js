@@ -16,6 +16,9 @@ const REPEAT_TAP_MS = 600;
  *   startOver(id)      erase one show's progress
  *   hideFinished()     true when finished episodes are left off the episode dial
  *   setHideFinished(b) change that
+ *   version            this release's number
+ *   updater            check() / ready() / applyNow() (js/update.js)
+ *   beforeUpdate()     pause the program before the radio starts again
  */
 export function createSettings(opts) {
   const $ = (id) => document.getElementById(id);
@@ -162,6 +165,55 @@ export function createSettings(opts) {
     renderFinished();
   }
 
+  // ---- updates ----
+
+  const UPDATE_TEXT = {
+    ready: 'A new version is ready.',
+    current: 'This is the newest version.',
+    offline: 'No internet. Try again later.',
+    failed: 'The update did not finish. Try again in a few minutes.',
+    unavailable: 'Updates are not available in this browser.',
+  };
+
+  function sayUpdate(text, keys = []) {
+    const box = $('update-msg');
+    box.textContent = '';
+    if (!text) return;
+    const p = document.createElement('p');
+    p.textContent = text;
+    box.appendChild(p);
+    if (keys.length) {
+      const k = document.createElement('div');
+      k.className = 'row-keys';
+      keys.forEach((x) => k.appendChild(x));
+      box.appendChild(k);
+    }
+  }
+
+  function showUpdateResult(result) {
+    if (result === 'ready') sayUpdate(UPDATE_TEXT.ready, [key('Update now', 'update-now')]);
+    else sayUpdate(UPDATE_TEXT[result] || '');
+  }
+
+  let checking = false;
+  async function checkUpdate() {
+    if (checking) return;
+    checking = true;
+    $('k-check-update').disabled = true;
+    sayUpdate('Checking…');
+    try {
+      showUpdateResult(await opts.updater.check());
+    } finally {
+      checking = false;
+      $('k-check-update').disabled = false;
+    }
+  }
+
+  function updateNow() {
+    sayUpdate('Updating. The radio is starting again.');
+    Promise.resolve(opts.beforeUpdate()).finally(() => opts.updater.applyNow());
+  }
+
   // ---- messages for moving to a new phone ----
 
   function say(text, keys = []) {
@@ -276,6 +328,7 @@ export function createSettings(opts) {
     switch (b.id || action) {
       case 'k-export': exportNow(); return;
       case 'k-import': say(''); fileInput.click(); return;
+      case 'k-check-update': checkUpdate(); return;
       default: break;
     }
     switch (action) {
@@ -295,6 +348,7 @@ export function createSettings(opts) {
       case 'finished-show':
         saved = opts.setHideFinished(action === 'finished-hide');
         break;
+      case 'update-now': updateNow(); return;
       case 'import-yes': importNow(); return;
       case 'import-no': pendingImport = null; say(''); return;
       default: return;
@@ -421,6 +475,8 @@ export function createSettings(opts) {
       say('');
       $('move-help').textContent = `Export saves your shows and places in a file named ${backupFileName()}. ` +
         'On the new phone, install the radio, then tap Import and choose that file.';
+      $('update-help').textContent = `Version ${opts.version}. The radio is kept on this phone, so it opens without the internet.`;
+      if (!checking) showUpdateResult(opts.updater.ready() ? 'ready' : '');
       renderAll();
       prepareExport();
     },
