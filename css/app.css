@@ -675,12 +675,22 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
 /* The bushing: a chrome hex nut around a threaded collar. */
 .guard-plate .nut {
   position: absolute;
-  left: 40px; top: calc(var(--nut-y) - 14px);
-  width: 28px; height: 28px;
-  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  left: 35px; top: calc(var(--nut-y) - 16.5px);
+  width: 38px; height: 33px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   background:
-    radial-gradient(circle, #6d6a63 0 7px, #d9d6cf 8px 9px, #0000 10px),
+    radial-gradient(circle, #4f4c46 0 4px, #0000 4.5px),
+    repeating-radial-gradient(circle, #dcd9d2 0 1px, #a6a39a 1px 2px) center / 22px 22px no-repeat,
     linear-gradient(150deg, #fbfaf7, #a9a59c 45%, #6f6c65 60%, #d7d4cc);
+}
+/* The threaded collar's edge, over the nut's faces. */
+.guard-plate .nut::after {
+  content: '';
+  position: absolute;
+  left: 8px; top: 5.5px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #5a5750, inset 0 1px 1px #fff8;
 }
 /* The lever, its ball, the hinge pin and the cover are drawn by js/guard.js
    into this SVG, in the plate's own pixels (it reaches above the plate,
