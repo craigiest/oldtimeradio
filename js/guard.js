@@ -15,20 +15,22 @@ const EYE = { x: 120, y: 64, d: 420 }; // the viewer: a little to the right of t
 const LIGHT = norm({ x: -0.4, y: -0.7, z: 0.6 }); // from the upper left, in front
 
 // The cover, as a real one is made: a top with rounded edges, rising from
-// the hinge toward the free end, where it rounds down into an end wall
-// split by a slot into two legs that stand either side of the nut. The
-// lever, pushed away from the hinge as the cover closes, lies out through
-// the slot. The side walls reach down to a shoulder, are cut away in a dip,
-// then reach down again into the legs. The cover turns on a pin high up at
-// its hinge end, held by black tabs standing up from the mount.
-const COVER = { xc: 54, y0: 28, len: 60, w: 20, h0: 30, h1: 44, r: 5, leg: 7, slot: 32, rim: 2.4 };
+// the hinge toward the free end, where it runs on past the legs as a hood
+// whose front edge hangs down a little, for a fingertip to lift. Under the
+// hood an end wall, split by a slot into two legs, stands either side of
+// the nut. Closed, it covers the whole lever, which it pushes away from the
+// hinge, through the slot and under the hood. The side walls reach down to
+// a shoulder, are cut away in a dip, then reach down again into the legs.
+// It turns on a pin high up at its hinge end, held by black tabs standing
+// up from the mount.
+const COVER = { xc: 54, y0: 28, len: 80, w: 20, h0: 30, h1: 49, r: 5, legY: 90, lip: 12, leg: 7, slot: 31, rim: 2.4 };
 const hTop = (u) => COVER.h0 + (COVER.h1 - COVER.h0) * u;
 const PIN = { y: COVER.y0 + 5, z: COVER.h0 - 7 };
 const OPEN_DEG = 115; // lifted: a little past straight out, as a real one stops
 const SEG = 30; // slices along the cover
 // How far a side wall reaches down, as a share of the cover's height there,
-// along its length (0 at the hinge end, 1 at the legs).
-const WALL = [[0, 0.45], [0.06, 0.7], [0.15, 0.8], [0.4, 0.95], [0.5, 1], [0.6, 0.8], [0.7, 0.6], [0.78, 0.62], [0.87, 1], [1, 1]];
+// along its length up to the legs (0 at the hinge end, 1 at the legs).
+const WALL = [[0, 0.45], [0.06, 0.7], [0.15, 0.8], [0.35, 0.95], [0.45, 1], [0.55, 0.8], [0.66, 0.6], [0.76, 0.62], [0.86, 1], [1, 1]];
 // The lever: from the nut, tipped up (ON) or down (OFF) from straight out.
 const LEVER = { x: 54, y: 74, len: 33, tilt: 36, rBase: 3.2, rTip: 4.2, ball: 8.5 };
 
@@ -81,7 +83,7 @@ const shade = (rgb, k, glint = 0) => `rgb(${rgb.map((c) => Math.round(Math.max(0
 
 // The cover's faces, closed, each with the normal of its outside.
 const FACES = (() => {
-  const { xc, y0, len, w, h1, r, leg, slot, rim } = COVER;
+  const { xc, y0, len, w, r, lip, leg, slot, rim } = COVER;
   const faces = [];
   const quad = (pts, hint, kind = 'red') => {
     let n = norm(cross(sub(pts[1], pts[0]), sub(pts[3], pts[0])));
@@ -91,69 +93,82 @@ const FACES = (() => {
   };
   const yEnd = y0 + len;
   const yWall = yEnd - r;
+  const zc = hTop(1) - r;
+  const zLip = hTop(1) - lip; // the underside of the hood
+  const yLeg = COVER.legY; // the face of the legs
 
-  // The top and the end wall: a path along the middle of the outside, swept
-  // across with rounded corners.
-  const path = []; // { y, z, ny, nz, end }
+  // The top, the hood and the legs: a path along the middle of the outside
+  // (with its outward normal), swept across with rounded corners.
+  const path = []; // { y, z, ny, nz, leg }
   const slope = norm({ x: 0, y: -(COVER.h1 - COVER.h0) / len, z: 1 });
   for (let i = 0; i <= SEG; i++) {
     const y = y0 + ((yWall - y0) * i) / SEG;
     path.push({ y, z: hTop((y - y0) / len), ny: slope.y, nz: slope.z });
   }
-  const zc = hTop(1) - r;
   for (let i = 1; i <= 5; i++) {
     const a = (Math.PI / 2) * (1 - i / 5);
     path.push({ y: yWall + r * Math.cos(a), z: zc + r * Math.sin(a), ny: Math.cos(a), nz: Math.sin(a) });
   }
-  for (const z of [zc - (zc - slot) / 2, slot, slot * 0.66, slot * 0.33, 0]) path.push({ y: yEnd, z, ny: 1, nz: 0, end: true });
+  path.push({ y: yEnd, z: zLip, ny: 1, nz: 0 }); // the hood's front edge
+  for (let i = 0; i <= 4; i++) path.push({ y: yEnd - ((yEnd - yLeg) * i) / 4, z: zLip, ny: 0, nz: -1 }); // under the hood
+  for (const z of [zLip, slot, slot * 0.66, slot * 0.33, 0]) path.push({ y: yLeg, z, ny: 1, nz: 0, leg: true });
   const across = []; // [x offset, depth below the path]
   for (let i = 0; i <= 4; i++) { const b = (Math.PI / 2) * (i / 4); across.push([-w + r - r * Math.cos(b), -r + r * Math.sin(b)]); }
   for (const x of [-(w - leg), 0, w - leg]) across.push([x, 0]);
   for (let i = 0; i <= 4; i++) { const b = (Math.PI / 2) * (1 - i / 4); across.push([w - r + r * Math.cos(b), -r + r * Math.sin(b)]); }
   const at = (P, [cx, cd]) => ({ x: xc + cx, y: P.y + cd * P.ny, z: P.z + cd * P.nz });
-  const inside = { x: xc, y: y0 + len / 2, z: 0 };
   for (let i = 0; i < path.length - 1; i++) {
-    const inSlot = path[i + 1].end && path[i + 1].z < slot && path[i].z <= slot;
+    const A = path[i];
+    const B = path[i + 1];
+    const inSlot = A.leg && B.leg && B.z < slot && A.z <= slot;
     for (let j = 0; j < across.length - 1; j++) {
       if (inSlot && Math.abs(across[j][0] + across[j + 1][0]) / 2 < w - leg) continue; // the slot
-      quad([at(path[i], across[j]), at(path[i], across[j + 1]), at(path[i + 1], across[j + 1]), at(path[i + 1], across[j])],
-        (c) => sub(c, inside));
+      quad([at(A, across[j]), at(A, across[j + 1]), at(B, across[j + 1]), at(B, across[j])],
+        (c) => ({ x: (c.x - xc) / w, y: A.ny + B.ny, z: A.nz + B.nz }));
     }
   }
   // The slot's sides and its top, and the legs' feet.
   for (const side of [-1, 1]) {
     const x = xc + side * (w - leg);
-    quad([{ x, y: yEnd, z: 0 }, { x, y: yEnd, z: slot }, { x, y: yEnd - rim, z: slot }, { x, y: yEnd - rim, z: 0 }],
+    quad([{ x, y: yLeg, z: 0 }, { x, y: yLeg, z: slot }, { x, y: yLeg - rim, z: slot }, { x, y: yLeg - rim, z: 0 }],
       () => ({ x: -side, y: 0, z: 0 }), 'rim');
     const xo = xc + side * (w - r);
-    quad([{ x, y: yEnd, z: 0 }, { x: xo, y: yEnd, z: 0 }, { x: xo, y: yEnd - rim, z: 0 }, { x, y: yEnd - rim, z: 0 }],
+    quad([{ x, y: yLeg, z: 0 }, { x: xo, y: yLeg, z: 0 }, { x: xo, y: yLeg - rim, z: 0 }, { x, y: yLeg - rim, z: 0 }],
       () => ({ x: 0, y: 0, z: -1 }), 'rim');
   }
-  quad([{ x: xc - w + leg, y: yEnd, z: slot }, { x: xc + w - leg, y: yEnd, z: slot }, { x: xc + w - leg, y: yEnd - rim, z: slot },
-    { x: xc - w + leg, y: yEnd - rim, z: slot }], () => ({ x: 0, y: 0, z: -1 }), 'rim');
+  quad([{ x: xc - w + leg, y: yLeg, z: slot }, { x: xc + w - leg, y: yLeg, z: slot }, { x: xc + w - leg, y: yLeg - rim, z: slot },
+    { x: xc - w + leg, y: yLeg - rim, z: slot }], () => ({ x: 0, y: 0, z: -1 }), 'rim');
 
   // The side walls, under the rounded edges, down to their shaped lower
-  // edge; and that edge's rounded thickness.
+  // edge (and, past the legs, to the hood's underside); and that edge's
+  // rounded thickness.
+  const yBack = yLeg - r; // where the legs' rounded corners begin
+  const ys = [];
+  for (let i = 0; i <= SEG; i++) ys.push(y0 + ((yBack - y0) * i) / SEG);
+  for (let i = 1; i <= 4; i++) ys.push(yBack + ((yWall - yBack) * i) / 4);
+  const bottom = (y, hood) => (hood ? zLip + r : hTop((y - y0) / len) * (1 - wallDepth((y - y0) / (yBack - y0))));
   for (const side of [-1, 1]) {
     const x = xc + side * w;
     const xi = xc + side * (w - rim);
-    for (let i = 0; i < SEG; i++) {
-      const ya = y0 + ((yWall - y0) * i) / SEG;
-      const yb = y0 + ((yWall - y0) * (i + 1)) / SEG;
-      const ua = (ya - y0) / len;
-      const ub = (yb - y0) / len;
-      const ta = hTop(ua) - r;
-      const tb = hTop(ub) - r;
-      const za = hTop(ua) * (1 - wallDepth(ua));
-      const zb = hTop(ub) * (1 - wallDepth(ub));
+    for (let i = 0; i < ys.length - 1; i++) {
+      const ya = ys[i];
+      const yb = ys[i + 1];
+      const hood = ya >= yBack - 0.01;
+      const ta = hTop((ya - y0) / len) - r;
+      const tb = hTop((yb - y0) / len) - r;
+      const za = bottom(ya, hood);
+      const zb = bottom(yb, hood);
       for (let k = 0; k < 3; k++) {
-        const z = (top, bottom, t) => top + (bottom - top) * t;
+        const z = (top, bot, t) => top + (bot - top) * t;
         quad([{ x, y: ya, z: z(ta, za, k / 3) }, { x, y: yb, z: z(tb, zb, k / 3) }, { x, y: yb, z: z(tb, zb, (k + 1) / 3) },
           { x, y: ya, z: z(ta, za, (k + 1) / 3) }], () => ({ x: side, y: 0, z: 0 }));
       }
       quad([{ x, y: ya, z: za }, { x, y: yb, z: zb }, { x: xi, y: yb, z: zb }, { x: xi, y: ya, z: za }],
         () => ({ x: 0, y: 0, z: -1 }), 'rim');
     }
+    // The wall between the legs' rounded corner and the hood.
+    quad([{ x, y: yBack, z: 0 }, { x, y: yBack, z: zLip + r }, { x: xi, y: yBack, z: zLip + r }, { x: xi, y: yBack, z: 0 }],
+      () => ({ x: 0, y: 1, z: 0 }), 'rim');
   }
   // The wall's end under the hinge-end corner, and the top's thickness there.
   quad([{ x: xc - w, y: y0, z: hTop(0) - r }, { x: xc + w, y: y0, z: hTop(0) - r }, { x: xc + w, y: y0, z: hTop(0) },
