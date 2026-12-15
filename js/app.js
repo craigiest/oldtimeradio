@@ -534,7 +534,13 @@ function drawScale() {
   if (!d) return;
   const mins = d / 60;
   // About 8 numbers at most; long broadcasts (ball games) count in hours.
-  const labelEvery = mins <= 45 ? 5 : mins <= 90 ? 10 : mins <= 120 ? 15 : mins <= 240 ? 30 : 60;
+  let labelEvery = mins <= 45 ? 5 : mins <= 90 ? 10 : mins <= 120 ? 15 : mins <= 240 ? 30 : 60;
+  // Larger numbers need more room: space them out if they would crowd.
+  if (app.largeText) {
+    const steps = [5, 10, 15, 30, 60];
+    const w = scaleEl.clientWidth || 300;
+    while (labelEvery < 60 && (w * labelEvery) / mins < 40) labelEvery = steps[steps.indexOf(labelEvery) + 1];
+  }
   const tickEvery = labelEvery > 10 ? 5 : 1;
   for (let m = 0; m <= mins; m += tickEvery) {
     const x = (100 * m * 60) / d;
@@ -997,6 +1003,7 @@ function setLargeText(on) {
   if (on === app.largeText) return null;
   app.largeText = on;
   applyText();
+  drawScale();
   // The windows change height: the dials measure their items again.
   if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
   render();

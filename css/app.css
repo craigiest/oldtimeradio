@@ -159,6 +159,8 @@ body { position: fixed; inset: 0; }
 .large-text .front .dial-empty { font-size: 22.5px; }
 .large-text .front .check { width: 27.5px; height: 27.5px; font-size: 17.5px; }
 .large-text .front .times { font-size: 22.5px; }
+.large-text .front .tuner { height: 74px; }
+.large-text .front .tick-label { font-size: 22.5px; top: 5px; }
 
 .dial {
   position: relative;
