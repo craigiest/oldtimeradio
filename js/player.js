@@ -138,6 +138,19 @@ export function createPlayer({ audio, onState, onProgress }) {
     audio.pause();
   }
 
+  /** Stop and forget the loaded episode without saving (after its progress is reset). */
+  function stop() {
+    clearTimeout(watchdog);
+    ep = null;
+    rec = null;
+    pendingSeek = null;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
+    setStatus('idle');
+  }
+
   function toggle() {
     if (!ep) return;
     if (status === 'playing' || status === 'loading') pause();
@@ -262,7 +275,7 @@ export function createPlayer({ audio, onState, onProgress }) {
   }
 
   return {
-    play, pause, toggle, seekTo, seekBy, currentTime, duration,
+    play, pause, stop, toggle, seekTo, seekBy, currentTime, duration,
     get episode() { return ep; },
     get show() { return show; },
     get status() { return status; },

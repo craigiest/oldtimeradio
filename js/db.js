@@ -121,3 +121,34 @@ export async function persist() {
   } catch (e) { /* not available */ }
   return false;
 }
+
+// ---- backups (Settings: move to a new phone) ----
+
+/** Every progress record and every state value, for a backup file. */
+export async function readEverything() {
+  const db = await open();
+  const tx = db.transaction(['progress', 'state'], 'readonly');
+  const progress = await req(tx.objectStore('progress').getAll());
+  const st = tx.objectStore('state');
+  const [keys, values] = await Promise.all([req(st.getAllKeys()), req(st.getAll())]);
+  const state = {};
+  keys.forEach((k, i) => { state[k] = values[i]; });
+  return { progress, state };
+}
+
+/** Replace all progress and state in one transaction: all or nothing. */
+export async function replaceEverything({ progress, state }) {
+  const db = await open();
+  const tx = db.transaction(['progress', 'state'], 'readwrite');
+  const ps = tx.objectStore('progress');
+  const ss = tx.objectStore('state');
+  ps.clear();
+  ss.clear();
+  for (const r of progress) ps.put(r);
+  for (const [k, v] of Object.entries(state)) ss.put(v, k);
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('import aborted'));
+  });
+}

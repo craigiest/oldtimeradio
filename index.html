@@ -11,18 +11,20 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=15">
+  <link rel="stylesheet" href="css/app.css?v=17">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=15",
-      "./js/dial.js": "./js/dial.js?v=15",
-      "./js/db.js": "./js/db.js?v=15",
-      "./js/programs.js": "./js/programs.js?v=15",
-      "./js/player.js": "./js/player.js?v=15"
+      "./js/app.js": "./js/app.js?v=17",
+      "./js/dial.js": "./js/dial.js?v=17",
+      "./js/db.js": "./js/db.js?v=17",
+      "./js/programs.js": "./js/programs.js?v=17",
+      "./js/player.js": "./js/player.js?v=17",
+      "./js/settings.js": "./js/settings.js?v=17",
+      "./js/backup.js": "./js/backup.js?v=17"
     }
   }
   </script>
@@ -78,13 +80,43 @@
         </div>
       </section>
 
-      <!-- ============ Back: Settings (Phase 3) ============ -->
+      <!-- ============ Back: Settings ============ -->
       <section class="face back" id="back" aria-label="Settings" aria-hidden="true">
         <div class="backboard" id="backboard">
           <div class="vents" aria-hidden="true"></div>
-          <div class="label-card">
-            <h1>Settings</h1>
-            <p>Favorites, offline saving and moving to a new phone come in the next version.</p>
+          <div class="back-scroll" id="back-scroll">
+            <div class="label-card title-card">
+              <h1>Settings</h1>
+              <p>Swipe across the back to turn the radio around.</p>
+            </div>
+
+            <section class="label-card" aria-labelledby="h-fav">
+              <h2 id="h-fav">Shows on the radio</h2>
+              <p>In the order of the show dial.</p>
+              <ol class="rows" id="fav-list"></ol>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-more">
+              <h2 id="h-more">More shows</h2>
+              <div id="more-list"></div>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-reset">
+              <h2 id="h-reset">Start a show over</h2>
+              <p>Marks every episode of the show as not played.</p>
+              <ul class="rows" id="reset-list"></ul>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-move">
+              <h2 id="h-move">Move to a new phone</h2>
+              <p>Export saves your shows and places in a file. On the new phone, install the radio, then Import that file.</p>
+              <div class="row-keys">
+                <button class="pkey small" id="k-export">Export</button>
+                <button class="pkey small" id="k-import">Import</button>
+              </div>
+              <input type="file" id="import-file" accept="application/json,.json" hidden>
+              <div class="move-msg" id="move-msg" aria-live="polite"></div>
+            </section>
           </div>
         </div>
       </section>
@@ -96,6 +128,8 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5 4.5 13h5v6h5v-6h5z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 19l7.5-8h-5V5h-5v6h-5z" fill="currentColor"/></symbol>
     <symbol id="i-back30" viewBox="0 0 24 24"><path d="M12 4V1L7 5l5 4V6a7 7 0 1 1-7 7H3a9 9 0 1 0 9-9z" fill="currentColor"/><text x="12.2" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
   </svg>
@@ -185,7 +219,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=15" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=17" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

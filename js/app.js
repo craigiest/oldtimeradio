@@ -3,7 +3,8 @@
 
 import { createDial } from './dial.js';
 import { loadShows, loadEpisodes, groupEpisodes, formatDate, formatShortDate, formatTime } from './programs.js';
-import { episodeKey, progressForShow, getState, setState, persist, checkStorage } from './db.js';
+import { episodeKey, progressForShow, deleteProgressForShow, getState, setState, persist, checkStorage } from './db.js';
+import { createSettings } from './settings.js';
 import { createPlayer } from './player.js';
 
 (window.__stages = window.__stages || []).push('code loaded');
@@ -15,7 +16,8 @@ const RETURN_NEEDLE_S = 20; // seconds of playback the "return" needle stays
 
 const app = {
   catalog: null, // shows.json
-  favorites: [], // show objects in Home order
+  byId: new Map(), // show id -> show
+  favorites: [], // show objects in dial order
   showIndex: 0,
   episodes: [], // of the selected show
   groups: [], // year (or number range) groups of the selected show
@@ -453,31 +455,67 @@ function flip(dir) {
   $('back').inert = !back;
   $('front').setAttribute('aria-hidden', back ? 'true' : 'false');
   $('back').setAttribute('aria-hidden', back ? 'false' : 'true');
+  if (back) { $('back-scroll').scrollTop = 0; settings.open(); } else settings.close();
 }
 
-function swipeArea(el, enabled) {
+// A swipe is judged from where the finger went down to where it came up.
+// No pointer capture, so taps on the back's buttons still reach them, and on
+// the back nothing stops the list from scrolling up and down (a vertical
+// scroll cancels the pointer, which cancels the swipe).
+function swipeArea(el, enabled, blockScroll) {
   let s = null;
   el.addEventListener('pointerdown', (e) => {
-    if (!enabled()) return;
-    s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
-    el.setPointerCapture(e.pointerId);
+    if (!enabled() || (e.button !== undefined && e.button !== 0)) return;
+    s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), w: el.clientWidth };
   });
-  el.addEventListener('pointerup', (e) => {
+  window.addEventListener('pointerup', (e) => {
     if (!s || e.pointerId !== s.id) return;
     const dx = e.clientX - s.x;
     const dy = e.clientY - s.y;
-    const fast = performance.now() - s.t <= SWIPE_MAX_MS;
+    const ok = performance.now() - s.t <= SWIPE_MAX_MS &&
+      Math.abs(dx) >= s.w * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6;
     s = null;
-    if (fast && Math.abs(dx) >= el.clientWidth * SWIPE_FRACTION && Math.abs(dy) < Math.abs(dx) * 0.6) {
-      flip(Math.sign(dx)); // right swipe turns it to the right
-    }
+    if (ok) flip(Math.sign(dx)); // right swipe turns it to the right
   });
-  el.addEventListener('pointercancel', () => { s = null; });
-  el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  window.addEventListener('pointercancel', (e) => { if (s && e.pointerId === s.id) s = null; });
+  if (blockScroll) el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 }
-swipeArea($('grille-front'), () => !showingBack());
-swipeArea($('backboard'), () => showingBack());
+swipeArea($('grille-front'), () => !showingBack(), true);
+swipeArea($('backboard'), () => showingBack(), false);
 $('back').inert = true;
+
+// ------------------------------------------------------------------ settings
+
+const settings = createSettings({
+  shows: () => (app.catalog ? app.catalog.shows : []),
+  favorites: () => app.favorites.map((s) => s.id),
+  setFavorites,
+  startOver,
+});
+
+/** New favorites (ids, in dial order): save them and rebuild the show dial. */
+function setFavorites(ids) {
+  const before = currentShow();
+  app.favorites = ids.map((id) => app.byId.get(id)).filter(Boolean);
+  const saved = setState('favorites', app.favorites.map((s) => s.id));
+  const keep = before ? app.favorites.findIndex((s) => s.id === before.id) : -1;
+  const at = Math.max(0, keep);
+  showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
+  if (keep < 0) selectShow(at, false); // the shown show was removed
+  else app.showIndex = keep;
+  return saved;
+}
+
+/** Erase one show's progress: every episode unplayed, nothing in progress. */
+async function startOver(id) {
+  if (player.show && player.show.id === id) player.stop();
+  await deleteProgressForShow(id);
+  app.progress.delete(id);
+  delete app.lastEpisode[id];
+  setState('lastEpisode', app.lastEpisode);
+  if (currentShow() && currentShow().id === id) await selectShow(app.showIndex, false);
+  else render();
+}
 
 window.addEventListener('resize', () => { scaleKey = ''; render(); });
 
@@ -513,9 +551,10 @@ async function start() {
     $('k-play').disabled = true;
     return;
   }
-  const byId = new Map(app.catalog.shows.map((s) => [s.id, s]));
+  app.byId = new Map(app.catalog.shows.map((s) => [s.id, s]));
   const favIds = await getState('favorites', app.catalog.defaultFavorites);
-  app.favorites = favIds.map((id) => byId.get(id)).filter(Boolean);
+  app.favorites = favIds.map((id) => app.byId.get(id)).filter(Boolean);
+  if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));

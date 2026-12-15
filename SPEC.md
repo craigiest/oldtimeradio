@@ -75,10 +75,12 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
 
 ### 3.4 Settings (the back of the radio)
 A swipe across at least half the width of the speaker grille turns the radio around (a 3D flip; no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. It turns in the direction of the swipe. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe anywhere on the back turns it around again, also in the swipe's direction. There is no Done button. Audio keeps playing.
-- **Favorite shows:** catalog grouped by genre in a normal scrolling list; each show has a large Add/Remove control. Up and down arrow buttons set the show dial's order.
-- **Offline:** on/off, storage used, "Delete saved programs".
-- **Move to a new phone:** "Export" and "Import" (section 6).
-- **Reset a show's progress**, with a confirmation.
+The back is a scrolling stack of paper labels. Every control is a piano key at least 56 px tall.
+- **Shows on the radio:** the favorites in dial order, each with up and down arrow keys and Remove (the last show cannot be removed). Changes reach the show dial at once; if the show on the dial is removed, the dial moves to the first show.
+- **More shows:** the rest of the program list, grouped by genre, each with Add (added shows go to the end of the dial). "Every show is on the radio." when there are none.
+- **Start a show over:** each favorite with a Start over key. It asks in place, "Mark every Suspense episode as not played?", with Start over and Keep. Starting over erases that show's progress and its last episode; if one of its episodes is loaded, it stops.
+- **Move to a new phone:** Export and Import (section 6).
+- **Offline:** on/off, storage used, "Delete saved programs" (Phase 4).
 
 ## 4. Playback behavior
 - When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.
@@ -104,8 +106,8 @@ A swipe across at least half the width of the speaker grille turns the radio aro
 ## 6. Progress, export and import
 - Store favorites, order, per-episode position and played state in IndexedDB, on the device only.
 - Key episodes by `archive identifier + filename`, so catalog updates do not lose progress.
-- Export: a JSON file `radio-backup-YYYY-MM-DD.json` with `schemaVersion`, offered through the share sheet (file download as fallback). No audio.
-- Import: file picker, validate, show "This will replace the programs and progress on this phone", then confirm. A bad file changes nothing.
+- Export: a JSON file `radio-backup-YYYY-MM-DD.json` (`app: "oldtimeradio"`, `schemaVersion`, `exported`, `state` with favorites, lastShow and lastEpisode, and `progress` records), offered through the share sheet (file download as fallback). No audio. The file is prepared when the back is shown and after each change there, because the share sheet must open straight from the tap.
+- Import: file picker, validate, then in place: "This will replace the programs and progress on this phone. The backup has N episodes started, M played." with Replace and Cancel. Replacing is one database transaction (all or nothing); the radio then restarts. A bad file changes nothing and says why in one sentence ("This file is not a radio backup."). Shows the program list no longer has are dropped from favorites.
 
 ## 7. Catalog
 The app never searches archive.org at run time, and never builds catalog entries itself. The catalog is made in advance and served with the app; a show can be offered in Settings only once the script has built it. A script in the repo (`tools/build-catalog`) reads `https://archive.org/metadata/<identifier>` and writes static JSON that is committed to the repo.

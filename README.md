@@ -2,7 +2,7 @@
 
 A web app for playing old time radio programs from the Internet Archive on an iPhone, designed for an elderly listener. See [`SPEC.md`](SPEC.md).
 
-Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one radio face: tuning scale, show/year/episode dials, keys; saved progress; Settings on the back, reached by a swipe across the speaker grille) built. Not yet: Settings (Phase 3), offline saving and opening with no connection (Phase 4).
+Status: Phase 0 (iPhone risk tests) and Phase 1 (catalog) done. Phase 2 (one radio face: tuning scale, show/year/episode dials, keys; saved progress) and Phase 3 (Settings on the back, reached by a swipe across the speaker grille: favorites and their order, starting a show over, export and import for moving to a new phone) built. Not yet: offline saving and opening with no connection (Phase 4).
 
 ## Files
 
