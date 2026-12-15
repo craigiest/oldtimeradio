@@ -11,22 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=43">
+  <link rel="stylesheet" href="css/app.css?v=44">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=43",
-      "./js/dial.js": "./js/dial.js?v=43",
-      "./js/db.js": "./js/db.js?v=43",
-      "./js/programs.js": "./js/programs.js?v=43",
-      "./js/player.js": "./js/player.js?v=43",
-      "./js/settings.js": "./js/settings.js?v=43",
-      "./js/backup.js": "./js/backup.js?v=43",
-      "./js/update.js": "./js/update.js?v=43",
-      "./js/offline.js": "./js/offline.js?v=43"
+      "./js/app.js": "./js/app.js?v=44",
+      "./js/dial.js": "./js/dial.js?v=44",
+      "./js/db.js": "./js/db.js?v=44",
+      "./js/programs.js": "./js/programs.js?v=44",
+      "./js/player.js": "./js/player.js?v=44",
+      "./js/settings.js": "./js/settings.js?v=44",
+      "./js/backup.js": "./js/backup.js?v=44",
+      "./js/update.js": "./js/update.js?v=44",
+      "./js/offline.js": "./js/offline.js?v=44"
     }
   }
   </script>
@@ -141,6 +141,9 @@
           </div>
         </div>
       </section>
+      <!-- The cabinet's two sides, seen only while it turns -->
+      <div class="side" id="side-l" aria-hidden="true"></div>
+      <div class="side" id="side-r" aria-hidden="true"></div>
 
     </div>
   </div>
@@ -240,7 +243,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=43" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=44" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

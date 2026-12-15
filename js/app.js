@@ -594,41 +594,77 @@ onKey($('k-fwd'), () => player.seekBy(30));
 // back turns it around again.
 const SWIPE_FRACTION = 0.5; // of the area's width
 const SWIPE_MAX_MS = 1200;
-const FLIP_HALF_MS = 320; // turning away edge-on, then turning in
+const FLIP_MS = 800;
 let back = false;
 let flipping = false;
 
 const showingBack = () => back;
 
-/** Turn the radio around: dir 1 turns it to the right, -1 to the left. */
-async function flip(dir) {
+/**
+ * Turn the radio around, as a box with depth: dir 1 turns it to the right,
+ * -1 to the left. Each side of the box gets its own transform with the
+ * perspective built in, and each frame only the sides facing the viewer are
+ * drawn (in a box, those never overlap), so nothing depends on a browser
+ * hiding the back of a face or sorting faces by depth.
+ */
+function flip(dir) {
   if (flipping) return;
   flipping = true;
-  const out = back ? $('back') : $('front');
-  const into = back ? $('front') : $('back');
+  const fromBack = back;
   back = !back;
   $('front').inert = back;
   $('back').inert = !back;
   $('front').setAttribute('aria-hidden', back ? 'true' : 'false');
   $('back').setAttribute('aria-hidden', back ? 'false' : 'true');
   if (back) { $('back-scroll').scrollTop = 0; settings.open(); } // drawn while still hidden
-  const moving = !!out.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let away = null;
-  if (moving) {
-    away = out.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${dir * 90}deg)` }],
-      { duration: FLIP_HALF_MS, easing: 'cubic-bezier(.5, 0, 1, .6)', fill: 'forwards' });
-    await away.finished.catch(() => {});
-  }
-  // Edge-on: start the other face edge-on too, then swap which one is drawn.
-  const toward = moving
-    ? into.animate([{ transform: `rotateY(${-dir * 90}deg)` }, { transform: 'rotateY(0deg)' }],
-      { duration: FLIP_HALF_MS, easing: 'cubic-bezier(0, .4, .5, 1)', fill: 'backwards' })
-    : null;
-  $('flipper').classList.toggle('flipped', back);
-  if (away) away.cancel();
-  if (toward) await toward.finished.catch(() => {});
-  if (!back) settings.close();
-  flipping = false;
+
+  const sides = [
+    { el: $('front'), turn: 0, deep: false },
+    { el: $('back'), turn: 180, deep: false },
+    { el: $('side-r'), turn: 90, deep: true },
+    { el: $('side-l'), turn: -90, deep: true },
+  ];
+  const done = () => {
+    for (const s of sides) {
+      s.el.style.transform = '';
+      s.el.style.visibility = '';
+      s.el.style.removeProperty('--shade');
+    }
+    $('flipper').classList.toggle('flipped', back);
+    if (!back) settings.close();
+    flipping = false;
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+
+  const W = $('flipper').clientWidth;
+  const depth = Math.round(W * 0.3);
+  const eye = Math.max(900, W * 2.4); // perspective distance
+  const lift = W * 0.55; // how far the radio is drawn back mid-turn
+  $('flipper').style.setProperty('--depth', `${depth}px`);
+  const start = fromBack ? 180 : 0;
+  const t0 = performance.now();
+
+  const frame = (now) => {
+    const p = Math.min(1, (now - t0) / FLIP_MS);
+    const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // ease in and out
+    const angle = start + dir * 180 * e;
+    const away = depth / 2 + lift * Math.sin(Math.PI * e);
+    for (const s of sides) {
+      const a = angle + s.turn;
+      const half = s.deep ? W / 2 : depth / 2;
+      const cos = Math.cos(a * Math.PI / 180);
+      // Facing the viewer when the eye is in front of this side's plane.
+      const seen = cos > half / (eye + away);
+      s.el.style.visibility = seen ? 'visible' : 'hidden';
+      if (!seen) continue;
+      s.el.style.transform =
+        `perspective(${eye}px) translateZ(${-away}px) rotateY(${a}deg) translateZ(${half}px)`;
+      s.el.style.setProperty('--shade', ((1 - cos) * 0.45).toFixed(3));
+    }
+    if (p < 1) requestAnimationFrame(frame);
+    else done();
+  };
+  requestAnimationFrame(frame);
 }
 
 // A swipe is judged from where the finger went down to where it came up.
