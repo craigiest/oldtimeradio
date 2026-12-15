@@ -11,22 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=46">
+  <link rel="stylesheet" href="css/app.css?v=47">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=46",
-      "./js/dial.js": "./js/dial.js?v=46",
-      "./js/db.js": "./js/db.js?v=46",
-      "./js/programs.js": "./js/programs.js?v=46",
-      "./js/player.js": "./js/player.js?v=46",
-      "./js/settings.js": "./js/settings.js?v=46",
-      "./js/backup.js": "./js/backup.js?v=46",
-      "./js/update.js": "./js/update.js?v=46",
-      "./js/offline.js": "./js/offline.js?v=46"
+      "./js/app.js": "./js/app.js?v=47",
+      "./js/dial.js": "./js/dial.js?v=47",
+      "./js/db.js": "./js/db.js?v=47",
+      "./js/programs.js": "./js/programs.js?v=47",
+      "./js/player.js": "./js/player.js?v=47",
+      "./js/settings.js": "./js/settings.js?v=47",
+      "./js/backup.js": "./js/backup.js?v=47",
+      "./js/update.js": "./js/update.js?v=47",
+      "./js/offline.js": "./js/offline.js?v=47"
     }
   }
   </script>
@@ -101,6 +101,14 @@
             <section class="label-card" aria-labelledby="h-more">
               <h2 id="h-more">More shows</h2>
               <div id="more-list"></div>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-sources">
+              <h2 id="h-sources">Where the programs come from</h2>
+              <p>Every program is a recording kept by the Internet Archive, a nonprofit library on the internet that lets anyone listen. Many of them were gathered by the Old Time Radio Researchers, a group of collectors; the rest were shared there by other collectors. The radio plays them from the Internet Archive.</p>
+              <p>These open in Safari:</p>
+              <a class="source-link" href="https://archive.org/" target="_blank" rel="noopener">The Internet Archive</a>
+              <a class="source-link" href="https://archive.org/details/oldtimeradio" target="_blank" rel="noopener">Its Old Time Radio collection</a>
             </section>
 
             <section class="label-card" aria-labelledby="h-finished">
@@ -243,7 +251,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=46" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=47" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>
