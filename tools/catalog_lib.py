@@ -12,7 +12,9 @@ import urllib.request
 
 SCHEMA_VERSION = 1
 USER_AGENT = "oldtimeradio-catalog-builder/1 (static catalog script)"
-MP3_FORMATS = ("VBR MP3", "64Kbps MP3", "128Kbps MP3", "MP3")
+MP3_FORMATS = ("VBR MP3", "64Kbps MP3", "128Kbps MP3", "MP3",
+               "24Kbps MP3", "32Kbps MP3", "40Kbps MP3", "48Kbps MP3", "56Kbps MP3",
+               "80Kbps MP3", "96Kbps MP3", "160Kbps MP3", "192Kbps MP3", "256Kbps MP3", "320Kbps MP3")
 
 SMALL_WORDS = {
     "a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into",
@@ -123,13 +125,14 @@ AKA = re.compile(r"\s*[\[(]\s*aka\b[\s\-:]*[^\])]*[\])]", re.I)
 # Whistler notes glued with "ep": "Kaleidoscope_epAFRTS", "..._epEast_Coast_Broadcast".
 EP_NOTE = re.compile(r"\s+ep(AFRT?S|East Coast Broadcast|[a-z]+ in opening)$")
 # "1959-06-14", "1946-04-xx": a four-digit year (always 19xx in these shows).
-# Also "1934 09-20" and "1934 09 20" (baseball broadcasts).
-LONG_DATE = re.compile(r"(?<!\d)19(\d\d)[- ](\d\d|xx)[- ](\d\d|xx)(?!\d)", re.I)
+LONG_DATE = re.compile(r"(?<!\d)19(\d\d)-(\d\d|xx)-(\d\d|xx)", re.I)
+# "1934 09-20", "1934 09 20" (baseball broadcasts) and "48 07 23 0001" (My Favorite Husband).
+SPACED_DATE = re.compile(r"(?<!\d)19(\d\d) (\d\d)[- ](\d\d)(?!\d)|^\s*(\d\d) (\d\d) (\d\d)(?= \d{4} )")
 # Syndicated copies: "[HSG_Synd.#045] - The House that Jack Built [501002]".
 LEAD_BRACKET = re.compile(r"^\s*-?\s*\[[^\]]*\]\s*-?\s*")
 TAIL_BRACKET_DATE = re.compile(r"\s*\[(\d\d)(\d\d)(\d\d)\]\s*$")
-COMPACT_DATE = re.compile(r"^\s*(\d\d)(\d\d|xx)(\d\d|xx)(?![\dx])", re.I)
-NUMBER = re.compile(r"^[\s\-]*\(?\s*(?:[Ee][Pp])?\s*(\d{1,4}|[xX]{2,4})\s*\)?(?=[\s\-]|[A-Z]|$)")
+COMPACT_DATE = re.compile(r"^[\s\-]*(\d\d)(\d\d|xx)(\d\d|xx)(?![\dx])", re.I)
+NUMBER = re.compile(r"^[\s\-]*\(?\s*(?:[Ee][Pp]|#)?\s*(\d{1,4}|[xX]{2,4})\s*\)?(?=[\s\-]|[A-Z]|$)")
 TECH_TAIL = re.compile(r"\s*\(\d+-\d+\)(.*)$")
 # Recording-version notes: Armed Forces copies, station or network copies, file copies.
 VERSION_WORDS = ("AFRS", "AFRTS", "SRI", "KECA", "Network", "EC")
@@ -203,7 +206,7 @@ def parse_name(raw, names, camel=True):
     s, had_name = strip_name_prefix(s, names)
     info = {"date": None, "number": None, "title": "", "notes": [], "flags": [], "had_name": had_name}
 
-    m = LONG_DATE.search(s) or DASHED_DATE.search(s) or COMPACT_DATE.search(s)
+    m = LONG_DATE.search(s) or SPACED_DATE.search(s) or DASHED_DATE.search(s) or COMPACT_DATE.search(s)
     before = ""
     if not m:
         tb = TAIL_BRACKET_DATE.search(s)
@@ -214,7 +217,7 @@ def parse_name(raw, names, camel=True):
         if lb:
             s = s[lb.end():]
     if m:
-        info["date"] = make_date(*m.groups())
+        info["date"] = make_date(*[g for g in m.groups() if g is not None])
         before = s[:m.start()].strip(" -")
         s = s[m.end():]
         glued = re.match(r"(\d{4})(?=\d)", s) if m.re is not COMPACT_DATE else None
@@ -328,6 +331,20 @@ def best_title(file_info, tag, names):
     return ft, "file", tt
 
 
+# Notes about the recording, not the story: "(Low Vol)", "(Starts at 34 sec)".
+TAPE_NOTE = re.compile(r"\s*\((?:(?:low|high|top) vol(?:ume)?|starts at [^)]*|tape waver)\)", re.I)
+
+
+def tag_title(tag, names):
+    """The ID3 title tag as the title (sources.json "titles": "tag")."""
+    t = parse_name(tag, names, camel=False)["title"]
+    t = TAPE_NOTE.sub("", t).strip()
+    m = re.match(r"\((Pilot|Audition)\)\s*(.+)$", t, re.I)
+    if m:
+        t = f"{m.group(2)} ({m.group(1).lower()})"
+    return t
+
+
 def has_glued_words(title):
     """'ADrugstore', 'MildMannered': words run together. Allows McKay, LeFevre."""
     for w in re.findall(r"[A-Za-z']+", title):
@@ -385,6 +402,8 @@ def build_show(show, metas, overrides):
 
             info = parse_name(fname, names)
             title, source, other = best_title(info, f.get("title"), names)
+            if show.get("titles") == "tag" and f.get("title") and tag_title(f["title"], names):
+                title, source, other = tag_title(f["title"], names), "tag", None
             if f.get("title"):
                 # Fill gaps in the filename from the tag (date, number, notes).
                 tag_info = parse_name(f["title"], names, camel=False)

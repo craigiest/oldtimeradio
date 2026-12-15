@@ -783,9 +783,6 @@
     "title": "Athletics at White Sox (partial)",
     "reviewed": true
   },
-  "cbotrarchive/1974 10-12 Athletics at Dodgers World Series Game 1 TV Audio.mp3": {
-    "title": "Athletics at Dodgers World Series Game 1 (TV audio)"
-  },
   "cbotrarchive/1935 to 1970 Bob Elson Remembered.mp3": {
     "title": "Bob Elson Remembered, 1935–1970",
     "date": "1970"
@@ -882,5 +879,322 @@
   "cbotrarchive/1972 08-15 Pirates at Dodgers (Partial).mp3": {
     "exclude": true,
     "note": "About 2 minutes long."
+  },
+  "otr_fredallen/Fred_Allen_-_360115_1st_half.MP3": {
+    "title": "First Half (partial)"
+  },
+  "otr_fredallen/Fred_Allen_-_360122_Amateur_Show_-_One_Long_Pan.mp3": {
+    "title": "Amateur Show: One Long Pan"
+  },
+  "otr_fredallen/Fred_Allen_-_370317_St_Patricks_Day_Show.mp3": {
+    "title": "St. Patrick's Day Show"
+  },
+  "otr_fredallen/FREDALLEN_371222_SANTACLAU.MP3": {
+    "exclude": true,
+    "note": "Second copy of 1937-12-22, shorter."
+  },
+  "otr_fredallen/Fred_Allen_-_391025.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_40XXXX_Fred_Interviews_Superman_Writer_Jerry_Sie.mp3": {
+    "title": "Fred Interviews Superman Writer Jerry Siegel"
+  },
+  "otr_fredallen/Fred_Allen_-_400612_Jack_Boyle_-_Hillbilly_Court.mp3": {
+    "title": "Jack Boyle: Hillbilly Court"
+  },
+  "otr_fredallen/Fred_Allen_-_410305.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/410319.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/410326.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/410402.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/410423.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_411210_-_Louella_Parsons_-_War_News.mp3": {
+    "title": "Louella Parsons: War News"
+  },
+  "otr_fredallen/Fred_Allen_-_420510.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_420524_Vaudville.mp3": {
+    "title": "Vaudeville"
+  },
+  "otr_fredallen/Fred_Allen_-_420628_-_Judy_Canova_-_Last_Show_of_Season.mp3": {
+    "title": "Judy Canova: Last Show of Season"
+  },
+  "otr_fredallen/Fred_Allen_-_421004.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_421011_-_Roland_Young_-_Shrimp_Cocktail.mp3": {
+    "title": "Roland Young: Shrimp Cocktail"
+  },
+  "otr_fredallen/Fred_Allen_-_421025_-_Roy_Rogers_-_Courting_of_Jenny_Sugs.mp3": {
+    "title": "Roy Rogers: Courting of Jenny Sugs"
+  },
+  "otr_fredallen/Fred_Allen_-_421101_-_Robert_Benchley_-_Trouble_Hearing_Show.mp3": {
+    "title": "Robert Benchley: Trouble Hearing Show"
+  },
+  "otr_fredallen/Fred_Allen_-_421115_Bbc_Take_it_or_Leave_It_Gracie_Fields.mp3": {
+    "title": "BBC Take It or Leave It Gracie Fields"
+  },
+  "otr_fredallen/Fred_Allen_-_421129_-_Adolph_Menjou_-_New_Suit.mp3": {
+    "title": "Adolph Menjou: New Suit"
+  },
+  "otr_fredallen/Fred_Allen_-_421206_-_George_Jessel_-_First_Allens_Alley.mp3": {
+    "title": "George Jessel: First Allen's Alley"
+  },
+  "otr_fredallen/Fred_Allen_-_421220_Risa_Stevens-Santa_Claus_Sits_Down.mp3": {
+    "title": "Rise Stevens: Santa Claus Sits Down"
+  },
+  "otr_fredallen/430103.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/430404.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_430523_George_Jessel_-_Freds_Biography.mp3": {
+    "title": "George Jessel: Fred's Biography"
+  },
+  "otr_fredallen/Fred_Allen_-_431212_Lauritz_Melchior-Getting_a_radio_job.mp3": {
+    "title": "Lauritz Melchior: Getting a Radio Job"
+  },
+  "otr_fredallen/440102.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_440109_-_Ed_Gardner_-_Hit_by_a_Beer_Barrel.mp3": {
+    "title": "Ed Gardner: Hit by a Beer Barrel"
+  },
+  "otr_fredallen/Fred_Allen_-_440319_-_Ted_Lewis_-_The_Life_of_Ted_Lewis.mp3": {
+    "title": "Ted Lewis: The Life of Ted Lewis"
+  },
+  "otr_fredallen/440326.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_440402_jack_Haley_radio_vs_TV.mp3": {
+    "title": "Jack Haley radio vs TV"
+  },
+  "otr_fredallen/Fred_Allen_-_440409_-_Reginald_Gardiner_-_Fetlock_Bones.mp3": {
+    "title": "Reginald Gardiner: Fetlock Bones"
+  },
+  "otr_fredallen/Fred_Allen_-_440611_-_Deems_Taylor_-_South_Dakota.mp3": {
+    "title": "Deems Taylor: South Dakota"
+  },
+  "otr_fredallen/4510XX_How_is_the_Housing_Shortage_Effecting_You.mp3": {
+    "title": "How is the Housing Shortage Affecting You"
+  },
+  "otr_fredallen/Fred_Allen_-_451021_-_Frank_Sinatra_-_Charlie_McCarthy_sues.mp3": {
+    "title": "Frank Sinatra: Charlie McCarthy Sues"
+  },
+  "otr_fredallen/451028_Charlie_Mccarthy_Sues_Fred_for_slander.mp3": {
+    "title": "Charlie McCarthy Sues Fred for Slander"
+  },
+  "otr_fredallen/Fred_Allen_-_451108_Boris_Karloff_-_Renting_A_Room.mp3": {
+    "title": "Boris Karloff: Renting a Room"
+  },
+  "otr_fredallen/451111_Mob_Buster_-_ALT.mp3": {
+    "exclude": true,
+    "note": "Alternate copy; the item has another 1945-11-11 program."
+  },
+  "otr_fredallen/Fred_Allen_-_451111_-_Monte_Wooley_-_Charlie_the_Chicken.mp3": {
+    "title": "Monty Woolley: Charlie the Chicken"
+  },
+  "otr_fredallen/Fred_Allen_-_451125_-_Leo_Durocher_-_Brooklyn_Pinafore.mp3": {
+    "title": "Leo Durocher: Brooklyn Pinafore"
+  },
+  "otr_fredallen/Fred_Allen_-_460106_Take_it_or_Leave_It.mp3": {
+    "title": "Take It or Leave It"
+  },
+  "otr_fredallen/460120_A_Movie_on_Fred_Allens_Life_-_ALT.mp3": {
+    "exclude": true,
+    "note": "Alternate copy of 1946-01-20."
+  },
+  "otr_fredallen/Fred_Allen_-_460120_-_George_Jessel_-_Movie_of_Freds_Life.mp3": {
+    "title": "George Jessel: Movie of Fred's Life"
+  },
+  "otr_fredallen/Fred_Allen_-_460203_-_Bea_Lilly_-_Picadilly.mp3": {
+    "title": "Bea Lillie: Piccadilly"
+  },
+  "otr_fredallen/Fred_Allen_-_460210_-_with_Orson_Welles.mp3": {
+    "title": "With Orson Welles"
+  },
+  "otr_fredallen/Fred_Allen_-_460224_-_Arthur_Treacher_-_Hillbilly_Sketch.mp3": {
+    "title": "Arthur Treacher: Hillbilly Sketch"
+  },
+  "otr_fredallen/Fred_Allen_-_460414_-_Leo_Durocher_-_Brooklyn_Pinafore_II.mp3": {
+    "title": "Leo Durocher: Brooklyn Pinafore II"
+  },
+  "otr_fredallen/Fred_Allen_-_460421.mp3": {
+    "title": "Untitled program"
+  },
+  "otr_fredallen/Fred_Allen_-_460526_-_King_for_a_Day_guest_Jack_Benny.mp3": {
+    "title": "King for a Day, with Jack Benny"
+  },
+  "otr_fredallen/Fred_Allen_-_460526_King_for_a_Day.mp3": {
+    "exclude": true,
+    "note": "Second copy of 1946-05-26."
+  },
+  "otr_fredallen/Fred_Allen_-_470314_With_Rogers_and_Hammerstein.mp3": {
+    "title": "With Rodgers and Hammerstein"
+  },
+  "otr_fredallen/Fred_Allen_-_470323_-_Rodgers__Hammerstein_-_Picadilly_II.mp3": {
+    "exclude": true,
+    "note": "Second copy of 1947-03-23 (tags agree)."
+  },
+  "otr_fredallen/Fred_Allen_-_470511_-_Bing_Crosby_-_poor.mp3": {
+    "title": "Bing Crosby (poor sound)"
+  },
+  "otr_fredallen/470615_With_Ozzie_and_Harriet.mp3": {
+    "exclude": true,
+    "note": "Second copy of 1947-06-15."
+  },
+  "otr_fredallen/Fred_Allen_-_470615_-_Ozzie__Harriet_-_Fred_the_Boarder.mp3": {
+    "title": "Ozzie and Harriet: Fred the Boarder"
+  },
+  "otr_fredallen/471214_New_Years_Eve_Plans.mp3": {
+    "title": "New Year's Eve Plans"
+  },
+  "otr_fredallen/Fred_Allen_-_471228_-_Monty_Wooley_-_Returning_a_Clock.mp3": {
+    "title": "Monty Woolley: Returning a Clock"
+  },
+  "otr_fredallen/Fred_Allen_-_48XXXX_Most_Important_Advance_in_Sci.mp3": {
+    "title": "Most Important Advance in Science"
+  },
+  "otr_fredallen/Fred_Allen_-_48XXXX_Xmas_Fragment_-15_Min.mp3": {
+    "title": "Christmas (partial)"
+  },
+  "otr_fredallen/Fred_Allen_-_480104_-_James_Mason_-_1st_Show_for_Ford.mp3": {
+    "title": "James Mason: 1st Show for Ford"
+  },
+  "otr_fredallen/Fred_Allen_-_480104_What_is_the_Worst_Storm_You_Remember.mp3": {
+    "exclude": true,
+    "note": "Probably the same 1948-01-04 program as the James Mason copy (unverified)."
+  },
+  "otr_fredallen/Fred_Allen_-_480328_-_James__Pamela_Mason_-_Morning_Show.mp3": {
+    "title": "James and Pamela Mason: Morning Show"
+  },
+  "otr_fredallen/480418_Author_Meets_His_Match.mp3": {
+    "exclude": true,
+    "note": "Probably the same 1948-04-18 program as the James Farley copy (unverified)."
+  },
+  "otr_fredallen/Fred_Allen_-_480418_-_James_Farley_-_Literary_Panel.mp3": {
+    "title": "James Farley: Literary Panel"
+  },
+  "otr_fredallen/Fred_Allen_-_480502_Jp_Morgan_Court_of_Human_Relati.mp3": {
+    "title": "J.P. Morgan, Court of Human Relations"
+  },
+  "otr_fredallen/Fred_Allen_-_480509_-_Don_McNeill_-_Break_the_Contestant.mp3": {
+    "title": "Don McNeill: Break the Contestant"
+  },
+  "otr_fredallen/Fred_Allen_-_480523_Fred_Wants_to_do_Bings_Life_St.mp3": {
+    "title": "Fred Wants to Do Bing's Life Story"
+  },
+  "otr_fredallen/Fred_Allen_-_480627_Jack_Benny_-_Stop_the_Music.mp3": {
+    "title": "Jack Benny: Stop the Music"
+  },
+  "otr_fredallen/Fred_Allen_481024_Dale_Carnegie_-_Breakfast_Worries.mp3": {
+    "title": "Dale Carnegie: Breakfast Worries"
+  },
+  "otr_fredallen/Fred_Allen_-_481111_Samshovel_With_Arthur_Treacher.mp3": {
+    "title": "Sam Shovel with Arthur Treacher"
+  },
+  "otr_fredallen/Fred_Allen_-_481205_Tv_Commercials.mp3": {
+    "title": "TV Commercials"
+  },
+  "otr_fredallen/Fred_Allen_-_490109_-_H_Allen_Smith_-_Literary_Panel.mp3": {
+    "title": "H. Allen Smith: Literary Panel"
+  },
+  "otr_fredallen/Fred_Allen_490206_Bert_Lahr_-_Planning_a_TV_show.mp3": {
+    "title": "Bert Lahr: Planning a TV Show"
+  },
+  "otr_fredallen/Fred_Allen_-_490320_-_Victor_Moore_-_Mister_Mob_Buster.mp3": {
+    "title": "Victor Moore: Mister Mob Buster"
+  },
+  "otr_fredallen/Fred_Allen_490424_Basil_Rathbone_-_One_Long_Pan.mp3": {
+    "title": "Basil Rathbone: One Long Pan"
+  },
+  "otr_fredallen/Fred_Allen_490522_Col_Stoopnagle_-_Babysitting.mp3": {
+    "title": "Col. Stoopnagle: Babysitting"
+  },
+  "otr_fredallen/Fred_Allen_-_490626_-_Fred_Allens_Final_Show.mp3": {
+    "title": "Fred Allen's Final Show"
+  },
+  "otr_fredallen/Fred_Allen_-_490626_Final_Show.mp3": {
+    "exclude": true,
+    "note": "Second copy of the final show."
+  },
+  "otr_fredallen/Fred_Allen_490626_Last_Show_Jack_Benny_Henry_Morgan.mp3": {
+    "exclude": true,
+    "note": "Third copy of the final show."
+  },
+  "otr_fredallen/50xxxx_Peggy_Lee__Fred_Allen.mp3": {
+    "title": "Peggy Lee"
+  },
+  "otr_fredallen/Fred_Allen_-_480000_The_Belmont_Is_On_The_Air_1St_Show_-_Don.mp3": {
+    "exclude": true,
+    "note": "Five-minute fragment."
+  },
+  "otr_fredallen/Fred_Allen_-_321225_Mammoth_Department_Store.mp3": {
+    "reviewed": true
+  },
+  "otr_fredallen/360930_With_Stoopnagle_and_Bud.mp3": {
+    "reviewed": true
+  },
+  "TheLifeOfRiley/Lor1946-11-23132afrsRe-broadcastRileyFootballHeroForTheNightClubTeam.mp3": {
+    "title": "Riley, Football Hero for the Night Club Team"
+  },
+  "TheLifeOfRiley/Lor1947-04-12152RealLifeSoapOperamarriageCanBeBeautiful.mp3": {
+    "title": "Real Life Soap Opera: \"Marriage Can Be Beautiful\""
+  },
+  "TheLifeOfRiley/Lor1947-06-28163RileyGillisSpendAweekAtTheLake.mp3": {
+    "title": "Riley & Gillis Spend a Week at the Lake"
+  },
+  "TheLifeOfRiley/Lor1950-03-10270afrtsRe-broadcastLeakingRooftapeWaver.mp3": {
+    "title": "Leaking Roof"
+  },
+  "TheLifeOfRiley/Lux1950-05-08702TheLifeOfRileyluxTheater.mp3": {
+    "title": "The Life of Riley (Lux Radio Theatre)",
+    "number": null
+  },
+  "TheLifeOfRiley/Lor1951-04-13313RileyisInARutakaCivilServExam-rileyContemp.JobChange.mp3": {
+    "title": "Riley Is in a Rut"
+  },
+  "TheLifeOfRiley/Lor1947AreWeEverGoingToGetANewCar.mp3": {
+    "title": "Are We Ever Going to Get a New Car",
+    "date": "1947"
+  },
+  "TheLifeOfRiley/LorLouellasFarewellParty.mp3": {
+    "reviewed": true,
+    "note": "No date in the item."
+  },
+  "FatherKnowsBest45Episodes/Fkb1950s02Episodes.mp3": {
+    "title": "Two Episodes (dates unknown)",
+    "note": "One file, 66 minutes, two programs from the 1950s."
+  },
+  "MyFavoriteHusband/My_Favorite_Husband_48_07_05_xxxx_The_Cugats_Tenth_Wedding_Aud_Anniversary.mp3": {
+    "title": "The Cugats' Tenth Wedding Anniversary (audition)",
+    "date": "1948-07-05"
+  },
+  "the-burns-and-allen-show-1934-09-26-2-leaving-for-america/The Burns and Allen Show 19xx-xx-xx (xx) Gracies Brother - Short Routine.mp3": {
+    "title": "Gracie's Brother (short routine)",
+    "note": "No date in the item."
+  },
+  "the-burns-and-allen-show-1934-09-26-2-leaving-for-america/The Burns and Allen Show 1947-05-08 (36) YMCA.mp3": {
+    "reviewed": true
+  },
+  "OTRR_Harris_Faye_Singles/PhilHarris50-04-02138TheLastDayInPalmSpringsakaFrankiesFlyingSaucers.mp3": {
+    "title": "The Last Day in Palm Springs"
+  },
+  "l-a-1953-11-20-xx-thanksgiving-in-pine-ridge/L&A 1944-09-07 (684) Inflation Play (Repeat).mp3": {
+    "title": "Inflation Play (repeat)"
+  },
+  "otr_fredallen/Fred_Allen_-_470323_Suing_Fred_Over_Copyrights.mp3": {
+    "reviewed": true
   }
 }

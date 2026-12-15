@@ -286,6 +286,76 @@
       "episodeCount": 183
     },
     {
+      "id": "lum-abner",
+      "name": "Lum and Abner",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "l-a-1953-11-20-xx-thanksgiving-in-pine-ridge"
+      ],
+      "episodeCount": 1646
+    },
+    {
+      "id": "burns-allen",
+      "name": "Burns and Allen",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "the-burns-and-allen-show-1934-09-26-2-leaving-for-america"
+      ],
+      "episodeCount": 272
+    },
+    {
+      "id": "harris-faye",
+      "name": "Phil Harris and Alice Faye",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Harris_Faye_Singles"
+      ],
+      "episodeCount": 241
+    },
+    {
+      "id": "fred-allen",
+      "name": "Fred Allen",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "otr_fredallen"
+      ],
+      "episodeCount": 115
+    },
+    {
+      "id": "life-of-riley",
+      "name": "The Life of Riley",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "TheLifeOfRiley"
+      ],
+      "episodeCount": 132
+    },
+    {
+      "id": "father-knows-best",
+      "name": "Father Knows Best",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "FatherKnowsBest45Episodes"
+      ],
+      "episodeCount": 111
+    },
+    {
+      "id": "my-favorite-husband",
+      "name": "My Favorite Husband",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "MyFavoriteHusband"
+      ],
+      "episodeCount": 110
+    },
+    {
       "id": "dimension-x",
       "name": "Dimension X",
       "genre": "Science fiction",
@@ -334,7 +404,7 @@
         "cbotrarchive",
         "vintagebaseballradio"
       ],
-      "episodeCount": 905
+      "episodeCount": 906
     }
   ]
 }

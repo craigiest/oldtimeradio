@@ -24,7 +24,6 @@ baseball,duplicate dropped; kept cbotrarchive/1969 07-14 Mets at Cubs (Alt).mp3,
 baseball,duplicate dropped; kept cbotrarchive/1970 04-22 Padres at Mets.mp3,Padres at Mets (Partial),1970-04-22,,cbotrarchive,1970 04-22 Padres at Mets (Partial).mp3
 baseball,duplicate dropped; kept cbotrarchive/1971 10-06 Giants at Pirates NLCS Game 4 ALT.mp3,Giants at Pirates NLCS Game 4,1971-10-06,,cbotrarchive,1971 10-06 Giants at Pirates NLCS Game 4.mp3
 baseball,duplicate dropped; kept cbotrarchive/1973 07-24 All Star Game.mp3,All Star Game,1973-07-24,,cbotrarchive,1973 07-24 All Star Game copy.mp3
-baseball,duplicate dropped; kept cbotrarchive/1974 10-12 Athletics at Dodgers World Series Game 1.mp3,Athletics at Dodgers World Series Game 1 (TV audio),1974-10-12,,cbotrarchive,1974 10-12 Athletics at Dodgers World Series Game 1 TV Audio.mp3
 boston-blackie,no air date,Who Killed John Davis,,,OTRR_Boston_Blackie_Singles,BostonBlackieXx-xx-xxxxxWhoKilledJohnDavis.mp3
 boston-blackie,words split by guesswork,The Jonathan Diamondaka-the Rockwell Diamond,1944-06-23,1,OTRR_Boston_Blackie_Singles,BostonBlackie44-06-23001TheJonathanDiamondaka-theRockwellDiamond.mp3
 boston-blackie,words split by guesswork,The Manletter Bank Caseaka-fifty Hunter Street,1944-06-30,2,OTRR_Boston_Blackie_Singles,BostonBlackie44-06-30002TheManletterBankCaseaka-fiftyHunterStreet.mp3
@@ -158,6 +157,53 @@ fibber-mcgee,title has a recording note,Fibber Builds a Hi Fi Set (Monitor - Com
 fibber-mcgee,title has a recording note,Letter Writing (Monitor - Complete),1958-12-21,1484,fibber-mc-gee-and-molly,FMM 1958-12-21 (1484) Letter Writing (Monitor - Complete).mp3
 fibber-mcgee,title has a recording note,Poet McGee (Monitor - Complete),1958-12-27,1485,fibber-mc-gee-and-molly,FMM 1958-12-27 (1485) Poet McGee (Monitor - Complete).mp3
 fibber-mcgee,title has a recording note,An Autumn Drive (Monitor - Complete),1959-02-07,1497,fibber-mc-gee-and-molly,FMM 1959-02-07 (1497) An Autumn Drive (Monitor - Complete).mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,12-3A_1-20-46_Fred_Allan.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,12-3B_1-20-46_Fred_Allan.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,1949_-_Fred_Allen_on_American_Comedy.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,3XXXXX_Frank_Sinatra_and_His_Band.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,560529_A_Portrait_of_.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,640318_Salute_to_.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Allens_Alley_Etc.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,B66.MP3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_1_of_6_The_Vaudeville_Days.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_2_of_6_Reunited_After_7_Years_of_Fueding.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_3_of_6_Bennys_Boulevard.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_4_of_6_King_for_a_Day.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_5_of_6_Mammoth_Department_Store.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny-Allen_Feud_6_of_6_The_Wright_Brothers_True_Story.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Benny_Allen_Feud_-_Various_clips_-_60_min.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Bergen__McCarthy_1945-09-03_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Bergen__McCarthy_1945-10-21_Fred_Allen.MP3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Bergen__McCarthy_1947-11-02_with_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Bing_Crosby_1947-06-06_Fred_Allen_and_Connie_Boswell.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Bing_Crosby_1950-05-17_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Biography_In_Sound_560529_A_Portrait_of_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Command_Performance_460421_218_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Command_Performance_460603_Fred_Allen_Jack_Benny.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Fred_Allen_-_661113_Chase_And_Sanborn_Anniv._Trib.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Fred_Allen_-_661113_Chase_And_Sanborn_Anniv.__T1.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Fred_Allen_-_AFRS_-_1942.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Fred_Allen_-_Tribute_To_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Information_Please_401115_Guest_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,JB441001_520_Jack_Looks_For_A_Replacement_Singer.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1937-03-14_Jack_Benny_Vs_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1938-03-27_guests_Fred_Allen__Kate_Smith.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1942-12-27_New_Years_Eve_Skit.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1944-10-29_Allens_Alley.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1945-01-14_Mrs_Nussbaums_Restaurant.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1945-02-04_From_St_Albans_Hospital_NY_-_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1946-01-27_Fred_Allen_announces_contest_winners.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1946-05-19_Fred_Allen_Asks_Jack_To_Guest_Star.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1947-05-25_From_NY_with_Fred_Allen__Jack_Paar.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1950-01-15_How_Jack_and_Fred_Allen_met.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Jack_Benny_1953-04-26_From_San_Francisco_with_Fred_Allen.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Living_1949_490130_The_State_Of_American_Humor.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Love_thy_neighbor.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Philco_Hall_of_Fame_1943-04-05_Fred_Allen_Tribute.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Philco_Radio_Hall_Of_Fame_4312xx_Fred_Allens_Return_To_Radio.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Screen_Directors_Playhouse_1950-02-17_Its_in_the_Bag.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,Skits_From_Allen_And_Benny_Shows.mp3
+fred-allen,excluded: not an episode (pattern in sources.json),,,,otr_fredallen,a290_guestMontyWholley.mp3
 gildersleeve,duplicate dropped; kept Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 42-11-29 (058) Attend the Theatre - Date with a Star.mp3,Attend the Theatre (better sound - no commls),1942-11-29,58,Otrr_The_Great_Gildersleeve_Singles,The Great Gildersleeve 42-11-29 (058) Attend the Theatre  (better sound - no commls).mp3
 gildersleeve,duplicate dropped; kept Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 44-05-21 (127) City Employees Picnic (complete open).mp3,City Employees Picnic (better sound),1944-05-21,127,Otrr_The_Great_Gildersleeve_Singles,The Great Gildersleeve 44-05-21 (127) City Employees Picnic (better sound).mp3
 gildersleeve,duplicate dropped; kept Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 44-11-19 (144) Reception for Miss Del Rey.mp3,Reception for Miss Del Rey,1944-11-19,144,Otrr_The_Great_Gildersleeve_Singles,The Great Gildersleeve 44-11-19 (144) Reception for Miss Del Rey (AFRS #65).mp3
@@ -194,6 +240,18 @@ gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_58-06-01_321_Qua
 gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_58-11-02_343_Old_Mans_Gold.MP3,Old Man's Gold,1958-11-02,343,OTRR_Gunsmoke_Singles,Gunsmoke 58-11-02 (343) Old Man's Gold.mp3
 gunsmoke,duplicate dropped; kept OTRR_Gunsmoke_Singles/Gunsmoke_60-05-22_424_Marryin_Bertha.MP3,Marryin' Bertha,1960-05-22,424,OTRR_Gunsmoke_Singles,Gunsmoke 60-05-22 (424) Marryin' Bertha.MP3
 gunsmoke,excluded: not an episode (pattern in sources.json),,,,OTRR_Gunsmoke_Singles,Howard McNear Biography.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-04-19246WillieAndTheFortuneHunterAkaChloeGoldDigger.mp3,"Willie and the Fortune Hunter aka Chloe, Gold Digger",1953-04-19,246,OTRR_Harris_Faye_Singles,PhilHarris53-04-19246WillieAndTheFortuneHunterAkaChloeGoldDiggerafrts.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-09-25257TheCourtshipOfElliottLewiswithWarmup.mp3,The Courtship of Elliott Lewis,1953-09-25,257,OTRR_Harris_Faye_Singles,PhilHarris53-09-25257TheCourtshipOfElliottLewis.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-10-09259LittleAlicesFirstDateplusWarmup.mp3,Little Alice's First Date,1953-10-09,259,OTRR_Harris_Faye_Singles,PhilHarris53-10-09259LittleAlicesFirstDate.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-10-23261HowToRepairALivingRoomwithWarmup.mp3,How to Repair a Living Room,1953-10-23,261,OTRR_Harris_Faye_Singles,PhilHarris53-10-23261HowToRepairALivingRoom.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-11-13264ATripToTheMoonplusWarmup.mp3,A Trip to the Moon,1953-11-13,264,OTRR_Harris_Faye_Singles,PhilHarris53-11-13264ATripToTheMoon.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-11-20265TheBirthdayGiftplusPostShow.mp3,The Birthday Gift,1953-11-20,265,OTRR_Harris_Faye_Singles,PhilHarris53-11-20265TheBirthdayGift.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-11-27266TheTrafficProblemInLosAngelesplusWarmup.mp3,The Traffic Problem in Los Angeles,1953-11-27,266,OTRR_Harris_Faye_Singles,PhilHarris53-11-27266TheTrafficProblemInLosAngeles.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-12-04267ANightWithPhilHarrisplusWarmup.mp3,A Night with Phil Harris,1953-12-04,267,OTRR_Harris_Faye_Singles,PhilHarris53-12-04267ANightWithPhilHarris.mp3
+harris-faye,duplicate dropped; kept OTRR_Harris_Faye_Singles/PhilHarris53-12-18269TheChaperoneswithWarmup.mp3,The Chaperones,1953-12-18,269,OTRR_Harris_Faye_Singles,PhilHarris53-12-18269TheChaperones.mp3
+harris-faye,excluded: not an episode (pattern in sources.json),,,,OTRR_Harris_Faye_Singles,01 Alice Faye Audio Bio.mp3
+harris-faye,excluded: not an episode (pattern in sources.json),,,,OTRR_Harris_Faye_Singles,02 Phil Harris Audio Bio.mp3
+harris-faye,excluded: not an episode (pattern in sources.json),,,,OTRR_Harris_Faye_Singles,03 Phil Harris - Alice Faye audio synopsis.mp3
 have-gun,excluded: not an episode (pattern in sources.json),,,,OTRR_Have_Gun_Singles,00 OTRR Introduction.mp3
 have-gun,excluded: not an episode (pattern in sources.json),,,,OTRR_Have_Gun_Singles,01 Have Gun—Will Travel Synopsis.mp3
 have-gun,excluded: not an episode (pattern in sources.json),,,,OTRR_Have_Gun_Singles,02 John Dehner Biography.mp3
@@ -461,6 +519,7 @@ lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRange
 lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 02 Star Biography - Brace Beemer.mp3
 lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 03 Star Biography - Earle Graser.mp3
 lone-ranger,excluded: not an episode (pattern in sources.json),,,,OTRR_LoneRanger_Singles,The Lone Ranger 04 Star Biography - George Seaton.mp3
+lum-abner,duplicate dropped; kept l-a-1953-11-20-xx-thanksgiving-in-pine-ridge/L&A 1945-01-22 (751) Lum Sang at Bazaar Saturday.mp3,Lum Sang at Bazaar Saturday,1945-01-22,761,l-a-1953-11-20-xx-thanksgiving-in-pine-ridge,L&A 1945-01-22 (761) Lum Sang at Bazaar Saturday.mp3
 lux,duplicate dropped; kept OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-09-09536TheBarrettsOfWimpoleStreet.mp3,The Barretts of Wimpole Street,1946-09-09,536,OTRR_Lux_Radio_Theater_Singles,LuxRadioTheatre46-09-09536TheBarrettsOfWimpoleStreetafrs.mp3
 lux,duplicate dropped; kept OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-09-30539ConeyIsland.mp3,Coney Island,1946-09-30,539,OTRR_Lux_Radio_Theater_Singles,LuxRadioTheatre46-09-30539ConeyIslandafrs.mp3
 lux,duplicate dropped; kept OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-10-07540Dragonwyck.mp3,Dragonwyck,1946-10-07,540,OTRR_Lux_Radio_Theater_Singles,LuxRadioTheatre46-10-07540Dragonwyckafrs.mp3

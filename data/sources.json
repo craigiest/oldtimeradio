@@ -231,6 +231,73 @@
       "identifiers": ["Our_Miss_Brooks_190_Episodes"]
     },
     {
+      "id": "lum-abner",
+      "name": "Lum and Abner",
+      "genre": "Comedy",
+      "names": ["Lum and Abner", "L&A", "L & A"],
+      "sort": "date",
+      "identifiers": ["l-a-1953-11-20-xx-thanksgiving-in-pine-ridge"]
+    },
+    {
+      "id": "burns-allen",
+      "name": "Burns and Allen",
+      "genre": "Comedy",
+      "names": ["The Burns and Allen Show", "Burns and Allen"],
+      "sort": "date",
+      "identifiers": ["the-burns-and-allen-show-1934-09-26-2-leaving-for-america"]
+    },
+    {
+      "id": "harris-faye",
+      "name": "Phil Harris and Alice Faye",
+      "genre": "Comedy",
+      "names": ["The Phil Harris-Alice Faye Show", "Phil Harris - Alice Faye", "Phil Harris", "PhilHarris"],
+      "sort": "date",
+      "exclude": ["Audio Bio", "audio synopsis"],
+      "identifiers": ["OTRR_Harris_Faye_Singles"]
+    },
+    {
+      "id": "fred-allen",
+      "name": "Fred Allen",
+      "genre": "Comedy",
+      "names": ["The Fred Allen Show", "Fred Allen", "FREDALLEN"],
+      "sort": "date",
+      "identifiers": ["otr_fredallen"],
+      "exclude": [
+        "12-3a_", "12-3b_", "1949_-_fred_allen_on", "b66.mp3", "benny-allen_feud",
+        "benny_allen_feud", "bergen__mccarthy", "bing_crosby_19", "biography_in_sound",
+        "command_performance", "information_please", "jb441001", "jack_benny_19", "living_1949",
+        "love_thy_neighbor", "philco", "screen_directors", "skits_from", "a290_",
+        "tribute_to_fred", "661113", "afrs_-_1942", "allens_alley_etc", "560529_a_portrait",
+        "640318_salute", "3xxxxx_frank_sinatra"
+      ]
+    },
+    {
+      "id": "life-of-riley",
+      "name": "The Life of Riley",
+      "genre": "Comedy",
+      "names": ["The Life of Riley", "LOR", "Lor"],
+      "sort": "date",
+      "identifiers": ["TheLifeOfRiley"],
+      "titles": "tag"
+    },
+    {
+      "id": "father-knows-best",
+      "name": "Father Knows Best",
+      "genre": "Comedy",
+      "names": ["Father Knows Best", "FKB", "Fkb"],
+      "sort": "date",
+      "identifiers": ["FatherKnowsBest45Episodes"],
+      "titles": "tag"
+    },
+    {
+      "id": "my-favorite-husband",
+      "name": "My Favorite Husband",
+      "genre": "Comedy",
+      "names": ["My Favorite Husband", "MFH"],
+      "sort": "date",
+      "identifiers": ["MyFavoriteHusband"]
+    },
+    {
       "id": "dimension-x",
       "name": "Dimension X",
       "genre": "Science fiction",
