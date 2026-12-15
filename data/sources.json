@@ -223,6 +223,14 @@
       "identifiers": ["Otrr_The_Great_Gildersleeve_Singles"]
     },
     {
+      "id": "our-miss-brooks",
+      "name": "Our Miss Brooks",
+      "genre": "Comedy",
+      "names": ["Our Miss Brooks", "OMB"],
+      "sort": "date",
+      "identifiers": ["Our_Miss_Brooks_190_Episodes"]
+    },
+    {
       "id": "dimension-x",
       "name": "Dimension X",
       "genre": "Science fiction",
