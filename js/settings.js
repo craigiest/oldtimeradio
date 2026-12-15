@@ -593,7 +593,7 @@ export function createSettings(opts) {
   // Turning the radio to its front locks it again.
   const FLICK_PX = 18;
   const guard = { open: false, on: false };
-  const lockables = () => document.querySelectorAll('#back-scroll > .label-card:not(.title-card)');
+  const lockables = () => document.querySelectorAll('#back-scroll > .label-card');
 
   const art = createGuardArt($('guard-art'));
 
