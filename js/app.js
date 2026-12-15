@@ -44,7 +44,7 @@ const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
 
 // ------------------------------------------------------------------ player
 
-const AUTOPLAY_CHOICES = [0, 1, 3, 5]; // Keep playing (Settings)
+const AUTOPLAY_CHOICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // Keep playing (Settings)
 
 let lastStatus = 'idle';
 const player = createPlayer({
@@ -845,7 +845,7 @@ const updater = createUpdater();
  * radio, most recently used first, the next `savePerShow` episodes not yet
  * started, plus the episode in progress (which does not count). 0 saves none.
  */
-const SAVE_CHOICES = [0, 1, 2, 3];
+const SAVE_CHOICES = [0, 1, 2, 3, 4];
 const SAVE_DEFAULT = 1;
 
 async function offlinePlan() {
@@ -1047,7 +1047,7 @@ async function start() {
   app.lastEpisode = await getState('lastEpisode', {});
   app.hideFinished = (await getState('hideFinished', true)) !== false;
   const auto = await getState('autoplay', 0);
-  app.autoplay = auto === 2 ? 3 : AUTOPLAY_CHOICES.includes(auto) ? auto : 0; // 2 was offered in version 51
+  app.autoplay = AUTOPLAY_CHOICES.includes(auto) ? auto : 0;
   autoLeft = app.autoplay;
   app.moving = (await getState('moving', true)) !== false;
   app.savePerShow = await loadSavePerShow();

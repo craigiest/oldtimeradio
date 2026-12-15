@@ -619,3 +619,6 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .times #t-status.warn { animation: none; }
 }
+
+/* Number dials on the back: a short window with its wheel. */
+.setting-dial { width: 180px; margin: 12px 0 6px; }

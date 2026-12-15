@@ -5,6 +5,7 @@
 
 import { readEverything, replaceEverything } from './db.js';
 import { makeBackup, backupFile, backupFileName, checkBackup } from './backup.js';
+import { createDial } from './dial.js';
 
 const REPEAT_TAP_MS = 600;
 
@@ -171,17 +172,43 @@ export function createSettings(opts) {
     }
   }
 
+  // ---- number dials (Keep playing, Saved programs) ----
+  // A choice takes effect once the dial has rested a moment, so stepping
+  // down and back up does not delete a saved program and fetch it again.
+  const DIAL_SETTLE_MS = 900;
+  function numberDial(name, choices, get, set) {
+    const pending = { value: null, timer: 0 };
+    const dial = createDial($(`dial-${name}`), $(`wheel-${name}`), {
+      onChange: (i) => {
+        pending.value = choices[i];
+        clearTimeout(pending.timer);
+        renderAll();
+        pending.timer = setTimeout(() => {
+          const v = pending.value;
+          pending.value = null;
+          Promise.resolve(set(v)).then(prepareExport);
+          renderAll();
+        }, DIAL_SETTLE_MS);
+      },
+    });
+    dial.setItems(choices.map((c) => ({ title: c ? String(c) : 'Off' })), Math.max(0, choices.indexOf(get())));
+    return {
+      /** The chosen number, including one not yet applied. */
+      value: () => (pending.value !== null ? pending.value : get()),
+      /** Show the stored choice (unless the dial was just turned). */
+      sync() {
+        if (pending.value !== null) return;
+        const i = choices.indexOf(get());
+        if (i >= 0 && i !== dial.index) dial.set(i);
+      },
+    };
+  }
+  const autoplayDial = numberDial('autoplay', opts.autoplayChoices, opts.autoplay, opts.setAutoplay);
+  const saveDial = numberDial('save', opts.saveChoices, opts.savePerShow, opts.setSavePerShow);
+
   function renderAutoplay() {
-    const n = opts.autoplay();
-    const box = $('autoplay-keys');
-    box.textContent = '';
-    for (const c of opts.autoplayChoices) {
-      const b = key(c ? String(c) : 'Off', 'autoplay', String(c), { aria: c ? `Play ${c} more by themselves` : 'Stop after each program' });
-      b.classList.add('num');
-      b.classList.toggle('pressed', c === n);
-      b.setAttribute('aria-pressed', String(c === n));
-      box.appendChild(b);
-    }
+    autoplayDial.sync();
+    const n = autoplayDial.value();
     $('autoplay-help').textContent = !n
       ? 'Off: the radio stops when a program ends. Play starts the next one.'
       : `When a program ends, the next one starts by itself, ${n === 1 ? 'once' : `up to ${n} times`}; then the radio stops. ` +
@@ -204,18 +231,10 @@ export function createSettings(opts) {
   }
 
   function renderOffline() {
-    const n = opts.savePerShow();
+    saveDial.sync();
+    const n = saveDial.value();
     const on = n > 0;
     const { count, bytes, busy } = opts.offlineInfo();
-    const box = $('save-keys');
-    box.textContent = '';
-    for (const c of opts.saveChoices) {
-      const b = key(String(c), 'save-count', String(c), { aria: c ? `Save ${c} for each show` : 'Save none' });
-      b.classList.add('num');
-      b.classList.toggle('pressed', c === n);
-      b.setAttribute('aria-pressed', String(c === n));
-      box.appendChild(b);
-    }
     $('save-help').textContent = !on
       ? (count ? 'Nothing new is saved. Programs already saved still play until you delete them.'
         : 'Nothing is saved: programs play only with the internet.')
@@ -438,13 +457,11 @@ export function createSettings(opts) {
       case 'finished-show':
         saved = opts.setHideFinished(action === 'finished-hide');
         break;
-      case 'autoplay': saved = opts.setAutoplay(Number(id)); break;
       case 'moving-on':
       case 'moving-off':
         saved = opts.setMoving(action === 'moving-on');
         break;
       case 'update-now': updateNow(); return;
-      case 'save-count': saved = opts.setSavePerShow(Number(id)); break;
       case 'offline-delete': confirmingDelete = true; break;
       case 'offline-delete-no': confirmingDelete = false; break;
       case 'offline-delete-yes':
@@ -589,7 +606,7 @@ export function createSettings(opts) {
       pendingImport = null;
     },
     /** Saved programs changed. */
-    refreshOffline() { if ($('save-keys')) renderOffline(); },
+    refreshOffline() { if ($('dial-save')) renderOffline(); },
     /** Progress changed elsewhere: make the next export current. */
     refreshExport: prepareExport,
   };
