@@ -56,13 +56,13 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Turning the episode dial into another year moves the year dial to match, without the jump-past rule.
 - **Episode dial:** the selected show's episodes in broadcast order, oldest first. When the show changes, it moves to that show's episode in progress, or else its next unplayed one, and the year dial follows.
 - Each episode item: title (up to two lines), then date as mm/dd/yy ("04/22/50"; "04/50" when the day is unknown; "1950" when only the year is known). VoiceOver reads the date in full.
-  - Played: filled all the way with the same color as the partly played fill, much lighter text (about 2.9:1 contrast: clearly de-emphasized, still legible) and a check mark. Played at 95% of the length or at the end.
+  - Played: filled all the way with the same color as the partly played fill, much lighter text (about 2.9:1 contrast: clearly de-emphasized, still legible) and a check mark. Played when it plays to the end, or is paused in its last 30 seconds; while it plays through those seconds it still shows its progress.
   - Partly played: background filled from the left in proportion to the amount heard, growing as it plays (every 5 seconds).
   - Saved for offline: a downloaded mark.
 - **The scale and keys refer to the episode centered in the episode window.** If it is the episode loaded in the player, they show it live. Otherwise the scale shows its saved place, back 30 and forward 30 are disabled, and Play starts it (the episode playing before stops). The lock screen controls always control the loaded episode.
 - **While a program plays (or loads), the dials cannot be turned.** They show the program playing, and their wheels dim. Pause to choose another. If the dials were moved while paused and play is resumed (from the lock screen, say), they turn back to the program playing.
-- Play/Pause: plays, pauses or resumes the centered episode. Tapping the centered episode title starts it too (not while the dials are locked). After "Finished", Play starts the next episode and the dials follow.
-- Status (Loading…, Paused, Finished, Played) shows between the times. An error shows as one sentence over the scale; Play is then the one button (it tries again).
+- Play/Pause: plays, pauses or resumes the centered episode. Tapping the centered episode title starts it too (not while the dials are locked). When an episode plays to the end, "Finished" shows for two seconds, then the dials move to the next episode (nothing starts). After the last episode of a show they stay on it, showing "Finished".
+- Status (Loading…, Playing, Paused, Finished, Played) shows between the times. Paused in the last 30 seconds shows Finished. A finger or key on a locked dial shows "Pause to change" in red for two seconds. An error shows as one sentence over the scale; Play is then the one button (it tries again).
 - Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
 
 ### 3.2 Tuning scale
@@ -80,6 +80,7 @@ The back is a scrolling stack of paper labels. Every control is a piano key at l
 - **Shows on the radio:** the favorites in dial order. Each has a handle (three lines, 56 px) to drag it up or down; the other shows make room, and the list scrolls when the show is carried near its top or bottom. Arrow keys on the handle do the same for VoiceOver and keyboards. Each also has Reset and Remove (the last show cannot be removed). Changes reach the show dial at once; if the show on the dial is removed, the dial moves to the first show.
   - Reset asks in place, "Mark every Suspense episode as not played?", with Reset and Keep. It erases that show's progress and its last episode; if one of its episodes is loaded, it stops.
 - **More shows:** the rest of the program list, grouped by genre, each with Add (added shows go to the end of the dial). "Every show is on the radio." when there are none.
+- **Finished episodes:** Hide (the default) or Show. Hidden, the episode dial leaves out played episodes, and the year dial years with none left; the episode just finished stays until the dials move on. Shown, they have check marks and fully played years are passed over. If every episode of a show is hidden, the episode window says "Every episode is finished. Settings can show them." Kept in backups.
 - **Move to a new phone:** Export and Import (section 6). The instructions name the file, with today's date ("radio-backup-2026-12-15.json").
 - **Offline:** on/off, storage used, "Delete saved programs" (Phase 4).
 
@@ -87,7 +88,7 @@ The back is a scrolling stack of paper labels. Every control is a piano key at l
 - When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.
 - Resume from the saved position minus 5 seconds.
 - Save position every 5 seconds and on pause, `visibilitychange` and `pagehide`.
-- An episode counts as played at 95% or on `ended`.
+- An episode counts as played on `ended`, or when paused within its last 30 seconds.
 - Use one plain `<audio>` element. Do not route audio through Web Audio (`AudioContext`), which can stop sound when the iPhone locks.
 - Playback must continue with the screen locked. Set Media Session metadata (show, title) and handlers for play, pause, seek back 30, seek forward 30, and seek to a position (so the lock screen progress bar can be dragged). Keep the position state current. Re-register them on `playing` and `visibilitychange`.
 - After a phone call or other interruption, show the Play button in the correct state; never show "playing" when there is no sound.

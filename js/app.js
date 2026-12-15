@@ -19,7 +19,10 @@ const app = {
   byId: new Map(), // show id -> show
   favorites: [], // show objects in dial order
   showIndex: 0,
-  episodes: [], // of the selected show
+  allEpisodes: [], // of the selected show
+  episodes: [], // the ones on the episode dial (finished ones left out when hidden)
+  hideFinished: true,
+  keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
   progress: new Map(), // showId -> Map(episodeKey -> record)
   lastEpisode: {}, // showId -> episodeKey
@@ -36,9 +39,14 @@ const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
 
 // ------------------------------------------------------------------ player
 
+let lastStatus = 'idle';
 const player = createPlayer({
   audio: $('audio'),
-  onState: render,
+  onState: (st) => {
+    if (st.status === 'finished' && lastStatus !== 'finished') scheduleAdvance();
+    lastStatus = st.status;
+    render();
+  },
   onProgress: (rec, important) => {
     showProgress(rec.show).set(rec.key, rec);
     if (currentShow() && rec.show === currentShow().id) {
@@ -54,6 +62,7 @@ const player = createPlayer({
 // ------------------------------------------------------------------ dials
 
 const showDial = createDial($('dial-show'), $('wheel-show'), {
+  onBlocked: () => showBlocked(),
   onChange: (i) => selectShow(i, true),
 });
 
@@ -69,7 +78,8 @@ const yearDial = createDial($('dial-year'), $('wheel-year'), {
     t.textContent = g.title;
     n.appendChild(t);
   },
-  isSkipped: (i) => groupDone(app.groups[i]),
+  isSkipped: (i) => !app.hideFinished && groupDone(app.groups[i]),
+  onBlocked: () => showBlocked(),
   onChange: (i) => {
     const g = app.groups[i];
     epDial.set(resumeIndexIn(g.start, g.end), true);
@@ -107,6 +117,7 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
     render();
   },
   onSelect: () => playPressed(),
+  onBlocked: () => showBlocked(),
 });
 
 function checkMark() {
@@ -142,14 +153,43 @@ function resumeIndexIn(start, end) {
 
 /** Where a show opens: its last episode if unfinished, else the next unplayed one. */
 function resumeIndexForShow(showId) {
-  const eps = app.episodes;
+  const eps = app.allEpisodes;
   const lastKey = app.lastEpisode[showId];
   const last = lastKey ? eps.findIndex((e) => episodeKey(e) === lastKey) : -1;
   if (last >= 0) {
-    if (!isPlayed(eps[last])) return last;
-    for (let i = last + 1; i < eps.length; i++) if (!isPlayed(eps[i])) return i;
+    if (!isPlayed(eps[last])) return indexOnDial(eps[last]);
+    for (let i = last + 1; i < eps.length; i++) if (!isPlayed(eps[i])) return indexOnDial(eps[i]);
   }
-  return resumeIndexIn(0, eps.length - 1);
+  return resumeIndexIn(0, app.episodes.length - 1);
+}
+
+/** Where `ep` is on the episode dial; if it is not there, the next one that is. */
+function indexOnDial(ep) {
+  const k = episodeKey(ep);
+  const i = app.episodes.findIndex((e) => episodeKey(e) === k);
+  if (i >= 0) return i;
+  const all = app.allEpisodes.findIndex((e) => episodeKey(e) === k);
+  for (let j = all + 1; j < app.allEpisodes.length; j++) {
+    const at = app.episodes.indexOf(app.allEpisodes[j]);
+    if (at >= 0) return at;
+  }
+  return Math.max(0, app.episodes.length - 1);
+}
+
+/** The episodes for the dial: all of them, or only unfinished ones (plus the loaded one). */
+function onDial(ep) {
+  return !app.hideFinished || !isPlayed(ep) || episodeKey(ep) === app.keepKey;
+}
+
+/** Fill the year and episode dials again, keeping `centerEp` (or the next one) centered. */
+function rebuildDials(centerEp) {
+  app.episodes = app.allEpisodes.filter(onDial);
+  app.groups = groupEpisodes(app.episodes, currentShow().groupBy);
+  const at = centerEp ? indexOnDial(centerEp) : resumeIndexForShow(currentShow().id);
+  epDial.setItems(app.episodes, at);
+  yearDial.setItems(app.groups, groupIndexOf(at));
+  setDialMessage('dial-ep', app.allEpisodes.length && !app.episodes.length
+    ? 'Every episode is finished. Settings can show them.' : '');
 }
 
 async function selectShow(i, byUser) {
@@ -157,6 +197,9 @@ async function selectShow(i, byUser) {
   const show = currentShow();
   const token = ++app.token;
   if (byUser) setState('lastShow', show.id);
+  app.allEpisodes = [];
+  app.episodes = [];
+  app.groups = [];
   epDial.setItems([]);
   yearDial.setItems([]);
   setDialMessage('dial-ep', 'Loading…');
@@ -166,12 +209,9 @@ async function selectShow(i, byUser) {
     // Keep records the player has in memory (newer than the database).
     const mem = showProgress(show.id);
     for (const [k, r] of prog) if (!mem.has(k) || mem.get(k).t < r.t) mem.set(k, r);
-    app.episodes = eps;
-    app.groups = groupEpisodes(eps, show.groupBy);
+    app.allEpisodes = eps;
     setDialMessage('dial-ep', '');
-    const at = resumeIndexForShow(show.id);
-    epDial.setItems(eps, at);
-    yearDial.setItems(app.groups, groupIndexOf(at));
+    rebuildDials(null);
   } catch (e) {
     if (token !== app.token) return;
     setDialMessage('dial-ep', 'This show will not load. Check the internet.');
@@ -211,6 +251,7 @@ function playPressed() {
 }
 
 function startEpisode(ep, show) {
+  app.keepKey = episodeKey(ep);
   player.play(ep, { id: show.id, name: show.name }, recOf(ep, show.id));
   app.lastEpisode[show.id] = episodeKey(ep);
   setState('lastEpisode', app.lastEpisode);
@@ -232,6 +273,50 @@ function playNext() {
     yearDial.set(groupIndexOf(i + 1));
   }
   startEpisode(next, show);
+}
+
+/**
+ * An episode played to the end: "Finished" shows for two seconds, then the
+ * dials move on to the next episode (nothing starts playing). After the
+ * last episode of a show they stay, showing "Finished".
+ */
+const ADVANCE_AFTER_MS = 2000;
+let advanceTimer = 0;
+
+function scheduleAdvance() {
+  clearTimeout(advanceTimer);
+  const ep = player.episode;
+  advanceTimer = setTimeout(() => {
+    if (player.status !== 'finished' || player.episode !== ep) return;
+    const cur = centeredEpisode();
+    if (!cur || episodeKey(cur) !== episodeKey(ep)) return; // the dials were moved meanwhile
+    const all = app.allEpisodes;
+    const i = all.findIndex((e) => episodeKey(e) === episodeKey(ep));
+    let next = null;
+    for (let j = i + 1; j < all.length && !next; j++) if (!app.hideFinished || !isPlayed(all[j])) next = all[j];
+    if (!next) return; // last episode: stay on it
+    app.keepKey = null;
+    if (app.hideFinished) {
+      rebuildDials(next);
+    } else {
+      const at = indexOnDial(next);
+      epDial.set(at, true);
+      yearDial.set(groupIndexOf(at), true);
+    }
+    render();
+  }, ADVANCE_AFTER_MS);
+}
+
+/** A finger on a locked dial: say why for two seconds, in red. */
+const BLOCKED_MS = 2000;
+let blockedUntil = 0;
+let blockedTimer = 0;
+
+function showBlocked() {
+  blockedUntil = performance.now() + BLOCKED_MS;
+  clearTimeout(blockedTimer);
+  blockedTimer = setTimeout(render, BLOCKED_MS + 20);
+  render();
 }
 
 // ------------------------------------------------------------------ the radio face
@@ -296,6 +381,7 @@ async function showPlaying() {
 function lockDials() {
   const on = player.status === 'playing' || player.status === 'loading';
   if (on === dialsLocked) return;
+  if (!on) blockedUntil = 0;
   dialsLocked = on;
   for (const d of [showDial, yearDial, epDial]) d.setLocked(on);
   if (on) showPlaying();
@@ -313,9 +399,14 @@ function render() {
   $('k-fwd').disabled = !live;
 
   let status = '';
-  if (live) status = { loading: 'Loading…', paused: 'Paused', finished: 'Finished' }[st] || '';
-  else if (s && s.rec && s.rec.played) status = 'Played';
+  if (live) {
+    status = { loading: 'Loading…', playing: 'Playing', paused: 'Paused', finished: 'Finished' }[st] || '';
+    if (st === 'paused' && player.inFinishWindow()) status = 'Finished';
+  } else if (s && s.rec && s.rec.played) status = 'Played';
+  const blocked = dialsLocked && performance.now() < blockedUntil;
+  if (blocked) status = 'Pause to change';
   $('t-status').textContent = status;
+  $('t-status').classList.toggle('warn', blocked);
 
   const msg = $('tuner-msg');
   msg.hidden = !(live && st === 'error');
@@ -529,7 +620,17 @@ const settings = createSettings({
   favorites: () => app.favorites.map((s) => s.id),
   setFavorites,
   startOver,
+  hideFinished: () => app.hideFinished,
+  setHideFinished,
 });
+
+function setHideFinished(hide) {
+  if (hide === app.hideFinished) return null;
+  app.hideFinished = hide;
+  if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
+  render();
+  return setState('hideFinished', hide);
+}
 
 /** New favorites (ids, in dial order): save them and rebuild the show dial. */
 function setFavorites(ids) {
@@ -594,6 +695,7 @@ async function start() {
   app.favorites = favIds.map((id) => app.byId.get(id)).filter(Boolean);
   if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
+  app.hideFinished = (await getState('hideFinished', true)) !== false;
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
   stage(`favorites ${app.favorites.length}`);

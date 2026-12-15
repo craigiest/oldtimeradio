@@ -70,5 +70,6 @@ export function checkBackup(data, knownShows) {
   }
 
   const played = progress.filter((r) => r.played).length;
+  if (typeof s.hideFinished === 'boolean') state.hideFinished = s.hideFinished;
   return { progress, state, summary: { episodes: progress.length, played } };
 }

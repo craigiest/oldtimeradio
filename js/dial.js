@@ -18,6 +18,7 @@ const TUNING = {
 export function createDial(el, wheelEl, opts = {}) {
   const render = opts.render || defaultRender;
   const isSkipped = opts.isSkipped || (() => false);
+  const onBlocked = opts.onBlocked || (() => {}); // a finger or key while locked
   let onChange = opts.onChange || (() => {});
   let onSelect = opts.onSelect || (() => {});
 
@@ -159,7 +160,8 @@ export function createDial(el, wheelEl, opts = {}) {
   }
 
   function onDown(ev) {
-    if (!items.length || locked) return;
+    if (!items.length) return;
+    if (locked) { onBlocked(); return; }
     if (ev.button !== undefined && ev.button !== 0) return;
     cancelAnimationFrame(anim);
     pos = index;
@@ -258,7 +260,10 @@ export function createDial(el, wheelEl, opts = {}) {
     target.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false, signal: ac.signal });
   }
   el.addEventListener('keydown', (e) => {
-    if (locked) return;
+    if (locked) {
+      if (['ArrowUp', 'ArrowDown', 'Enter', ' '].includes(e.key)) { onBlocked(); e.preventDefault(); }
+      return;
+    }
     if (e.key === 'ArrowUp') { step(-1, 'key'); e.preventDefault(); }
     if (e.key === 'ArrowDown') { step(1, 'key'); e.preventDefault(); }
     if (e.key === 'Enter' || e.key === ' ') { onSelect(index, items[index]); e.preventDefault(); }

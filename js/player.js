@@ -6,7 +6,9 @@ import { episodeKey, putProgress } from './db.js';
 
 const SAVE_EVERY_S = 5;
 const RESUME_BACK_S = 5;
-const PLAYED_AT = 0.95;
+// An episode counts as finished (played) when it plays to the end, or is
+// paused in its last 30 seconds. Until then it shows its progress.
+export const FINISH_WINDOW_S = 30;
 const LOADING_TIMEOUT_MS = 15000;
 const MAX_RETRIES = 3;
 
@@ -51,7 +53,6 @@ export function createPlayer({ audio, onState, onProgress }) {
     const t = audio.currentTime || 0;
     if (pendingSeek != null) return; // not yet at the resume point
     const d = duration();
-    if (d && t / d >= PLAYED_AT) rec.played = true;
     rec.pos = t;
     rec.dur = d;
     rec.t = Date.now();
@@ -176,6 +177,12 @@ export function createPlayer({ audio, onState, onProgress }) {
     seekTo((pendingSeek != null ? pendingSeek : audio.currentTime || 0) + d);
   }
 
+  /** In the last 30 seconds: pausing here counts as finished. */
+  function inFinishWindow() {
+    const d = duration();
+    return !!(d && d - currentTime() <= FINISH_WINDOW_S);
+  }
+
   function currentTime() {
     return pendingSeek != null ? pendingSeek : audio.currentTime || 0;
   }
@@ -201,6 +208,7 @@ export function createPlayer({ audio, onState, onProgress }) {
   });
   audio.addEventListener('pause', () => {
     if (audio.ended || status === 'error') return;
+    if (rec && inFinishWindow()) rec.played = true;
     save(true);
     setStatus('paused');
   });
@@ -218,10 +226,7 @@ export function createPlayer({ audio, onState, onProgress }) {
   });
   audio.addEventListener('timeupdate', () => {
     if (!ep) return;
-    const t = audio.currentTime;
-    const d = duration();
-    const crossedPlayed = rec && !rec.played && d && t / d >= PLAYED_AT;
-    if (crossedPlayed || Math.abs(t - lastSavedAt) >= SAVE_EVERY_S) save(crossedPlayed);
+    if (Math.abs(audio.currentTime - lastSavedAt) >= SAVE_EVERY_S) save();
     emit();
   });
   audio.addEventListener('seeked', updatePositionState);
@@ -275,7 +280,7 @@ export function createPlayer({ audio, onState, onProgress }) {
   }
 
   return {
-    play, pause, stop, toggle, seekTo, seekBy, currentTime, duration,
+    play, pause, stop, toggle, seekTo, seekBy, currentTime, duration, inFinishWindow,
     get episode() { return ep; },
     get show() { return show; },
     get status() { return status; },

@@ -14,6 +14,8 @@ const REPEAT_TAP_MS = 600;
  *   favorites()        ids on the radio, in dial order
  *   setFavorites(ids)  change them (the radio updates its show dial)
  *   startOver(id)      erase one show's progress
+ *   hideFinished()     true when finished episodes are left off the episode dial
+ *   setHideFinished(b) change that
  */
 export function createSettings(opts) {
   const $ = (id) => document.getElementById(id);
@@ -139,9 +141,25 @@ export function createSettings(opts) {
     }
   }
 
+  function renderFinished() {
+    const hide = opts.hideFinished();
+    $('finished-help').textContent = hide
+      ? 'Hidden: the episode dial leaves them out.'
+      : 'Shown on the episode dial, with a check mark.';
+    const box = $('finished-keys');
+    box.textContent = '';
+    for (const [label, action, on] of [['Hide', 'finished-hide', hide], ['Show', 'finished-show', !hide]]) {
+      const b = key(label, action, null, { aria: `${label} finished episodes` });
+      b.classList.toggle('pressed', on);
+      b.setAttribute('aria-pressed', String(on));
+      box.appendChild(b);
+    }
+  }
+
   function renderAll() {
     renderFavorites();
     renderMore();
+    renderFinished();
   }
 
   // ---- messages for moving to a new phone ----
@@ -272,6 +290,10 @@ export function createSettings(opts) {
       case 'reset-yes':
         confirmingReset = null;
         Promise.resolve(opts.startOver(id)).then(prepareExport);
+        break;
+      case 'finished-hide':
+      case 'finished-show':
+        saved = opts.setHideFinished(action === 'finished-hide');
         break;
       case 'import-yes': importNow(); return;
       case 'import-no': pendingImport = null; say(''); return;

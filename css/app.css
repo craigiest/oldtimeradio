@@ -400,6 +400,7 @@ body { position: fixed; inset: 0; }
   font-variant-numeric: tabular-nums;
 }
 .times #t-status { font-weight: 700; color: var(--gold); }
+.times #t-status.warn { color: #ff6a52; }
 .tuner-msg {
   position: absolute;
   inset: 6px 8px;

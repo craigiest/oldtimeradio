@@ -11,20 +11,20 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=24">
+  <link rel="stylesheet" href="css/app.css?v=25">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=24",
-      "./js/dial.js": "./js/dial.js?v=24",
-      "./js/db.js": "./js/db.js?v=24",
-      "./js/programs.js": "./js/programs.js?v=24",
-      "./js/player.js": "./js/player.js?v=24",
-      "./js/settings.js": "./js/settings.js?v=24",
-      "./js/backup.js": "./js/backup.js?v=24"
+      "./js/app.js": "./js/app.js?v=25",
+      "./js/dial.js": "./js/dial.js?v=25",
+      "./js/db.js": "./js/db.js?v=25",
+      "./js/programs.js": "./js/programs.js?v=25",
+      "./js/player.js": "./js/player.js?v=25",
+      "./js/settings.js": "./js/settings.js?v=25",
+      "./js/backup.js": "./js/backup.js?v=25"
     }
   }
   </script>
@@ -99,6 +99,12 @@
             <section class="label-card" aria-labelledby="h-more">
               <h2 id="h-more">More shows</h2>
               <div id="more-list"></div>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-finished">
+              <h2 id="h-finished">Finished episodes</h2>
+              <p id="finished-help"></p>
+              <div class="row-keys" id="finished-keys"></div>
             </section>
 
             <section class="label-card" aria-labelledby="h-move">
@@ -212,7 +218,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=24" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=25" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>
