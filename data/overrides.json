@@ -253,5 +253,13 @@
   },
   "OTRR_Lux_Radio_Theater_Singles/Lux_Radio_Theatre_42-07-13_360_HM_Pulham_Esq.mp3": {
     "title": "H.M. Pulham, Esq."
+  },
+  "cbsrmt-74-02-08-33-conspiracy-to-defraud/CBSRMT 76-11-25 (554) MURDER.mp3": {
+    "title": "Murder",
+    "note": "Filename in capitals."
+  },
+  "cbsrmt-74-02-08-33-conspiracy-to-defraud/CBSRMT 81-04-15 (1185) The Fatal 50000.mp3": {
+    "title": "The Fatal 50,000",
+    "note": "Comma added; a dollar sign may have been lost from the filename (unverified)."
   }
 }

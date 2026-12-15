@@ -125,6 +125,16 @@
       "episodeCount": 228
     },
     {
+      "id": "cbsrmt",
+      "name": "CBS Radio Mystery Theater",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "cbsrmt-74-02-08-33-conspiracy-to-defraud"
+      ],
+      "episodeCount": 1399
+    },
+    {
       "id": "johnny-dollar",
       "name": "Yours Truly, Johnny Dollar",
       "genre": "Detective and police",

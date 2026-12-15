@@ -92,6 +92,14 @@
       "identifiers": ["OTRR_Escape_Singles"]
     },
     {
+      "id": "cbsrmt",
+      "name": "CBS Radio Mystery Theater",
+      "genre": "Mystery and suspense",
+      "names": ["CBS Radio Mystery Theater", "CBS Radio Mystery Theatre", "CBSRMT"],
+      "sort": "date",
+      "identifiers": ["cbsrmt-74-02-08-33-conspiracy-to-defraud"]
+    },
+    {
       "id": "johnny-dollar",
       "name": "Yours Truly, Johnny Dollar",
       "genre": "Detective and police",
