@@ -11,23 +11,23 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=65">
+  <link rel="stylesheet" href="css/app.css?v=66">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=65",
-      "./js/dial.js": "./js/dial.js?v=65",
-      "./js/db.js": "./js/db.js?v=65",
-      "./js/programs.js": "./js/programs.js?v=65",
-      "./js/player.js": "./js/player.js?v=65",
-      "./js/settings.js": "./js/settings.js?v=65",
-      "./js/backup.js": "./js/backup.js?v=65",
-      "./js/update.js": "./js/update.js?v=65",
-      "./js/offline.js": "./js/offline.js?v=65",
-      "./js/guard.js": "./js/guard.js?v=65"
+      "./js/app.js": "./js/app.js?v=66",
+      "./js/dial.js": "./js/dial.js?v=66",
+      "./js/db.js": "./js/db.js?v=66",
+      "./js/programs.js": "./js/programs.js?v=66",
+      "./js/player.js": "./js/player.js?v=66",
+      "./js/settings.js": "./js/settings.js?v=66",
+      "./js/backup.js": "./js/backup.js?v=66",
+      "./js/update.js": "./js/update.js?v=66",
+      "./js/offline.js": "./js/offline.js?v=66",
+      "./js/guard.js": "./js/guard.js?v=66"
     }
   }
   </script>
@@ -126,6 +126,16 @@
               <p>These open in Safari:</p>
               <a class="source-link" href="https://archive.org/" target="_blank" rel="noopener">The Internet Archive</a>
               <a class="source-link" href="https://archive.org/details/oldtimeradio" target="_blank" rel="noopener">Its Old Time Radio collection</a>
+            </section>
+
+            <section class="label-card" aria-labelledby="h-text">
+              <h2 id="h-text">Text on the radio</h2>
+              <h3 id="h-text-size">Size</h3>
+              <p id="text-size-help"></p>
+              <div class="row-keys" id="text-size-keys"></div>
+              <h3 id="h-dates">Dates</h3>
+              <p id="dates-help"></p>
+              <div class="row-keys" id="dates-keys"></div>
             </section>
 
             <section class="label-card" aria-labelledby="h-finished">
@@ -287,7 +297,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=65" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=66" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

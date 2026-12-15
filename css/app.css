@@ -148,6 +148,17 @@ body { position: fixed; inset: 0; }
 /* Episode titles may wrap to two lines (50px); the window then shows less
    of the neighbours, but the gap around every item stays the same. */
 .dial-row.episodes { height: 62px; }
+/* Larger text (a Settings choice): the radio's windows and their text a
+   quarter larger; dates stay their size. Settings' own dials are left alone. */
+.large-text .front .dial-row { --item-h: 36px; height: 70px; }
+.large-text .front .dial-row.episodes { height: 78px; }
+.large-text .front .dial-title { font-size: 25px; line-height: 30px; }
+.large-text .front .episodes .dial-title { line-height: 27.5px; }
+.large-text .front .dial-date { line-height: 30px; }
+.large-text .front .dial-item.dial-note { font-size: 21px; line-height: 26px; }
+.large-text .front .dial-empty { font-size: 22.5px; }
+.large-text .front .check { width: 27.5px; height: 27.5px; font-size: 17.5px; }
+.large-text .front .times { font-size: 22.5px; }
 
 .dial {
   position: relative;

@@ -26,6 +26,8 @@ const app = {
   hideFinished: true,
   autoplay: 0, // programs played by themselves after one ends (0: stop)
   moving: true, // the needle drags and the ±30 keys show
+  largeText: false, // the dial windows' text a quarter larger
+  dates: true, // air dates on the episode dial
   savePerShow: 1, // episodes not yet started saved for each show (0: none)
   keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
@@ -119,8 +121,9 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
     t.textContent = ep.title;
     const s = document.createElement('div');
     s.className = 'dial-date';
-    s.textContent = formatShortDate(ep.date);
+    if (app.dates) s.textContent = formatShortDate(ep.date);
     const saved = offline.isSaved(ep);
+    const when = app.dates ? `, ${formatDate(ep.date)}` : '';
     if (saved) {
       const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       m.setAttribute('class', 'saved-mark');
@@ -134,9 +137,9 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
     if (r && r.played) {
       n.classList.add('played');
       n.appendChild(checkMark());
-      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}, played${saved ? ', saved' : ''}`);
+      n.setAttribute('aria-label', `${ep.title}${when}, played${saved ? ', saved' : ''}`);
     } else {
-      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}${saved ? ', saved' : ''}`);
+      n.setAttribute('aria-label', `${ep.title}${when}${saved ? ', saved' : ''}`);
     }
     n.appendChild(t);
     if (r && !r.played && r.pos > 5) {
@@ -145,7 +148,7 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
       n.classList.add('partial');
       n.style.setProperty('--heard-pct', `${pct}%`);
     }
-    n.appendChild(s);
+    if (app.dates || saved) n.appendChild(s);
   },
   onChange: (i) => {
     yearDial.set(groupIndexOf(i), true);
@@ -946,6 +949,10 @@ const settings = createSettings({
   setAutoplay,
   moving: () => app.moving,
   setMoving,
+  largeText: () => app.largeText,
+  setLargeText,
+  dates: () => app.dates,
+  setDates,
   version: new URL(import.meta.url).searchParams.get('v') || '?',
   updater,
   // Never change releases mid-program: pause first (pausing saves the place).
@@ -979,6 +986,30 @@ function setMoving(on) {
   player.refreshControls();
   render();
   return setState('moving', on);
+}
+
+/** Show the text-size and date choices on the radio's front. */
+function applyText() {
+  document.documentElement.classList.toggle('large-text', app.largeText);
+}
+
+function setLargeText(on) {
+  if (on === app.largeText) return null;
+  app.largeText = on;
+  applyText();
+  // The windows change height: the dials measure their items again.
+  if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
+  render();
+  return setState('largeText', on);
+}
+
+function setDates(on) {
+  if (on === app.dates) return null;
+  app.dates = on;
+  // Titles get the date's room, so they may wrap differently.
+  if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
+  render();
+  return setState('dates', on);
 }
 
 /** New favorites (ids, in dial order): save them and rebuild the show dial. */
@@ -1052,6 +1083,9 @@ async function start() {
   app.autoplay = AUTOPLAY_CHOICES.includes(auto) ? auto : 0;
   autoLeft = app.autoplay;
   app.moving = (await getState('moving', true)) !== false;
+  app.largeText = (await getState('largeText', false)) === true;
+  app.dates = (await getState('dates', true)) !== false;
+  applyText();
   app.savePerShow = await loadSavePerShow();
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));

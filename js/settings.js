@@ -23,6 +23,10 @@ const REPEAT_TAP_MS = 600;
  *   setAutoplay(n)     change that
  *   moving()           true when the needle drags and the ±30 keys show
  *   setMoving(b)       change that
+ *   largeText()        true when the radio's windows use larger text
+ *   setLargeText(b)    change that
+ *   dates()            true when the episode dial shows air dates
+ *   setDates(b)        change that
  *   savePerShow()      episodes not yet started saved for each show (0: none)
  *   saveChoices        the numbers offered
  *   setSavePerShow(n)  change that
@@ -231,6 +235,35 @@ export function createSettings(opts) {
     }
   }
 
+  function choiceKeys(box, choices) {
+    box.textContent = '';
+    for (const [label, action, sel, aria] of choices) {
+      const b = key(label, action, null, { aria });
+      b.classList.toggle('pressed', sel);
+      b.setAttribute('aria-pressed', String(sel));
+      box.appendChild(b);
+    }
+  }
+
+  function renderText() {
+    const large = opts.largeText();
+    $('text-size-help').textContent = large
+      ? 'Larger: the shows, years, episodes and times are a quarter larger, in taller windows.'
+      : 'Standard size.';
+    choiceKeys($('text-size-keys'), [
+      ['Standard', 'text-standard', !large, 'Standard text'],
+      ['Larger', 'text-larger', large, 'Larger text'],
+    ]);
+    const dates = opts.dates();
+    $('dates-help').textContent = dates
+      ? 'Shown: each episode shows the day it was first broadcast, like 04/22/50.'
+      : 'Hidden: episodes show only their titles.';
+    choiceKeys($('dates-keys'), [
+      ['Show', 'dates-show', dates, 'Show dates'],
+      ['Hide', 'dates-hide', !dates, 'Hide dates'],
+    ]);
+  }
+
   function renderOffline() {
     saveDial.sync();
     const n = saveDial.value();
@@ -269,6 +302,7 @@ export function createSettings(opts) {
   function renderAll() {
     renderFavorites();
     renderMore();
+    renderText();
     renderFinished();
     renderAutoplay();
     renderMoving();
@@ -457,6 +491,14 @@ export function createSettings(opts) {
       case 'finished-hide':
       case 'finished-show':
         saved = opts.setHideFinished(action === 'finished-hide');
+        break;
+      case 'text-standard':
+      case 'text-larger':
+        saved = opts.setLargeText(action === 'text-larger');
+        break;
+      case 'dates-show':
+      case 'dates-hide':
+        saved = opts.setDates(action === 'dates-show');
         break;
       case 'moving-on':
       case 'moving-off':

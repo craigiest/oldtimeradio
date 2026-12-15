@@ -73,6 +73,8 @@ export function checkBackup(data, knownShows) {
   if (typeof s.hideFinished === 'boolean') state.hideFinished = s.hideFinished;
   if (Number.isInteger(s.autoplay) && s.autoplay >= 0 && s.autoplay <= 10) state.autoplay = s.autoplay;
   if (typeof s.moving === 'boolean') state.moving = s.moving;
+  if (typeof s.largeText === 'boolean') state.largeText = s.largeText;
+  if (typeof s.dates === 'boolean') state.dates = s.dates;
   if ([0, 1, 2, 3, 4].includes(s.savePerShow)) state.savePerShow = s.savePerShow;
   else if (s.offlineOn === false) state.savePerShow = 0; // backup from an older version
   else if ([0, 1, 2, 3].includes(s.saveAhead)) state.savePerShow = Math.max(1, s.saveAhead);
