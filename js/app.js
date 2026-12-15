@@ -43,7 +43,9 @@ let lastStatus = 'idle';
 const player = createPlayer({
   audio: $('audio'),
   onState: (st) => {
-    if (st.status === 'finished' && lastStatus !== 'finished') scheduleAdvance();
+    const ended = st.status === 'finished' && lastStatus !== 'finished';
+    const pausedAtEnd = st.status === 'paused' && lastStatus !== 'paused' && player.inFinishWindow();
+    if (ended || pausedAtEnd) scheduleAdvance();
     lastStatus = st.status;
     render();
   },
@@ -276,9 +278,10 @@ function playNext() {
 }
 
 /**
- * An episode played to the end: "Finished" shows for two seconds, then the
- * dials move on to the next episode (nothing starts playing). After the
- * last episode of a show they stay, showing "Finished".
+ * An episode played to the end, or paused in its last 30 seconds:
+ * "Finished" shows for two seconds (Play still resumes a paused one), then
+ * the dials move on to the next episode (nothing starts playing). After
+ * the last episode of a show they stay, showing "Finished".
  */
 const ADVANCE_AFTER_MS = 2000;
 let advanceTimer = 0;
@@ -287,7 +290,8 @@ function scheduleAdvance() {
   clearTimeout(advanceTimer);
   const ep = player.episode;
   advanceTimer = setTimeout(() => {
-    if (player.status !== 'finished' || player.episode !== ep) return;
+    const done = player.status === 'finished' || (player.status === 'paused' && player.inFinishWindow());
+    if (!done || player.episode !== ep) return;
     const cur = centeredEpisode();
     if (!cur || episodeKey(cur) !== episodeKey(ep)) return; // the dials were moved meanwhile
     const all = app.allEpisodes;
