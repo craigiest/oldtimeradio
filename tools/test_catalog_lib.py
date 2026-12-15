@@ -170,5 +170,29 @@ class Files(unittest.TestCase):
         self.assertEqual(lib.parse_length("1:00:02"), 3602)
 
 
+
+class SpacedDates(unittest.TestCase):
+    def test_year_space_month_dash_day(self):
+        i = lib.parse_name("1934 09-20 Yankees at Tigers.mp3", ["Baseball"])
+        self.assertEqual(i["date"], "1934-09-20")
+        self.assertEqual(i["title"], "Yankees at Tigers")
+
+    def test_all_spaces(self):
+        i = lib.parse_name("1950 04 22 - Giants at Dodgers.mp3", ["Baseball"])
+        self.assertEqual(i["date"], "1950-04-22")
+        self.assertEqual(i["title"], "Giants at Dodgers")
+
+
+class AddOnly(unittest.TestCase):
+    def test_gap_filler_keeps_only_new_days(self):
+        def meta(*names):
+            return {"files": [{"name": n, "source": "original", "format": "VBR MP3", "size": "1000", "length": "3600"} for n in names]}
+        show = {"id": "b", "name": "Baseball", "sort": "date", "identifiers": ["a", "v"], "addOnly": ["v"]}
+        metas = {"a": meta("1934 09-20 Yankees at Tigers.mp3"),
+                 "v": meta("1934 09 20 NY Yankees vs Detroit Tigers.mp3", "1944 10 07 Cardinals vs Browns.mp3",
+                          "1967 World Series Game 1.mp3")}
+        eps, _ = lib.build_show(show, metas, {})
+        self.assertEqual([(e["identifier"], e["date"]) for e in eps], [("a", "1934-09-20"), ("v", "1944-10-07")])
+
 if __name__ == "__main__":
     unittest.main()

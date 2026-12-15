@@ -261,6 +261,15 @@
       "names": ["Theater Five"],
       "sort": "date",
       "identifiers": ["OTRR_Theater_Five_Singles"]
+    },
+    {
+      "id": "baseball",
+      "name": "Classic Baseball",
+      "genre": "Sports",
+      "names": ["Classic Baseball", "Baseball"],
+      "sort": "date",
+      "identifiers": ["cbotrarchive", "vintagebaseballradio"],
+      "addOnly": ["vintagebaseballradio"]
     }
   ]
 }

@@ -505,5 +505,382 @@
   "Our_Miss_Brooks_190_Episodes/Our_Miss_Brooks_55-05-01_287_Miss_Brooks_Takes_over_Spring_Garden.mp3": {
     "title": "Miss Brooks Takes Over Spring Garden",
     "note": "OTRR log calls 1955-05-01 Spring Cleaning; filename title kept (unverified)."
+  },
+  "cbotrarchive/1934 07-10 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1935 07-08 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1936 07-07 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "vintagebaseballradio/1936 08 01 Red Sox vs White Sox Vintage Baseball Radio OTR.mp3": {
+    "title": "Red Sox vs. White Sox"
+  },
+  "cbotrarchive/1937 07-07 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1938 04-18 Yankees at Red Sox (Partial).mp3": {
+    "title": "Yankees at Red Sox (partial)"
+  },
+  "cbotrarchive/1938 07-06 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1939 03-15 Yankees at Reds (Exhibition-Partial).mp3": {
+    "title": "Yankees at Reds (exhibition, partial)"
+  },
+  "cbotrarchive/1939 07-11 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1939 09-21 Indians at Senators (Partial).mp3": {
+    "title": "Indians at Senators (partial)"
+  },
+  "cbotrarchive/1940 07-09 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1941 07-08 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1942 07-06 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1942 07-07 Service All Star Game.mp3": {
+    "title": "Service All-Star Game"
+  },
+  "cbotrarchive/1942 09-30 Yankees at Cardinals World Series Game 1 (Partial).mp3": {
+    "title": "Yankees at Cardinals World Series Game 1 (partial)"
+  },
+  "cbotrarchive/1943 07-13 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1944 07-11 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "vintagebaseballradio/1944 10 07 World Series Game 4 St. Louis Cardinals vs St. Louis Browns Complete Broadcast.mp3": {
+    "title": "Cardinals vs. Browns World Series Game 4"
+  },
+  "vintagebaseballradio/1944 10 09 World Series Game 6 St. Louis Cardinals vs St. Louis Browns Complete Broadcast.mp3": {
+    "title": "Cardinals vs. Browns World Series Game 6"
+  },
+  "cbotrarchive/1948 04-23 Red Sox at Yankees (Partial).mp3": {
+    "title": "Red Sox at Yankees (partial)"
+  },
+  "cbotrarchive/1948 07-13 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "vintagebaseballradio/1950 04 22 - Giants at Dodgers.mp3": {
+    "title": "Giants at Dodgers"
+  },
+  "vintagebaseballradio/1950 05 13 - Braves at Dodgers (Complete).mp3": {
+    "title": "Braves at Dodgers"
+  },
+  "vintagebaseballradio/1950 05 20 Pirates vs Dodgers Broadcast by Red Barber OTR.mp3": {
+    "title": "Pirates vs. Dodgers"
+  },
+  "vintagebaseballradio/1950 06 11 Indians vs Athletics Complete Broadcast by Al Helfer Art Gleason.mp3": {
+    "title": "Indians vs. Athletics"
+  },
+  "cbotrarchive/1950 10-05 Yankees at Phillies World Series Game 2 (Partial).mp3": {
+    "title": "Yankees at Phillies World Series Game 2 (partial)"
+  },
+  "cbotrarchive/1953 10-02 Yankees at Dodgers World Series Game 3 (Partial).mp3": {
+    "title": "Yankees at Dodgers World Series Game 3 (partial)"
+  },
+  "vintagebaseballradio/1953 10 05 World Series Game 6 Partial With Postgame Yankees vs Dodgers.mp3": {
+    "title": "Yankees vs. Dodgers World Series Game 6 (partial, with postgame)"
+  },
+  "cbotrarchive/1954 07-13 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1955 07-12 All Star Game (Partial).mp3": {
+    "title": "All-Star Game (partial)"
+  },
+  "cbotrarchive/1956 06-06 Giants at Cardinals (Partial).mp3": {
+    "title": "Giants at Cardinals (partial)"
+  },
+  "cbotrarchive/1956 07-10 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1957 07-09 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1957 09-29 Pirates at Giants (Partial).mp3": {
+    "title": "Pirates at Giants (partial)"
+  },
+  "cbotrarchive/1958 07-08 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1959 07-07 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1959 07-09 Yankees at Red Sox (Partial).mp3": {
+    "title": "Yankees at Red Sox (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1959 08-03 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1959 09-06 Red Sox at Senators (Partial) .mp3": {
+    "title": "Red Sox at Senators (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1960 04-23 Indians at Athletics TV Audio.mp3": {
+    "title": "Indians at Athletics (TV audio)"
+  },
+  "vintagebaseballradio/1960 06 03 New York Yankees vs Boston Red Sox Complete Radio Broadcast.mp3": {
+    "title": "Yankees vs. Red Sox"
+  },
+  "cbotrarchive/1960 07-11 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1960 07-13 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1961 07-11 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1962 07-10 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1963 07-09 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1963 09-29 Reds at Cardinals (Partial) (Longer version).mp3": {
+    "title": "Reds at Cardinals (partial, longer version)"
+  },
+  "cbotrarchive/1964 07-07 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1965 04-09 Yankees at Astros (Exhibition).mp3": {
+    "title": "Yankees at Astros (exhibition)"
+  },
+  "cbotrarchive/1965 05-02 Orioles at Yankees (Partial).mp3": {
+    "title": "Orioles at Yankees (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1965 07-13 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1965 09-09 Cubs at Dodgers (Partial).mp3": {
+    "title": "Cubs at Dodgers (partial)"
+  },
+  "vintagebaseballradio/1966 05 21 New York Mets at SF Giants Complete OTR Broadcast.mp3": {
+    "title": "Mets at Giants"
+  },
+  "cbotrarchive/1966 07-12 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1967 07-08 Red Sox at Tigers TV Audio.mp3": {
+    "title": "Red Sox at Tigers (TV audio)",
+    "reviewed": true
+  },
+  "cbotrarchive/1967 07-11 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1967 10-01 Twins at Red Sox TV Audio.mp3": {
+    "title": "Twins at Red Sox (TV audio)"
+  },
+  "cbotrarchive/1968 05-08 Twins at Athletics (Partial).mp3": {
+    "title": "Twins at Athletics (partial)",
+    "reviewed": true
+  },
+  "vintagebaseballradio/1968 05 09 Boston Red Sox vs Washington Senators.mp3": {
+    "title": "Red Sox vs. Senators"
+  },
+  "cbotrarchive/1968 07-09 All Star Game (TV Audio).mp3": {
+    "title": "All-Star Game (TV audio)"
+  },
+  "vintagebaseballradio/1968 08 17 New York Yankees vs Boston Red Sox Complete Radio Broadcast.mp3": {
+    "title": "Yankees vs. Red Sox"
+  },
+  "cbotrarchive/1969 04-17 Expos at Phillies (Partial).mp3": {
+    "title": "Expos at Phillies (partial)"
+  },
+  "cbotrarchive/1969 06-18 Cubs at Pirates (Partial).mp3": {
+    "title": "Cubs at Pirates (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1969 07-05 Athletics at Twins (TV Audio).mp3": {
+    "title": "Athletics at Twins (TV audio)",
+    "reviewed": true
+  },
+  "cbotrarchive/1969 07-14 Mets at Cubs (Alt).mp3": {
+    "title": "Mets at Cubs (alt)"
+  },
+  "cbotrarchive/1969 07-23 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1969 07-29 Dodgers at Pirates Game 1 (Partial).mp3": {
+    "title": "Dodgers at Pirates Game 1 (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1969 09-01 Cardinals at Astros (TV Audio).mp3": {
+    "title": "Cardinals at Astros (TV audio)",
+    "reviewed": true
+  },
+  "cbotrarchive/1969 09-24 Yankees at Red Sox (Partial).mp3": {
+    "title": "Yankees at Red Sox (partial)"
+  },
+  "cbotrarchive/1969 10-05 Mets at Braves NLCS Game 2 (Partial).mp3": {
+    "title": "Mets at Braves NLCS Game 2 (partial)"
+  },
+  "cbotrarchive/1970 06-12 Pirates at Padres (Partial).mp3": {
+    "title": "Pirates at Padres (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1970 07-08 Yankees at Orioles (Partial).mp3": {
+    "title": "Yankees at Orioles (partial)"
+  },
+  "cbotrarchive/1970 07-14 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1970 07-20 Phillies at Dodgers (Partial).mp3": {
+    "title": "Phillies at Dodgers (partial)"
+  },
+  "cbotrarchive/1970 08-08 Orioles at Yankees (Pregame).mp3": {
+    "title": "Orioles at Yankees (pregame)",
+    "reviewed": true
+  },
+  "cbotrarchive/1971 04-04 White Sox at Cubs (Exhibition).mp3": {
+    "title": "White Sox at Cubs (exhibition)"
+  },
+  "cbotrarchive/1971 10-06 Giants at Pirates NLCS Game 4 ALT.mp3": {
+    "title": "Giants at Pirates NLCS Game 4 (alt)"
+  },
+  "vintagebaseballradio/1972 08 21 New York Mets vs Houston Astros Bob Murphy.mp3": {
+    "title": "Mets vs. Astros"
+  },
+  "cbotrarchive/1973 04-06 Phillies at Mets (Partial).mp3": {
+    "title": "Phillies at Mets (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1973 07-24 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1973 08-14 Athletics at Red Sox (Partial).mp3": {
+    "title": "Athletics at Red Sox (partial)"
+  },
+  "cbotrarchive/1974 03-09 Athletics at Angels (Exhibition).mp3": {
+    "title": "Athletics at Angels (exhibition)"
+  },
+  "cbotrarchive/1974 04-04 Braves at Reds (Partial).mp3": {
+    "exclude": true,
+    "note": "About 2 minutes long.",
+    "reviewed": true
+  },
+  "cbotrarchive/1974 04-08 Dodgers at Braves (TV Audio).mp3": {
+    "title": "Dodgers at Braves (TV audio)"
+  },
+  "cbotrarchive/1974 04-09 Phillies at Cubs TV Audio.mp3": {
+    "title": "Phillies at Cubs (TV audio)",
+    "reviewed": true
+  },
+  "cbotrarchive/1974 07-23 All Star Game.mp3": {
+    "title": "All-Star Game"
+  },
+  "cbotrarchive/1974 09-20 Athletics at White Sox (Partial).mp3": {
+    "title": "Athletics at White Sox (partial)",
+    "reviewed": true
+  },
+  "cbotrarchive/1974 10-12 Athletics at Dodgers World Series Game 1 TV Audio.mp3": {
+    "title": "Athletics at Dodgers World Series Game 1 (TV audio)"
+  },
+  "cbotrarchive/1935 to 1970 Bob Elson Remembered.mp3": {
+    "title": "Bob Elson Remembered, 1935–1970",
+    "date": "1970"
+  },
+  "cbotrarchive/1947 World Series Preview.mp3": {
+    "title": "World Series Preview",
+    "date": "1947"
+  },
+  "cbotrarchive/1953-1961 Milwaukee Braves Highlights.mp3": {
+    "title": "Milwaukee Braves Highlights, 1953–1961",
+    "date": "1961"
+  },
+  "cbotrarchive/1958 and 1959 Dodger Highlights.mp3": {
+    "title": "Dodgers Highlights, 1958 and 1959",
+    "date": "1959"
+  },
+  "cbotrarchive/1960 Pittsburgh Pirates Documentary.mp3": {
+    "title": "Pittsburgh Pirates Documentary",
+    "date": "1960"
+  },
+  "cbotrarchive/1962 San Francisco Giants Recap.mp3": {
+    "title": "San Francisco Giants Recap",
+    "date": "1962"
+  },
+  "cbotrarchive/1965 Lawrence S Ritter - The Glory of Their Times Interviews.mp3": {
+    "title": "Lawrence S. Ritter: The Glory of Their Times Interviews",
+    "date": "1965"
+  },
+  "cbotrarchive/1965 Minnesota Twins Highlights.mp3": {
+    "title": "Minnesota Twins Highlights",
+    "date": "1965"
+  },
+  "cbotrarchive/1972 08-15 Pirates at Dodgers.mp3": {
+    "exclude": true,
+    "note": "About 2 minutes long."
+  },
+  "cbotrarchive/1959 10-08 Dodgers at White Sox World Series Game 6.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1960 08-26 Indians at Yankees Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1960 09-18 Orioles at Yankees Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1962 05-20 Braves at Mets Both Games.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1963 04-21 Braves at Mets Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1963 05-19 Mets at Dodgers Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1964 07-04 Twins at Yankees Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1965 07-05 Cubs at Mets Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1969 06-29 Yankees at Indians Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1969 08-31 Phillies at Dodgers.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1971 07-07 Cubs at Dodgers Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1971 10-03 Pirates at Giants NLCS Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1972 07-04 Padres at Mets Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1973 10-06 Athletics at Orioles ALCS Game 1.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1973 10-07 Athletics at Orioles ALCS Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1973 10-14 Mets at Athletics World Series Game 2.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1973 10-18 Athletics at Mets World Series Game 5.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1973 10-20 Mets at Athletics World Series Game 6.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1974 10-09 Athletics at Orioles ALCS Game 4.mp3": {
+    "reviewed": true
+  },
+  "cbotrarchive/1972 08-15 Pirates at Dodgers (Partial).mp3": {
+    "exclude": true,
+    "note": "About 2 minutes long."
   }
 }

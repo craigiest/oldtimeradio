@@ -123,7 +123,8 @@ AKA = re.compile(r"\s*[\[(]\s*aka\b[\s\-:]*[^\])]*[\])]", re.I)
 # Whistler notes glued with "ep": "Kaleidoscope_epAFRTS", "..._epEast_Coast_Broadcast".
 EP_NOTE = re.compile(r"\s+ep(AFRT?S|East Coast Broadcast|[a-z]+ in opening)$")
 # "1959-06-14", "1946-04-xx": a four-digit year (always 19xx in these shows).
-LONG_DATE = re.compile(r"(?<!\d)19(\d\d)-(\d\d|xx)-(\d\d|xx)", re.I)
+# Also "1934 09-20" and "1934 09 20" (baseball broadcasts).
+LONG_DATE = re.compile(r"(?<!\d)19(\d\d)[- ](\d\d|xx)[- ](\d\d|xx)(?!\d)", re.I)
 # Syndicated copies: "[HSG_Synd.#045] - The House that Jack Built [501002]".
 LEAD_BRACKET = re.compile(r"^\s*-?\s*\[[^\]]*\]\s*-?\s*")
 TAIL_BRACKET_DATE = re.compile(r"\s*\[(\d\d)(\d\d)(\d\d)\]\s*$")
@@ -432,6 +433,13 @@ def build_show(show, metas, overrides):
             ep["_issues"] = issues
             candidates.append(ep)
 
+    # "addOnly": items that only fill gaps. A file from one of them is kept
+    # only when it has a full date and no other item has a broadcast that day.
+    add_only = set(show.get("addOnly", []))
+    if add_only:
+        have = {c["date"] for c in candidates if c["identifier"] not in add_only and c["date"] and len(c["date"]) == 10}
+        candidates = [c for c in candidates if c["identifier"] not in add_only
+                      or (c["date"] and len(c["date"]) == 10 and c["date"] not in have)]
     episodes = dedupe(candidates, review, show["id"])
     episodes.sort(key=sort_key(show.get("sort", "date")))
     for ep in episodes:

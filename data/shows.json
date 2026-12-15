@@ -324,6 +324,17 @@
         "OTRR_Theater_Five_Singles"
       ],
       "episodeCount": 256
+    },
+    {
+      "id": "baseball",
+      "name": "Classic Baseball",
+      "genre": "Sports",
+      "groupBy": "year",
+      "identifiers": [
+        "cbotrarchive",
+        "vintagebaseballradio"
+      ],
+      "episodeCount": 905
     }
   ]
 }
