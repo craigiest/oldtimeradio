@@ -305,7 +305,8 @@ body { position: fixed; inset: 0; }
 .dial-item.done { background: var(--played); color: var(--played-text); }
 .dial-item.done .check { background: var(--played-text); }
 
-/* The wheel: black bakelite, raised */
+/* The wheel: black bakelite, raised, in a brass rim like the tuning
+   scale's, so it stands out from the dark case. */
 .wheel {
   flex: 0 0 56px;
   position: relative;
@@ -313,7 +314,8 @@ body { position: fixed; inset: 0; }
   border-radius: 10px;
   touch-action: none;
   background: #14110f;
-  box-shadow: 0 4px 0 #0b0806, 0 6px 10px #000c, 0 -1px 0 #ffffff26, inset 0 1px 0 #ffffff33;
+  border: 2px solid #b8893f;
+  box-shadow: 0 4px 0 #0b0806, 0 6px 10px #000c, 0 0 0 1px #120b07, inset 0 1px 0 #ffffff40;
 }
 .wheel .ridges {
   position: absolute;
@@ -322,8 +324,8 @@ body { position: fixed; inset: 0; }
   top: 0;
   height: calc(100% + 24px);
   background:
-    linear-gradient(90deg, #000a 0%, #0000 22%, #ffffff1c 42%, #ffffff10 55%, #0000 78%, #000b 100%),
-    repeating-linear-gradient(180deg, #2c2723 0 5px, #4a433d 5px 6px, #0a0807 6px 9px, #1d1916 9px 12px);
+    linear-gradient(90deg, #0009 0%, #0000 22%, #ffffff26 42%, #ffffff17 55%, #0000 78%, #000a 100%),
+    repeating-linear-gradient(180deg, #3a3430 0 5px, #6b625a 5px 6px, #0a0807 6px 9px, #26211d 9px 12px);
   will-change: transform;
 }
 .wheel::after {
@@ -331,7 +333,7 @@ body { position: fixed; inset: 0; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(#000d, #0000 30%, #ffffff0d 50%, #0000 70%, #000d);
+  background: linear-gradient(#000b, #0000 30%, #ffffff12 50%, #0000 70%, #000b);
   pointer-events: none;
 }
 
