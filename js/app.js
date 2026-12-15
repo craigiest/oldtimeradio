@@ -716,7 +716,7 @@ function rest(toBack) {
   $('flipper').classList.toggle('flipped', back);
   if (!back) settings.close();
   else if (!was) $('back-scroll').scrollTop = 0;
-  if (was && !back) offline.schedule(); // deletions held while Settings showed
+  if (was && !back) offline.schedule(); // saving was held while Settings showed
   turning = false;
   backTouched();
 }
@@ -911,7 +911,7 @@ async function loadSavePerShow() {
 const offline = createOffline({
   plan: offlinePlan,
   enabled: () => app.savePerShow > 0,
-  holdDeletes: () => back || turning,
+  hold: () => back || turning,
   keepKey: () => (player.episode ? episodeKey(player.episode) : null),
   done: (key, showId) => {
     if (!app.favorites.some((s) => s.id === showId)) return true;
