@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "show": "nero-wolfe",
+  "episodes": [
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-10-20_ep01_Stamped_For_Murder.mp3", "title": "Stamped for Murder", "date": "1950-10-20", "number": 1, "duration": 1788, "size": 28603496},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-10-27_ep02_The_Care_Worn_Cuff.mp3", "title": "The Care Worn Cuff", "date": "1950-10-27", "number": 2, "duration": 1782, "size": 28505244},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-11-03_ep03_Dear_Dead_Lady.mp3", "title": "Dear Dead Lady", "date": "1950-11-03", "number": 3, "duration": 1783, "size": 28527010},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-11-17_ep05_Careless_Cleaner.mp3", "title": "Careless Cleaner", "date": "1950-11-17", "number": 5, "duration": 1784, "size": 28543686},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-11-24_ep06_Beautiful_Archer.mp3", "title": "Beautiful Archer", "date": "1950-11-24", "number": 6, "duration": 1779, "size": 28466364},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-12-01_ep07_The_Brave_Rabbit.mp3", "title": "The Brave Rabbit", "date": "1950-12-01", "number": 7, "duration": 1789, "size": 28628918},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-12-08_ep08_The_Impolite_Corpse.mp3", "title": "The Impolite Corpse", "date": "1950-12-08", "number": 8, "duration": 1744, "size": 27907938},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-12-15_ep09_The_Girl_Who_Cried_Wolfe.mp3", "title": "The Girl Who Cried Wolfe", "date": "1950-12-15", "number": 9, "duration": 1764, "size": 28226455},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-12-22_ep10_The_Slaughtered_Santas.mp3", "title": "The Slaughtered Santas", "date": "1950-12-22", "number": 10, "duration": 1770, "size": 28316316},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_50-12-29_ep11_The_Bashful_Body.mp3", "title": "The Bashful Body", "date": "1950-12-29", "number": 11, "duration": 1769, "size": 28300820},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-01-05_ep12_Deadly_Sell-Out.mp3", "title": "Deadly Sell-Out", "date": "1951-01-05", "number": 12, "duration": 1751, "size": 28016222},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-01-12_ep13_Killer_Cards.mp3", "title": "Killer Cards", "date": "1951-01-12", "number": 13, "duration": 1733, "size": 27728248},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-01-19_ep14_Calculated_Risk.mp3", "title": "Calculated Risk", "date": "1951-01-19", "number": 14, "duration": 1716, "size": 27450305},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-01-26_ep15_Phantom_Fingers.mp3", "title": "Phantom Fingers", "date": "1951-01-26", "number": 15, "duration": 1736, "size": 27768790},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-02-02_ep16_Vanishing_Shells.mp3", "title": "Vanishing Shells", "date": "1951-02-02", "number": 16, "duration": 1728, "size": 27646746},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-02-16_ep17_Party_For_Death.mp3", "title": "Party for Death", "date": "1951-02-16", "number": 17, "duration": 1748, "size": 27974812},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-02-23_ep18_Malevolent_Medic.mp3", "title": "Malevolent Medic", "date": "1951-02-23", "number": 18, "duration": 1788, "size": 28610560},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-03-02_ep19_The_Hasty_Will.mp3", "title": "The Hasty Will", "date": "1951-03-02", "number": 19, "duration": 1768, "size": 28284969},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-03-09_ep20_Disappearing_Diamonds.mp3", "title": "Disappearing Diamonds", "date": "1951-03-09", "number": 20, "duration": 1726, "size": 27609097},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-03-16_ep21_Midnight_Ride.mp3", "title": "Midnight Ride", "date": "1951-03-16", "number": 21, "duration": 1732, "size": 27712365},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-03-23_ep22_The_Final_Page.mp3", "title": "The Final Page", "date": "1951-03-23", "number": 22, "duration": 1759, "size": 28136594},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-03-30_ep23_The_Tell-_Tale_Ribbon.mp3", "title": "The Tell-Tale Ribbon", "date": "1951-03-30", "number": 23, "duration": 1763, "size": 28203885},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-04-06_ep24_A_Slight_Case_Of_Perjury.mp3", "title": "A Slight Case of Perjury", "date": "1951-04-06", "number": 24, "duration": 1733, "size": 27733263},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-04-20_ep25_The_Lost_Heir.mp3", "title": "The Lost Heir", "date": "1951-04-20", "number": 25, "duration": 1764, "size": 28226423},
+    {"identifier": "OTRR_New_Adventures_of_Nero_Wolfe_Singles", "file": "nanw_51-04-27_ep26_Room_304.mp3", "title": "Room 304", "date": "1951-04-27", "number": 26, "duration": 1763, "size": 28207229}
+  ]
+}

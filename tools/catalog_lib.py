@@ -116,7 +116,17 @@ def strip_name_prefix(s, names):
     return s, False
 
 
-DASHED_DATE = re.compile(r"(?<!\d)(\d\d|xx)-(\d\d|xx)-(\d\d|xx)", re.I)
+DASHED_DATE = re.compile(r"(?<!\d)(\d\d|\dx|xx)-(\d\d|xx)-(\d\d|xx)", re.I)
+# Whistler notes glued with "ep": "Kaleidoscope_epAFRTS", "..._epEast_Coast_Broadcast".
+# "[AFRTS]", "[Network]", "AFRS#46": recording notes; "[aka-The Racket]": another title.
+BRACKET_NOTE = re.compile(r"\s*\[(FEN-?)?(AFRT?S|Network|EC)\]|\s+(AFRT?S)#\d+$", re.I)
+AKA = re.compile(r"\s*[\[(]\s*aka\b[\s\-:]*[^\])]*[\])]", re.I)
+EP_NOTE = re.compile(r"\s+ep(AFRT?S|East Coast Broadcast|[a-z]+ in opening)$")
+# "1959-06-14", "1946-04-xx": a four-digit year (always 19xx in these shows).
+LONG_DATE = re.compile(r"(?<!\d)19(\d\d)-(\d\d|xx)-(\d\d|xx)", re.I)
+# Syndicated copies: "[HSG_Synd.#045] - The House that Jack Built [501002]".
+LEAD_BRACKET = re.compile(r"^\s*-?\s*\[[^\]]*\]\s*-?\s*")
+TAIL_BRACKET_DATE = re.compile(r"\s*\[(\d\d)(\d\d)(\d\d)\]\s*$")
 COMPACT_DATE = re.compile(r"^\s*(\d\d)(\d\d|xx)(\d\d|xx)(?![\dx])", re.I)
 NUMBER = re.compile(r"^[\s\-]*\(?\s*(?:[Ee][Pp])?\s*(\d{1,4}|[xX]{2,4})\s*\)?(?=[\s\-]|[A-Z]|$)")
 TECH_TAIL = re.compile(r"\s*\(\d+-\d+\)(.*)$")
@@ -192,13 +202,21 @@ def parse_name(raw, names, camel=True):
     s, had_name = strip_name_prefix(s, names)
     info = {"date": None, "number": None, "title": "", "notes": [], "flags": [], "had_name": had_name}
 
-    m = DASHED_DATE.search(s) or COMPACT_DATE.search(s)
+    m = LONG_DATE.search(s) or DASHED_DATE.search(s) or COMPACT_DATE.search(s)
     before = ""
+    if not m:
+        tb = TAIL_BRACKET_DATE.search(s)
+        if tb:
+            info["date"] = make_date(*tb.groups())
+            s = s[:tb.start()]
+        lb = LEAD_BRACKET.match(s)
+        if lb:
+            s = s[lb.end():]
     if m:
         info["date"] = make_date(*m.groups())
         before = s[:m.start()].strip(" -")
         s = s[m.end():]
-        glued = re.match(r"(\d{4})(?=\d)", s) if m.re is DASHED_DATE else None
+        glued = re.match(r"(\d{4})(?=\d)", s) if m.re is not COMPACT_DATE else None
         n = None if glued else NUMBER.match(s)
         if glued:
             info["number"] = int(glued.group(1))
@@ -212,7 +230,16 @@ def parse_name(raw, names, camel=True):
                 info["number"] = int(n.group(1))
             s = s[n.end():]
 
+    s = AKA.sub("", s)
+    for b in BRACKET_NOTE.finditer(s):
+        info["notes"].append((b.group(2) or b.group(3)).upper())
+    s = BRACKET_NOTE.sub("", s)
+    s = re.sub(r"\s*\[Partial\]", " (partial)", s, flags=re.I)
     s = s.rstrip()
+    e = EP_NOTE.search(s)
+    if e:
+        info["notes"].append(e.group(1).upper() if e.group(1).startswith("AF") else e.group(1))
+        s = s[:e.start()].rstrip()
     for _ in range(2):
         v = VERSION_GLUED.search(s) or VERSION_SPACED.search(s)
         if v:

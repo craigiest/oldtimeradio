@@ -34,6 +34,31 @@ class ParseNames(unittest.TestCase):
         self.assertEqual(info["number"], 817)
         self.assertIn("AFRS", info["notes"])
 
+    def test_four_digit_year(self):
+        t, info = title_of("Have Gun—Will Travel 1959-11-01 (050) Wedding Day.mp3", ["Have Gun—Will Travel"])
+        self.assertEqual((t, info["date"], info["number"]), ("Wedding Day", "1959-11-01", 50))
+        t, info = title_of("1954-01-17 Ep 18 The Silver Buckle.mp3", ["The Six Shooter"])
+        self.assertEqual((t, info["date"], info["number"]), ("The Silver Buckle", "1954-01-17", 18))
+
+    def test_partial_decade(self):
+        t, info = title_of("Inner Sanctum  5x-xx-xx The Judas Clock.mp3", ["Inner Sanctum"])
+        self.assertEqual((t, info["date"]), ("The Judas Clock", None))
+
+    def test_syndicated_bracket_date(self):
+        t, info = title_of("LGDI - [HSG_Synd.#045] - The House that Jack Built [501002].mp3", ["LGDI"])
+        self.assertEqual((t, info["date"]), ("The House that Jack Built", "1950-10-02"))
+
+    def test_bracket_and_glued_notes(self):
+        t, info = title_of("YTJD 1958-04-06 581 The Brisbane Fraud Matter [AFRTS].mp3", ["YTJD"])
+        self.assertEqual(t, "The Brisbane Fraud Matter")
+        self.assertIn("AFRTS", info["notes"])
+        t, _ = title_of("Dragnet_54-01-05_230_Big_Smart_Guy_AFRS#46.mp3", ["Dragnet"])
+        self.assertEqual(t, "Big Smart Guy")
+        t, _ = title_of("Whistler_46-08-21_epxxx_Broken_Chain_epEast_Coast_Broadcast.mp3", ["Whistler"])
+        self.assertEqual(t, "Broken Chain")
+        t, _ = title_of("LGDI 48-06-28 (094) Mr. Korawski - American [aka-The Racket].mp3", ["LGDI"])
+        self.assertEqual(t, "Mr. Korawski - American")
+
     def test_camel_case_with_glued_number(self):
         t, info = title_of("TheLoneRanger45-05-0919195000Reward.mp3", ["The Lone Ranger"],
                            "The Lone Ranger 45-05-09 (1919) $5000 Reward")

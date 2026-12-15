@@ -93,6 +93,126 @@
         "OTRR_Abbott_Costello_Singles"
       ],
       "episodeCount": 163
+    },
+    {
+      "id": "whistler",
+      "name": "The Whistler",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Whistler_Singles"
+      ],
+      "episodeCount": 487
+    },
+    {
+      "id": "inner-sanctum",
+      "name": "Inner Sanctum",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Inner_Sanctum_Mysteries_Singles"
+      ],
+      "episodeCount": 146
+    },
+    {
+      "id": "escape",
+      "name": "Escape",
+      "genre": "Mystery and suspense",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Escape_Singles"
+      ],
+      "episodeCount": 228
+    },
+    {
+      "id": "johnny-dollar",
+      "name": "Yours Truly, Johnny Dollar",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_YoursTrulyJohnnyDollar_Singles"
+      ],
+      "episodeCount": 721
+    },
+    {
+      "id": "richard-diamond",
+      "name": "Richard Diamond",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Richard_Diamond_Private_Detective_Singles"
+      ],
+      "episodeCount": 102
+    },
+    {
+      "id": "boston-blackie",
+      "name": "Boston Blackie",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Boston_Blackie_Singles"
+      ],
+      "episodeCount": 199
+    },
+    {
+      "id": "let-george-do-it",
+      "name": "Let George Do It",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Let_George_Do_It_Singles"
+      ],
+      "episodeCount": 230
+    },
+    {
+      "id": "nero-wolfe",
+      "name": "Nero Wolfe",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_New_Adventures_of_Nero_Wolfe_Singles"
+      ],
+      "episodeCount": 25
+    },
+    {
+      "id": "dragnet",
+      "name": "Dragnet",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Dragnet_Singles"
+      ],
+      "episodeCount": 310
+    },
+    {
+      "id": "six-shooter",
+      "name": "The Six Shooter",
+      "genre": "Western",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_The_Six_Shooter_Singles"
+      ],
+      "episodeCount": 40
+    },
+    {
+      "id": "texas-rangers",
+      "name": "Tales of the Texas Rangers",
+      "genre": "Western",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Tales_of_the_Texas_Rangers_Single"
+      ],
+      "episodeCount": 91
+    },
+    {
+      "id": "have-gun",
+      "name": "Have Gun, Will Travel",
+      "genre": "Western",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Have_Gun_Singles"
+      ],
+      "episodeCount": 106
     }
   ]
 }

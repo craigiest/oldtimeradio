@@ -52,9 +52,10 @@
       "names": ["Superman", "The Adventures of Superman"],
       "sort": "date",
       "identifiers": [
-        "Superman_page01", "Superman_page02", "Superman_page03", "Superman_page04", "Superman_page05",
-        "Superman_page06", "Superman_page07", "Superman_page08", "Superman_page09", "Superman_page10",
-        "Superman_page11", "Superman_page12", "Superman_page13", "Superman_page14", "Superman_page15"
+        "Superman_page01", "Superman_page02", "Superman_page03", "Superman_page04",
+        "Superman_page05", "Superman_page06", "Superman_page07", "Superman_page08",
+        "Superman_page09", "Superman_page10", "Superman_page11", "Superman_page12",
+        "Superman_page13", "Superman_page14", "Superman_page15"
       ]
     },
     {
@@ -65,6 +66,111 @@
       "sort": "date",
       "exclude": ["Audio Bio"],
       "identifiers": ["OTRR_Abbott_Costello_Singles"]
+    },
+    {
+      "id": "whistler",
+      "name": "The Whistler",
+      "genre": "Mystery and suspense",
+      "names": ["The Whistler", "Whistler"],
+      "sort": "date",
+      "identifiers": ["OTRR_Whistler_Singles"]
+    },
+    {
+      "id": "inner-sanctum",
+      "name": "Inner Sanctum",
+      "genre": "Mystery and suspense",
+      "names": ["Inner Sanctum Mysteries", "Inner Sanctum"],
+      "sort": "date",
+      "identifiers": ["OTRR_Inner_Sanctum_Mysteries_Singles"]
+    },
+    {
+      "id": "escape",
+      "name": "Escape",
+      "genre": "Mystery and suspense",
+      "names": ["Escape"],
+      "sort": "date",
+      "identifiers": ["OTRR_Escape_Singles"]
+    },
+    {
+      "id": "johnny-dollar",
+      "name": "Yours Truly, Johnny Dollar",
+      "genre": "Detective and police",
+      "names": ["Yours Truly Johnny Dollar", "Yours Truly, Johnny Dollar", "YTJD"],
+      "sort": "date",
+      "identifiers": ["OTRR_YoursTrulyJohnnyDollar_Singles"]
+    },
+    {
+      "id": "richard-diamond",
+      "name": "Richard Diamond",
+      "genre": "Detective and police",
+      "names": ["Richard Diamond, Private Detective", "Richard Diamond Private Detective", "Richard Diamond"],
+      "sort": "date",
+      "identifiers": ["OTRR_Richard_Diamond_Private_Detective_Singles"]
+    },
+    {
+      "id": "boston-blackie",
+      "name": "Boston Blackie",
+      "genre": "Detective and police",
+      "names": ["Boston Blackie"],
+      "sort": "date",
+      "identifiers": ["OTRR_Boston_Blackie_Singles"]
+    },
+    {
+      "id": "let-george-do-it",
+      "name": "Let George Do It",
+      "genre": "Detective and police",
+      "names": ["Let George Do It", "LGDI"],
+      "sort": "date",
+      "identifiers": ["OTRR_Let_George_Do_It_Singles"]
+    },
+    {
+      "id": "nero-wolfe",
+      "name": "Nero Wolfe",
+      "genre": "Detective and police",
+      "names": ["The New Adventures of Nero Wolfe", "New Adventures of Nero Wolfe", "nanw", "Nero Wolfe"],
+      "sort": "date",
+      "identifiers": ["OTRR_New_Adventures_of_Nero_Wolfe_Singles"]
+    },
+    {
+      "id": "dragnet",
+      "name": "Dragnet",
+      "genre": "Detective and police",
+      "names": ["Dragnet"],
+      "sort": "date",
+      "identifiers": ["OTRR_Dragnet_Singles"]
+    },
+    {
+      "id": "six-shooter",
+      "name": "The Six Shooter",
+      "genre": "Western",
+      "names": ["The Six Shooter", "Six Shooter"],
+      "sort": "date",
+      "exclude": [
+        "OTRR Introduction", "Old Time Radio Researchers Introduction", "Synopsis", "Biography",
+        "The Six Shooter Intro", "on Hollywood Star Playhouse"
+      ],
+      "identifiers": ["OTRR_The_Six_Shooter_Singles"]
+    },
+    {
+      "id": "texas-rangers",
+      "name": "Tales of the Texas Rangers",
+      "genre": "Western",
+      "names": ["Tales of the Texas Rangers"],
+      "sort": "date",
+      "exclude": ["OTRR Introduction", "Old Time Radio Researchers Introduction", "Synopsis", "Biography"],
+      "identifiers": ["OTRR_Tales_of_the_Texas_Rangers_Single"]
+    },
+    {
+      "id": "have-gun",
+      "name": "Have Gun, Will Travel",
+      "genre": "Western",
+      "names": ["Have Gun—Will Travel", "Have Gun, Will Travel", "Have Gun Will Travel"],
+      "sort": "date",
+      "exclude": [
+        "OTRR Introduction", "Old Time Radio Researchers Introduction", "Synopsis", "Biography",
+        "Paladin Voice Test"
+      ],
+      "identifiers": ["OTRR_Have_Gun_Singles"]
     }
   ]
 }
