@@ -7,6 +7,7 @@ import { episodeKey, progressForShow, deleteProgressForShow, getState, setState,
 import { createSettings } from './settings.js';
 import { createPlayer } from './player.js';
 import { createUpdater } from './update.js';
+import { createOffline } from './offline.js';
 
 (window.__stages = window.__stages || []).push('code loaded');
 const $ = (id) => document.getElementById(id);
@@ -23,6 +24,7 @@ const app = {
   allEpisodes: [], // of the selected show
   episodes: [], // the ones on the episode dial (finished ones left out when hidden)
   hideFinished: true,
+  offlineOn: true, // save programs for listening without the internet
   keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
   progress: new Map(), // showId -> Map(episodeKey -> record)
@@ -50,8 +52,10 @@ const player = createPlayer({
     lastStatus = st.status;
     render();
   },
+  sourceFor: (ep) => offline.sourceFor(ep),
   onProgress: (rec, important) => {
     showProgress(rec.show).set(rec.key, rec);
+    if (rec.played) offline.schedule(); // a finished copy can go, the next one come
     if (currentShow() && rec.show === currentShow().id) {
       // Every save (each 5 seconds while playing): the fill behind the
       // title grows. Years change only when an episode becomes played.
@@ -99,12 +103,23 @@ const epDial = createDial($('dial-ep'), $('wheel-ep'), {
     const s = document.createElement('div');
     s.className = 'dial-date';
     s.textContent = formatShortDate(ep.date);
+    const saved = offline.isSaved(ep);
+    if (saved) {
+      const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      m.setAttribute('class', 'saved-mark');
+      m.setAttribute('viewBox', '0 0 24 24');
+      m.setAttribute('aria-hidden', 'true');
+      const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      u.setAttribute('href', '#i-saved');
+      m.appendChild(u);
+      s.prepend(m);
+    }
     if (r && r.played) {
       n.classList.add('played');
       n.appendChild(checkMark());
-      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}, played`);
+      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}, played${saved ? ', saved' : ''}`);
     } else {
-      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}`);
+      n.setAttribute('aria-label', `${ep.title}, ${formatDate(ep.date)}${saved ? ', saved' : ''}`);
     }
     n.appendChild(t);
     if (r && !r.played && r.pos > 5) {
@@ -255,6 +270,7 @@ function playPressed() {
 
 function startEpisode(ep, show) {
   app.keepKey = episodeKey(ep);
+  offline.schedule();
   player.play(ep, { id: show.id, name: show.name }, recOf(ep, show.id));
   app.lastEpisode[show.id] = episodeKey(ep);
   setState('lastEpisode', app.lastEpisode);
@@ -622,6 +638,78 @@ $('back').inert = true;
 
 const updater = createUpdater();
 
+// ------------------------------------------------------------------ offline
+
+/**
+ * What to keep for listening without the internet: for each show on the
+ * radio, most recently used first, its episode in progress (or the one it
+ * opens on) and the next two not yet finished.
+ */
+const OFFLINE_PER_SHOW = 3;
+
+async function offlinePlan() {
+  const shows = [];
+  for (const show of app.favorites) {
+    const prog = await progressForShow(show.id);
+    const mem = showProgress(show.id);
+    for (const [k, r] of prog) if (!mem.has(k) || mem.get(k).t < r.t) mem.set(k, r);
+    let used = 0;
+    for (const r of mem.values()) used = Math.max(used, r.t || 0);
+    shows.push({ show, used });
+  }
+  // Most recently used first; shows never played keep their dial order.
+  shows.sort((a, b) => b.used - a.used);
+  const plan = [];
+  for (const { show } of shows) {
+    let eps;
+    try { eps = await loadEpisodes(show.id); } catch (e) { continue; }
+    const mem = showProgress(show.id);
+    const played = (ep) => { const r = mem.get(episodeKey(ep)); return !!(r && r.played); };
+    let start = -1;
+    const lastKey = app.lastEpisode[show.id];
+    const last = lastKey ? eps.findIndex((e) => episodeKey(e) === lastKey) : -1;
+    if (last >= 0) {
+      for (let i = last; i < eps.length && start < 0; i++) if (!played(eps[i])) start = i;
+    }
+    if (start < 0) {
+      let bestT = -1;
+      eps.forEach((e, i) => { const r = mem.get(episodeKey(e)); if (r && !r.played && r.pos > 5 && r.t > bestT) { bestT = r.t; start = i; } });
+    }
+    if (start < 0) start = eps.findIndex((e) => !played(e));
+    if (start < 0) continue; // every episode finished
+    let n = 0;
+    for (let i = start; i < eps.length && n < OFFLINE_PER_SHOW; i++) {
+      if (played(eps[i])) continue;
+      plan.push({ ep: eps[i], showId: show.id });
+      n++;
+    }
+  }
+  return plan;
+}
+
+const offline = createOffline({
+  plan: offlinePlan,
+  enabled: () => app.offlineOn,
+  keepKey: () => (player.episode ? episodeKey(player.episode) : null),
+  done: (key, showId) => {
+    if (!app.favorites.some((s) => s.id === showId)) return true;
+    const r = showProgress(showId).get(key);
+    return !!(r && r.played);
+  },
+  onChange: () => {
+    epDial.refresh();
+    settings.refreshOffline();
+  },
+});
+
+function setOfflineOn(on) {
+  if (on === app.offlineOn) return null;
+  app.offlineOn = on;
+  if (on) offline.schedule(500);
+  else offline.stop();
+  return setState('offlineOn', on);
+}
+
 const settings = createSettings({
   shows: () => (app.catalog ? app.catalog.shows : []),
   favorites: () => app.favorites.map((s) => s.id),
@@ -632,6 +720,10 @@ const settings = createSettings({
   version: new URL(import.meta.url).searchParams.get('v') || '?',
   updater,
   // Never change releases mid-program: pause first (pausing saves the place).
+  offlineOn: () => app.offlineOn,
+  setOfflineOn,
+  offlineInfo: () => ({ count: offline.count, bytes: offline.bytes, busy: offline.busy }),
+  deleteSaved: () => offline.deleteAll().then(() => { if (app.offlineOn) offline.schedule(); }),
   beforeUpdate: () => { if (player.status === 'playing' || player.status === 'loading') player.pause(); },
 });
 
@@ -653,6 +745,7 @@ function setFavorites(ids) {
   showDial.setItems(app.favorites.map((s) => ({ title: s.name })), at);
   if (keep < 0) selectShow(at, false); // the shown show was removed
   else app.showIndex = keep;
+  offline.schedule();
   return saved;
 }
 
@@ -665,6 +758,7 @@ async function startOver(id) {
   setState('lastEpisode', app.lastEpisode);
   if (currentShow() && currentShow().id === id) await selectShow(app.showIndex, false);
   else render();
+  offline.schedule();
 }
 
 window.addEventListener('resize', () => { scaleKey = ''; render(); });
@@ -708,6 +802,7 @@ async function start() {
   if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
   app.hideFinished = (await getState('hideFinished', true)) !== false;
+  app.offlineOn = (await getState('offlineOn', true)) !== false;
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
   stage(`favorites ${app.favorites.length}`);
@@ -715,6 +810,11 @@ async function start() {
   stage('show dial set');
   await selectShow(at, false);
   stage(`episodes ${app.episodes.length}, groups ${app.groups.length}`);
+  // Saved programs: show their marks, then keep the set up to date.
+  await offline.init();
+  offline.schedule();
+  // First visit: saving starts once sw.js has taken charge of the page.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => offline.schedule());
 }
 
 start().catch((e) => reportError('Start', e));

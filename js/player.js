@@ -16,7 +16,7 @@ const MAX_RETRIES = 3;
  * status: 'idle' | 'loading' | 'playing' | 'paused' | 'finished' | 'error'
  * error:  'offline' | 'failed' | null
  */
-export function createPlayer({ audio, onState, onProgress }) {
+export function createPlayer({ audio, onState, onProgress, sourceFor = () => null }) {
   let ep = null;
   let show = null; // { id, name }
   let rec = null; // progress record of ep
@@ -73,7 +73,7 @@ export function createPlayer({ audio, onState, onProgress }) {
 
   function retry() {
     if (!ep) return;
-    if (!navigator.onLine) {
+    if (!navigator.onLine && !sourceFor(ep)) {
       audio.pause();
       setStatus('error', 'offline');
       return;
@@ -92,7 +92,8 @@ export function createPlayer({ audio, onState, onProgress }) {
 
   function loadSource(at) {
     pendingSeek = at > 0 ? at : null;
-    audio.src = audioUrl(ep) + (at > 0 ? `#t=${Math.floor(at)}` : '');
+    // A copy saved on the phone (played back by sw.js) before the internet.
+    audio.src = (sourceFor(ep) || audioUrl(ep)) + (at > 0 ? `#t=${Math.floor(at)}` : '');
     audio.load();
   }
 
@@ -117,8 +118,7 @@ export function createPlayer({ audio, onState, onProgress }) {
       ? { ...progress }
       : { key: episodeKey(episode), show: showInfo.id, pos: 0, dur: episode.duration || 0, played: false, t: Date.now() };
     retries = 0;
-    if (!navigator.onLine) {
-      // Saved copies arrive in Phase 4; until then there is nothing to play offline.
+    if (!navigator.onLine && !sourceFor(episode)) {
       setStatus('error', 'offline');
       return;
     }
@@ -284,6 +284,7 @@ export function createPlayer({ audio, onState, onProgress }) {
     get episode() { return ep; },
     get show() { return show; },
     get status() { return status; },
+    get error() { return error; },
     get record() { return rec; },
   };
 }

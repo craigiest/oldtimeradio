@@ -227,6 +227,9 @@ body { position: fixed; inset: 0; }
 /* Episode states: played (grayed, check), partly played (filled from left). */
 .dial-item.played { background: var(--played); color: var(--played-text); }
 .dial-item.played .check { background: var(--played-text); }
+/* Saved for listening without the internet: a small arrow into a tray, before the date. */
+.saved-mark { width: 16px; height: 16px; margin-right: 5px; vertical-align: -1px; color: #8a6420; flex: none; }
+.saved-mark.inline { width: 20px; height: 20px; margin: 0 0 0 2px; vertical-align: -4px; }
 .dial-item.partial {
   background: linear-gradient(90deg, var(--heard) 0 var(--heard-pct), #0000 var(--heard-pct));
 }
@@ -530,6 +533,7 @@ body { position: fixed; inset: 0; }
 .pkey:disabled { opacity: 0.45; }
 .move-msg p { margin-top: 12px; font-weight: 700; }
 .move-msg .row-keys { margin-top: 4px; }
+p.move-msg { margin-top: 12px; font-weight: 700; }
 
 /* Error text from index.html, shown only with ?debug in the address. */
 #debug {

@@ -11,21 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=29">
+  <link rel="stylesheet" href="css/app.css?v=30">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=29",
-      "./js/dial.js": "./js/dial.js?v=29",
-      "./js/db.js": "./js/db.js?v=29",
-      "./js/programs.js": "./js/programs.js?v=29",
-      "./js/player.js": "./js/player.js?v=29",
-      "./js/settings.js": "./js/settings.js?v=29",
-      "./js/backup.js": "./js/backup.js?v=29",
-      "./js/update.js": "./js/update.js?v=29"
+      "./js/app.js": "./js/app.js?v=30",
+      "./js/dial.js": "./js/dial.js?v=30",
+      "./js/db.js": "./js/db.js?v=30",
+      "./js/programs.js": "./js/programs.js?v=30",
+      "./js/player.js": "./js/player.js?v=30",
+      "./js/settings.js": "./js/settings.js?v=30",
+      "./js/backup.js": "./js/backup.js?v=30",
+      "./js/update.js": "./js/update.js?v=30",
+      "./js/offline.js": "./js/offline.js?v=30"
     }
   }
   </script>
@@ -108,6 +109,14 @@
               <div class="row-keys" id="finished-keys"></div>
             </section>
 
+            <section class="label-card" aria-labelledby="h-offline">
+              <h2 id="h-offline">Without the internet</h2>
+              <p>The radio saves the program each show is on and the next two, so they play without the internet. Saved programs have this mark: <svg class="saved-mark inline" viewBox="0 0 24 24" aria-label="saved mark"><use href="#i-saved"/></svg></p>
+              <div class="row-keys" id="offline-keys"></div>
+              <p class="move-msg" id="offline-status" aria-live="polite"></p>
+              <div class="move-msg" id="offline-msg"></div>
+            </section>
+
             <section class="label-card" aria-labelledby="h-move">
               <h2 id="h-move">Move to a new phone</h2>
               <p id="move-help">Export saves your shows and places in a file. On the new phone, install the radio, then Import that file.</p>
@@ -138,6 +147,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-saved" viewBox="0 0 24 24"><path d="M10.6 3h2.8v8.2l3.1-3.1 2 2L12 16.6 5.5 10.1l2-2 3.1 3.1zM4 18.2h16V21H4z" fill="currentColor"/></symbol>
     <symbol id="i-grip" viewBox="0 0 24 24"><path d="M4 6h16v2.4H4zM4 10.8h16v2.4H4zM4 15.6h16V18H4z" fill="currentColor"/></symbol>
     <symbol id="i-back30" viewBox="0 0 24 24"><path d="M12 4V1L7 5l5 4V6a7 7 0 1 1-7 7H3a9 9 0 1 0 9-9z" fill="currentColor"/><text x="12.2" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
     <symbol id="i-fwd30" viewBox="0 0 24 24"><path d="M12 4V1l5 4-5 4V6a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z" fill="currentColor"/><text x="11.8" y="16.3" font-size="7.2" font-weight="700" text-anchor="middle" fill="currentColor" font-family="-apple-system, system-ui, sans-serif">30</text></symbol>
@@ -228,7 +238,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=29" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=30" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

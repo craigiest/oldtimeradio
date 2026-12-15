@@ -16,6 +16,10 @@ const REPEAT_TAP_MS = 600;
  *   startOver(id)      erase one show's progress
  *   hideFinished()     true when finished episodes are left off the episode dial
  *   setHideFinished(b) change that
+ *   offlineOn()        true when programs are saved for listening offline
+ *   setOfflineOn(b)    change that
+ *   offlineInfo()      { count, bytes, busy } of saved programs
+ *   deleteSaved()      delete every saved program
  *   version            this release's number
  *   updater            check() / ready() / applyNow() (js/update.js)
  *   beforeUpdate()     pause the program before the radio starts again
@@ -29,6 +33,7 @@ export function createSettings(opts) {
   const fileInput = $('import-file');
 
   let confirmingReset = null; // show id awaiting confirmation
+  let confirmingDelete = false; // delete all saved programs?
   let pendingImport = null; // checked backup awaiting confirmation
   let exportFile = null; // prepared when the back is shown (sharing needs it at once on tap)
 
@@ -159,10 +164,48 @@ export function createSettings(opts) {
     }
   }
 
+  function renderOffline() {
+    const on = opts.offlineOn();
+    const { count, bytes, busy } = opts.offlineInfo();
+    const box = $('offline-keys');
+    box.textContent = '';
+    for (const [label, action, pressed] of [['On', 'offline-on', on], ['Off', 'offline-off', !on]]) {
+      const b = key(label, action, null, { aria: `Saving programs ${label.toLowerCase()}` });
+      b.classList.toggle('pressed', pressed);
+      b.setAttribute('aria-pressed', String(pressed));
+      box.appendChild(b);
+    }
+    const mb = Math.round(bytes / (1024 * 1024));
+    let text = count === 1 ? `1 program saved, ${mb} MB.` : `${count} programs saved, ${mb} MB.`;
+    if (!on) text = `Off: programs play only with the internet. ${text}`;
+    else if (busy) text += ' Saving another now.';
+    $('offline-status').textContent = text;
+    const msgBox = $('offline-msg');
+    msgBox.textContent = '';
+    if (confirmingDelete && count) {
+      const p = document.createElement('p');
+      p.textContent = `Delete the ${count === 1 ? 'saved program' : `${count} saved programs`}?` +
+        (on ? ' The radio will save them again while it is open.' : '');
+      msgBox.appendChild(p);
+      const k = document.createElement('div');
+      k.className = 'row-keys';
+      k.appendChild(key('Delete', 'offline-delete-yes'));
+      k.appendChild(key('Keep', 'offline-delete-no'));
+      msgBox.appendChild(k);
+    } else {
+      confirmingDelete = false;
+      const k = document.createElement('div');
+      k.className = 'row-keys';
+      k.appendChild(key('Delete saved programs', 'offline-delete', null, { disabled: !count }));
+      msgBox.appendChild(k);
+    }
+  }
+
   function renderAll() {
     renderFavorites();
     renderMore();
     renderFinished();
+    renderOffline();
   }
 
   // ---- updates ----
@@ -349,6 +392,16 @@ export function createSettings(opts) {
         saved = opts.setHideFinished(action === 'finished-hide');
         break;
       case 'update-now': updateNow(); return;
+      case 'offline-on':
+      case 'offline-off':
+        saved = opts.setOfflineOn(action === 'offline-on');
+        break;
+      case 'offline-delete': confirmingDelete = true; break;
+      case 'offline-delete-no': confirmingDelete = false; break;
+      case 'offline-delete-yes':
+        confirmingDelete = false;
+        opts.deleteSaved();
+        break;
       case 'import-yes': importNow(); return;
       case 'import-no': pendingImport = null; say(''); return;
       default: return;
@@ -483,8 +536,11 @@ export function createSettings(opts) {
     /** The back has turned away. */
     close() {
       confirmingReset = null;
+      confirmingDelete = false;
       pendingImport = null;
     },
+    /** Saved programs changed. */
+    refreshOffline() { if ($('offline-keys')) renderOffline(); },
     /** Progress changed elsewhere: make the next export current. */
     refreshExport: prepareExport,
   };
