@@ -24,8 +24,7 @@ const app = {
   allEpisodes: [], // of the selected show
   episodes: [], // the ones on the episode dial (finished ones left out when hidden)
   hideFinished: true,
-  offlineOn: true, // save programs for listening without the internet
-  saveAhead: 2, // episodes saved after the one each show is on
+  savePerShow: 2, // episodes not yet started saved for each show (0: none)
   keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
   progress: new Map(), // showId -> Map(episodeKey -> record)
@@ -643,12 +642,14 @@ const updater = createUpdater();
 
 /**
  * What to keep for listening without the internet: for each show on the
- * radio, most recently used first, its episode in progress (or the one it
- * opens on) and the next two not yet finished.
+ * radio, most recently used first, the next `savePerShow` episodes not yet
+ * started, plus the episode in progress (which does not count). 0 saves none.
  */
-const AHEAD_CHOICES = [0, 1, 2, 3];
+const SAVE_CHOICES = [0, 1, 2, 3];
+const SAVE_DEFAULT = 2;
 
 async function offlinePlan() {
+  if (!app.savePerShow) return [];
   const shows = [];
   for (const show of app.favorites) {
     const prog = await progressForShow(show.id);
@@ -660,12 +661,18 @@ async function offlinePlan() {
   }
   // Most recently used first; shows never played keep their dial order.
   shows.sort((a, b) => b.used - a.used);
+  const loaded = player.episode ? episodeKey(player.episode) : null;
   const plan = [];
   for (const { show } of shows) {
     let eps;
     try { eps = await loadEpisodes(show.id); } catch (e) { continue; }
     const mem = showProgress(show.id);
     const played = (ep) => { const r = mem.get(episodeKey(ep)); return !!(r && r.played); };
+    const started = (ep) => {
+      if (episodeKey(ep) === loaded) return true;
+      const r = mem.get(episodeKey(ep));
+      return !!(r && !r.played && r.pos > 5);
+    };
     let start = -1;
     const lastKey = app.lastEpisode[show.id];
     const last = lastKey ? eps.findIndex((e) => episodeKey(e) === lastKey) : -1;
@@ -678,19 +685,31 @@ async function offlinePlan() {
     }
     if (start < 0) start = eps.findIndex((e) => !played(e));
     if (start < 0) continue; // every episode finished
-    let n = 0;
-    for (let i = start; i < eps.length && n < 1 + app.saveAhead; i++) {
-      if (played(eps[i])) continue;
-      plan.push({ ep: eps[i], showId: show.id });
-      n++;
+    const ahead = [];
+    for (let i = start; i < eps.length && ahead.length < app.savePerShow; i++) {
+      if (!played(eps[i]) && !started(eps[i])) ahead.push({ ep: eps[i], showId: show.id });
     }
+    const inProgress = started(eps[start]) ? { ep: eps[start], showId: show.id } : null;
+    // The one in progress comes first, unless it is playing now (it streams).
+    if (inProgress && episodeKey(inProgress.ep) !== loaded) plan.push(inProgress);
+    plan.push(...ahead);
+    if (inProgress && episodeKey(inProgress.ep) === loaded) plan.push(inProgress);
   }
   return plan;
 }
 
+/** The saved number, or one made from the old On/Off and "after it" settings. */
+async function loadSavePerShow() {
+  const n = await getState('savePerShow', null);
+  if (SAVE_CHOICES.includes(n)) return n;
+  if ((await getState('offlineOn', true)) === false) return 0;
+  const old = await getState('saveAhead', null);
+  return SAVE_CHOICES.includes(old) ? Math.max(1, old) : SAVE_DEFAULT;
+}
+
 const offline = createOffline({
   plan: offlinePlan,
-  enabled: () => app.offlineOn,
+  enabled: () => app.savePerShow > 0,
   keepKey: () => (player.episode ? episodeKey(player.episode) : null),
   done: (key, showId) => {
     if (!app.favorites.some((s) => s.id === showId)) return true;
@@ -703,12 +722,14 @@ const offline = createOffline({
   },
 });
 
-function setOfflineOn(on) {
-  if (on === app.offlineOn) return null;
-  app.offlineOn = on;
-  if (on) offline.schedule(500);
-  else offline.stop();
-  return setState('offlineOn', on);
+function setSavePerShow(n) {
+  if (n === app.savePerShow || !SAVE_CHOICES.includes(n)) return null;
+  const fewer = n < app.savePerShow;
+  app.savePerShow = n;
+  if (!n) offline.stop(); // copies already saved stay until deleted
+  else if (fewer) offline.trim();
+  else offline.schedule(500);
+  return setState('savePerShow', n);
 }
 
 const settings = createSettings({
@@ -721,20 +742,11 @@ const settings = createSettings({
   version: new URL(import.meta.url).searchParams.get('v') || '?',
   updater,
   // Never change releases mid-program: pause first (pausing saves the place).
-  offlineOn: () => app.offlineOn,
-  setOfflineOn,
-  saveAhead: () => app.saveAhead,
-  aheadChoices: AHEAD_CHOICES,
-  setSaveAhead: (n) => {
-    if (n === app.saveAhead || !AHEAD_CHOICES.includes(n)) return null;
-    const fewer = n < app.saveAhead;
-    app.saveAhead = n;
-    if (fewer) offline.trim();
-    else offline.schedule(500);
-    return setState('saveAhead', n);
-  },
+  savePerShow: () => app.savePerShow,
+  saveChoices: SAVE_CHOICES,
+  setSavePerShow,
   offlineInfo: () => ({ count: offline.count, bytes: offline.bytes, busy: offline.busy }),
-  deleteSaved: () => offline.deleteAll().then(() => { if (app.offlineOn) offline.schedule(); }),
+  deleteSaved: () => offline.deleteAll().then(() => { if (app.savePerShow) offline.schedule(); }),
   beforeUpdate: () => { if (player.status === 'playing' || player.status === 'loading') player.pause(); },
 });
 
@@ -813,9 +825,7 @@ async function start() {
   if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
   app.hideFinished = (await getState('hideFinished', true)) !== false;
-  app.offlineOn = (await getState('offlineOn', true)) !== false;
-  const ahead = await getState('saveAhead', 2);
-  app.saveAhead = AHEAD_CHOICES.includes(ahead) ? ahead : 2;
+  app.savePerShow = await loadSavePerShow();
   const lastShow = await getState('lastShow', null);
   const at = Math.max(0, app.favorites.findIndex((s) => s.id === lastShow));
   stage(`favorites ${app.favorites.length}`);

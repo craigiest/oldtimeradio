@@ -83,7 +83,7 @@ The back is a scrolling stack of paper labels. Every control is a piano key at l
 - **Finished episodes:** Hide (the default) or Show. Hidden, the episode dial leaves out played episodes, and the year dial years with none left; the episode just finished stays until the dials move on. Shown, they have check marks and fully played years are passed over. If every episode of a show is hidden, the episode window says "Every episode is finished. Settings can show them." Kept in backups.
 - **Move to a new phone:** Export and Import (section 6). The instructions name the file, with today's date ("radio-backup-2026-12-15.json").
 - **Updates:** "Version N. The radio is kept on this phone, so it opens without the internet." Check for update asks the web site: "This is the newest version.", "No internet. Try again later.", or "A new version is ready." with Update now, which pauses any program (saving its place) and starts the radio again on the new version. A new version found in the background also shows as ready here.
-- **Without the internet:** what is saved and the mark it carries; On (default) and Off; Programs saved after it: 0, 1, 2 (default) or 3 (lowering it deletes the extra copies); "N programs saved, X MB." ("Saving another now." while one downloads); Delete saved programs, confirmed in place. Off stops saving; saved copies still play until deleted. Kept in backups.
+- **Saved programs:** "Programs saved on this phone play even when the internet is out." and the mark they carry; How many to save for each show: 0, 1, 2 (default) or 3, counting only episodes not yet started, with a line under the keys saying what the choice means ("Nothing is saved: programs play only with the internet.", or with copies left "Nothing new is saved. Programs already saved still play until you delete them." / "The next N programs you have not started. A program you have started is saved too, and does not count."). Lowering the number deletes the extra copies; 0 stops saving, and copies already saved still play until deleted. "N programs saved, X MB." ("Saving another now." while one downloads); Delete saved programs, confirmed in place. Kept in backups (older backups: Off becomes 0, "after it" n becomes n, at least 1).
 
 ## 4. Playback behavior
 - When an episode ends: mark it played and **stop**. No autoplay. The player shows "Finished"; the Play button then plays the next episode.
@@ -98,7 +98,7 @@ The back is a scrolling stack of paper labels. Every control is a piano key at l
 
 ## 5. Offline (internet is sometimes unreliable)
 - Installable PWA. The app shell and catalog work with no connection.
-- For each favorite, save the episode in progress (or the one the show opens on) and the next N not yet finished (N set in Settings, default 2). Delete a copy once played (after another episode is loaded), when its show leaves the radio, or to make room for one wanted more. Otherwise keep it, so moving around offline never loses saved programs.
+- For each favorite, save the next N episodes not yet started, from the one the show opens on (N set in Settings, default 2; 0 saves nothing), plus the episode in progress, which does not count. An episode counts as started once it is loaded in the player, so starting one with N = 1 saves the next one. Delete a copy once played (after another episode is loaded), when its show leaves the radio, or to make room for one wanted more. Otherwise keep it, so moving around offline never loses saved programs.
 - Download whole files (archive.org's file servers ignored Range requests in Phase 0). Download one file at a time, only while the app is open. Do not rely on background download.
 - Prefer a saved copy over streaming. Saved copies are in Cache Storage (`radio-audio`, `saved/<episode key>`); `sw.js` plays them back with byte ranges, so seeking works (Phase 0 test 2, method B).
 - Cap saved audio at 500 MB; save the most recently used shows first. Handle quota errors silently and keep streaming.
@@ -183,7 +183,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Shows and episodes have separate dials on the same screen (decided after Phase 0). Choosing and playing share one screen (decided in Phase 2 testing).
 - The phone is an iPhone SE 3rd generation, probably on iOS 27 (check Settings > General > About).
 - Resume rewinds 5 seconds.
-- Offline keeps 3 episodes per favorite, 500 MB at most.
+- Offline keeps 2 not-yet-started episodes per favorite by default (plus the one in progress), 500 MB at most.
 - English only; no sleep timer; no search.
 - The fainter "return" needle lasts 20 seconds of playback after a scrub.
 - Cellular data use is acceptable. Confirmed: Safari on iPhone does not tell web pages whether they are on Wi-Fi or cellular (no `navigator.connection`), so there is no Wi-Fi-only saving.

@@ -535,7 +535,8 @@ body { position: fixed; inset: 0; }
 .move-msg .row-keys { margin-top: 4px; }
 p.move-msg { margin-top: 12px; font-weight: 700; }
 .pkey.small.num { min-width: 56px; }
-#h-ahead { margin-top: 14px; }
+#h-save-count { margin-top: 14px; }
+#save-help { margin-top: 8px; }
 
 /* Error text from index.html, shown only with ?debug in the address. */
 #debug {

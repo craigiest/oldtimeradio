@@ -1,8 +1,9 @@
 // Saving programs for listening without the internet (SPEC section 5).
 //
 // - What to keep comes from the radio (plan()): for each show on the
-//   radio, most recently used first, the episode in progress and the next
-//   two not yet finished. Up to 500 MB in all.
+//   radio, most recently used first, the next N episodes not yet started
+//   (N from Settings; 0 saves none) and the episode in progress. Up to
+//   500 MB in all.
 // - Whole files, one at a time, only while the radio is open.
 // - Kept in Cache Storage under saved/<episode key>; sw.js plays them back.
 // - A copy is deleted once finished, or when its show is taken off the
@@ -22,7 +23,7 @@ const START_DELAY_MS = 3000;
 /**
  * opts:
  *   plan()          Promise of [{ ep, showId }], most wanted first
- *   enabled()       true when saving is on
+ *   enabled()       true when saving is on (the number is not 0)
  *   keepKey()       the episode loaded in the player (never deleted)
  *   done(key, show) true when a saved copy is no longer needed at all
  *                   (finished, or its show is off the radio)

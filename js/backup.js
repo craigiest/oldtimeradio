@@ -71,7 +71,8 @@ export function checkBackup(data, knownShows) {
 
   const played = progress.filter((r) => r.played).length;
   if (typeof s.hideFinished === 'boolean') state.hideFinished = s.hideFinished;
-  if (typeof s.offlineOn === 'boolean') state.offlineOn = s.offlineOn;
-  if ([0, 1, 2, 3].includes(s.saveAhead)) state.saveAhead = s.saveAhead;
+  if ([0, 1, 2, 3].includes(s.savePerShow)) state.savePerShow = s.savePerShow;
+  else if (s.offlineOn === false) state.savePerShow = 0; // backup from an older version
+  else if ([0, 1, 2, 3].includes(s.saveAhead)) state.savePerShow = Math.max(1, s.saveAhead);
   return { progress, state, summary: { episodes: progress.length, played } };
 }

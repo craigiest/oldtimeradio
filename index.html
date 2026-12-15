@@ -11,22 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=31">
+  <link rel="stylesheet" href="css/app.css?v=32">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=31",
-      "./js/dial.js": "./js/dial.js?v=31",
-      "./js/db.js": "./js/db.js?v=31",
-      "./js/programs.js": "./js/programs.js?v=31",
-      "./js/player.js": "./js/player.js?v=31",
-      "./js/settings.js": "./js/settings.js?v=31",
-      "./js/backup.js": "./js/backup.js?v=31",
-      "./js/update.js": "./js/update.js?v=31",
-      "./js/offline.js": "./js/offline.js?v=31"
+      "./js/app.js": "./js/app.js?v=32",
+      "./js/dial.js": "./js/dial.js?v=32",
+      "./js/db.js": "./js/db.js?v=32",
+      "./js/programs.js": "./js/programs.js?v=32",
+      "./js/player.js": "./js/player.js?v=32",
+      "./js/settings.js": "./js/settings.js?v=32",
+      "./js/backup.js": "./js/backup.js?v=32",
+      "./js/update.js": "./js/update.js?v=32",
+      "./js/offline.js": "./js/offline.js?v=32"
     }
   }
   </script>
@@ -110,11 +110,11 @@
             </section>
 
             <section class="label-card" aria-labelledby="h-offline">
-              <h2 id="h-offline">Without the internet</h2>
-              <p>The radio saves the program each show is on, and more after it, so they play without the internet. Saved programs have this mark: <svg class="saved-mark inline" viewBox="0 0 24 24" aria-label="saved mark"><use href="#i-saved"/></svg></p>
-              <div class="row-keys" id="offline-keys"></div>
-              <h3 id="h-ahead">Programs saved after it</h3>
-              <div class="row-keys" id="ahead-keys" role="group" aria-labelledby="h-ahead"></div>
+              <h2 id="h-offline">Saved programs</h2>
+              <p>Programs saved on this phone play even when the internet is out. They have this mark: <svg class="saved-mark inline" viewBox="0 0 24 24" aria-label="saved mark"><use href="#i-saved"/></svg></p>
+              <h3 id="h-save-count">How many to save for each show</h3>
+              <div class="row-keys" id="save-keys" role="group" aria-labelledby="h-save-count"></div>
+              <p id="save-help"></p>
               <p class="move-msg" id="offline-status" aria-live="polite"></p>
               <div class="move-msg" id="offline-msg"></div>
             </section>
@@ -240,7 +240,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=31" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=32" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

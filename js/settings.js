@@ -16,11 +16,9 @@ const REPEAT_TAP_MS = 600;
  *   startOver(id)      erase one show's progress
  *   hideFinished()     true when finished episodes are left off the episode dial
  *   setHideFinished(b) change that
- *   offlineOn()        true when programs are saved for listening offline
- *   setOfflineOn(b)    change that
- *   saveAhead()        how many episodes after the current one are saved
- *   aheadChoices       the numbers offered
- *   setSaveAhead(n)    change that
+ *   savePerShow()      episodes not yet started saved for each show (0: none)
+ *   saveChoices        the numbers offered
+ *   setSavePerShow(n)  change that
  *   offlineInfo()      { count, bytes, busy } of saved programs
  *   deleteSaved()      delete every saved program
  *   version            this release's number
@@ -168,31 +166,26 @@ export function createSettings(opts) {
   }
 
   function renderOffline() {
-    const on = opts.offlineOn();
+    const n = opts.savePerShow();
+    const on = n > 0;
     const { count, bytes, busy } = opts.offlineInfo();
-    const box = $('offline-keys');
+    const box = $('save-keys');
     box.textContent = '';
-    for (const [label, action, pressed] of [['On', 'offline-on', on], ['Off', 'offline-off', !on]]) {
-      const b = key(label, action, null, { aria: `Saving programs ${label.toLowerCase()}` });
-      b.classList.toggle('pressed', pressed);
-      b.setAttribute('aria-pressed', String(pressed));
-      box.appendChild(b);
-    }
-    const ahead = $('ahead-keys');
-    ahead.textContent = '';
-    const n = opts.saveAhead();
-    for (const c of opts.aheadChoices) {
-      const b = key(String(c), 'ahead', String(c), { aria: `Save ${c} after the current program` });
+    for (const c of opts.saveChoices) {
+      const b = key(String(c), 'save-count', String(c), { aria: c ? `Save ${c} for each show` : 'Save none' });
       b.classList.add('num');
       b.classList.toggle('pressed', c === n);
       b.setAttribute('aria-pressed', String(c === n));
-      b.disabled = !on;
-      ahead.appendChild(b);
+      box.appendChild(b);
     }
+    $('save-help').textContent = !on
+      ? (count ? 'Nothing new is saved. Programs already saved still play until you delete them.'
+        : 'Nothing is saved: programs play only with the internet.')
+      : (n === 1 ? 'The next program you have not started.' : `The next ${n} programs you have not started.`) +
+        ' A program you have started is saved too, and does not count.';
     const mb = Math.round(bytes / (1024 * 1024));
     let text = count === 1 ? `1 program saved, ${mb} MB.` : `${count} programs saved, ${mb} MB.`;
-    if (!on) text = `Off: programs play only with the internet. ${text}`;
-    else if (busy) text += ' Saving another now.';
+    if (on && busy) text += ' Saving another now.';
     $('offline-status').textContent = text;
     const msgBox = $('offline-msg');
     msgBox.textContent = '';
@@ -406,11 +399,7 @@ export function createSettings(opts) {
         saved = opts.setHideFinished(action === 'finished-hide');
         break;
       case 'update-now': updateNow(); return;
-      case 'offline-on':
-      case 'offline-off':
-        saved = opts.setOfflineOn(action === 'offline-on');
-        break;
-      case 'ahead': saved = opts.setSaveAhead(Number(id)); break;
+      case 'save-count': saved = opts.setSavePerShow(Number(id)); break;
       case 'offline-delete': confirmingDelete = true; break;
       case 'offline-delete-no': confirmingDelete = false; break;
       case 'offline-delete-yes':
@@ -555,7 +544,7 @@ export function createSettings(opts) {
       pendingImport = null;
     },
     /** Saved programs changed. */
-    refreshOffline() { if ($('offline-keys')) renderOffline(); },
+    refreshOffline() { if ($('save-keys')) renderOffline(); },
     /** Progress changed elsewhere: make the next export current. */
     refreshExport: prepareExport,
   };
