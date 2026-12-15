@@ -213,6 +213,107 @@
         "OTRR_Have_Gun_Singles"
       ],
       "episodeCount": 106
+    },
+    {
+      "id": "jack-benny",
+      "name": "Jack Benny",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Jack_Benny_Singles_1932-1934",
+        "OTRR_Jack_Benny_Singles_1934-1935",
+        "OTRR_Jack_Benny_Singles_1935-1936",
+        "OTRR_Jack_Benny_Singles_1936-1937",
+        "OTRR_Jack_Benny_Singles_1937-1938",
+        "OTRR_Jack_Benny_Singles_1938-1939",
+        "OTRR_Jack_Benny_Singles_1939-1940",
+        "OTRR_Jack_Benny_Singles_1940-1941",
+        "OTRR_Jack_Benny_Singles_1941-1942",
+        "OTRR_Jack_Benny_Singles_1942-1943",
+        "OTRR_Jack_Benny_Singles_1943-1944",
+        "OTRR_Jack_Benny_Singles_1944-1945",
+        "OTRR_Jack_Benny_Singles_1945-1946",
+        "OTRR_Jack_Benny_Singles_1946-1947",
+        "OTRR_Jack_Benny_Singles_1947-1948",
+        "OTRR_Jack_Benny_Singles_1948-1949",
+        "OTRR_Jack_Benny_Singles_1949-1950",
+        "OTRR_Jack_Benny_Singles_1950-1951",
+        "OTRR_Jack_Benny_Singles_1951-1952",
+        "OTRR_Jack_Benny_Singles_1952-1953",
+        "OTRR_Jack_Benny_Singles_1953-1954",
+        "OTRR_Jack_Benny_Singles_1954-1955"
+      ],
+      "episodeCount": 747
+    },
+    {
+      "id": "fibber-mcgee",
+      "name": "Fibber McGee and Molly",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "fibber-mc-gee-and-molly"
+      ],
+      "episodeCount": 1232
+    },
+    {
+      "id": "gildersleeve",
+      "name": "The Great Gildersleeve",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "Otrr_The_Great_Gildersleeve_Singles"
+      ],
+      "episodeCount": 526
+    },
+    {
+      "id": "our-miss-brooks",
+      "name": "Our Miss Brooks",
+      "genre": "Comedy",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Our_Miss_Brooks_Singles"
+      ],
+      "episodeCount": 184
+    },
+    {
+      "id": "dimension-x",
+      "name": "Dimension X",
+      "genre": "Science fiction",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Dimension_X_Singles"
+      ],
+      "episodeCount": 50
+    },
+    {
+      "id": "x-minus-one",
+      "name": "X Minus One",
+      "genre": "Science fiction",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_X_Minus_One_Singles"
+      ],
+      "episodeCount": 122
+    },
+    {
+      "id": "lux",
+      "name": "Lux Radio Theatre",
+      "genre": "Drama",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Lux_Radio_Theater_Singles"
+      ],
+      "episodeCount": 734
+    },
+    {
+      "id": "theater-five",
+      "name": "Theater Five",
+      "genre": "Drama",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Theater_Five_Singles"
+      ],
+      "episodeCount": 256
     }
   ]
 }

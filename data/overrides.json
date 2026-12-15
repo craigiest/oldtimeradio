@@ -137,124 +137,39 @@
     "note": "Episode number and title were run together in the filename."
   },
   "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#034] - High Card [500828 & (510702 not)].mp3": {
-    "title": "High Card",
-    "date": "1950-08-28",
-    "note": "Syndicated copy; filename gives the 1950-08-28 broadcast."
+    "exclude": true,
+    "note": "Syndicated copy of the 1950-08-28 broadcast, which the item also has."
   },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1958-04-06 581 The Eastern-Western Matter [AFRTS].mp3": {
     "title": "The Eastern-Western Matter"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).afpk": {
-    "title": "The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (unedited)",
-    "note": "Filename: YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).afpk"
   },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).mp3": {
     "title": "The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (unedited)",
     "note": "Filename: YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).mp3"
   },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).png": {
-    "title": "The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (unedited)",
-    "note": "Filename: YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions)_spectrogram.png": {
-    "title": "The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (unedited)",
-    "note": "Filename: YTJD 1950-03-21 041 The Man Who Wrote Himself to Death (Stuart Palmer, Writer) (Unedited Drama Portions)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).afpk": {
-    "title": "The Story of the Ten-O-Eight (unedited)",
-    "note": "Filename: YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).afpk"
-  },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).mp3": {
     "title": "The Story of the Ten-O-Eight (unedited)",
     "note": "Filename: YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).mp3"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).png": {
-    "title": "The Story of the Ten-O-Eight (unedited)",
-    "note": "Filename: YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions)_spectrogram.png": {
-    "title": "The Story of the Ten-O-Eight (unedited)",
-    "note": "Filename: YTJD 1950-04-18 045 The Story of the Ten-O-Eight (Unedited Drama Portions)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).afpk": {
-    "title": "The Able Tackitt Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).afpk"
   },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).mp3": {
     "title": "The Able Tackitt Matter (unedited)",
     "note": "Filename: YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).mp3"
   },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).png": {
-    "title": "The Able Tackitt Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions)_spectrogram.png": {
-    "title": "The Able Tackitt Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-02 047 The Able Tackitt Matter (Unedited Drama Portions)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).afpk": {
-    "title": "The Sidney Rykoff Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).afpk"
-  },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).mp3": {
     "title": "The Sidney Rykoff Matter (unedited)",
     "note": "Filename: YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).mp3"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).png": {
-    "title": "The Sidney Rykoff Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions)_spectrogram.png": {
-    "title": "The Sidney Rykoff Matter (unedited)",
-    "note": "Filename: YTJD 1950-05-16 049 The Sidney Rykoff Matter (Unedited Drama Portions)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).afpk": {
-    "title": "The Lillis Bond Matter (unedited)",
-    "note": "Filename: YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).afpk"
   },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).mp3": {
     "title": "The Lillis Bond Matter (unedited)",
     "note": "Filename: YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).mp3"
   },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).png": {
-    "title": "The Lillis Bond Matter (unedited)",
-    "note": "Filename: YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17)_spectrogram.png": {
-    "title": "The Lillis Bond Matter (unedited)",
-    "note": "Filename: YTJD 1951-05-26 097 The Lillis Bond Matter (Unedited Drama Portions) (recorded 51-05-17)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).afpk": {
-    "title": "The Soderbury, Maine Matter (unedited)",
-    "note": "Filename: YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).afpk"
-  },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).mp3": {
     "title": "The Soderbury, Maine Matter (unedited)",
     "note": "Filename: YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).mp3"
   },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).png": {
-    "title": "The Soderbury, Maine Matter (unedited)",
-    "note": "Filename: YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24)_spectrogram.png": {
-    "title": "The Soderbury, Maine Matter (unedited)",
-    "note": "Filename: YTJD 1951-06-02 098 The Soderbury, Maine Matter (Unedited Drama Portions) (recorded 51-05-24)_spectrogram.png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).afpk": {
-    "title": "The Leland Case Matter (unedited)",
-    "note": "Filename: YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).afpk"
-  },
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).mp3": {
     "title": "The Leland Case Matter (unedited)",
     "note": "Filename: YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).mp3"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).png": {
-    "title": "The Leland Case Matter (unedited)",
-    "note": "Filename: YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22).png"
-  },
-  "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22)_spectrogram.png": {
-    "title": "The Leland Case Matter (unedited)",
-    "note": "Filename: YTJD 1951-08-29 111 The Leland Case Matter (Unedited Drama Portions) (recorded 51-08-22)_spectrogram.png"
   },
   "OTRR_Let_George_Do_It_Singles/LGDI 52-03-10 (287) LQ The Darkest Shadow.mp3": {
     "title": "The Darkest Shadow",
@@ -270,5 +185,73 @@
   "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1956-10-24 503 The Phantom Chase Matter - Ep 8 (no script #7 produced) (7th of 9).mp3": {
     "title": "The Phantom Chase Matter - Ep 8",
     "note": "Filename notes no script #7 was produced (7th of 9)."
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-04-08__01_OuterLimit.mp3": {
+    "title": "The Outer Limit"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-06-17__11_ThereWillComeSoftRain-ZeroHour.mp3": {
+    "title": "There Will Come Soft Rains / Zero Hour"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-07-01__13_ALogicNamedJoe.mp3": {
+    "title": "A Logic Named Joe"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-08-04__18_PerigisWonderfulDolls.mp3": {
+    "title": "Perigi's Wonderful Dolls"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-08-18__20_TheMartianChronicals.mp3": {
+    "title": "The Martian Chronicles"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-09-22__25_DrGrimshawsSanitorium.mp3": {
+    "title": "Dr. Grimshaw's Sanitorium"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-11-05__28_TheProfessorWasAThief.mp3": {
+    "title": "The Professor Was a Thief"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1950-11-12__29_Shanghied.mp3": {
+    "title": "Shanghaied"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1951-06-24__38_ChildsPlay.mp3": {
+    "title": "Child's Play"
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3": {
+    "title": "Marionettes, Inc."
+  },
+  "OTRR_Dimension_X_Singles/Dimension_X_1951-08-09__43_Veldt.mp3": {
+    "title": "The Veldt"
+  },
+  "OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-09-16537rMadameCurie.mp3": {
+    "exclude": true,
+    "note": "Second copy of the 1946-09-16 broadcast (r)."
+  },
+  "OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-10-14541rToHaveAndHaveNot.mp3": {
+    "exclude": true,
+    "note": "Second copy of the 1946-10-14 broadcast (r)."
+  },
+  "OTRR_Lux_Radio_Theater_Singles/LuxRadioTheatre46-11-18546Oss.mp3": {
+    "title": "O.S.S."
+  },
+  "OTRR_Theater_Five_Singles/Theater_Five_64-08-07_ep005_The_245000_Dollar_Smile.mp3": {
+    "title": "The 245,000 Dollar Smile"
+  },
+  "fibber-mc-gee-and-molly/FMM 1950-09-19 (627) The Chicken BarBQue.mp3": {
+    "title": "The Chicken Bar-B-Q"
+  },
+  "OTRR_Jack_Benny_Singles_1953-1954/JB 1953-09-27 Jack takes Polly to the psychiatrist.mp3": {
+    "title": "Jack takes Polly to the psychiatrist",
+    "note": "Tag adds: Rerun 101054."
+  },
+  "OTRR_Jack_Benny_Singles_1934-1935/JB 1934-04-27 New Hampshire Through a Keyhole or Lord of the City.mp3": {
+    "exclude": true,
+    "note": "Four-minute fragment, not a whole episode."
+  },
+  "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 45-02-25 (158b) Hattie and Judge Hooker.mp3": {
+    "title": "Hattie and Judge Hooker"
+  },
+  "OTRR_Lux_Radio_Theater_Singles/Lux_Radio_Theatre_48-05-24_617_I_Walk_Alone_no_open__close.mp3": {
+    "title": "I Walk Alone",
+    "note": "Filename: no open & close."
+  },
+  "OTRR_Lux_Radio_Theater_Singles/Lux_Radio_Theatre_42-07-13_360_HM_Pulham_Esq.mp3": {
+    "title": "H.M. Pulham, Esq."
   }
 }

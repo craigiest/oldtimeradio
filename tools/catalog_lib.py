@@ -117,10 +117,10 @@ def strip_name_prefix(s, names):
 
 
 DASHED_DATE = re.compile(r"(?<!\d)(\d\d|\dx|xx)-(\d\d|xx)-(\d\d|xx)", re.I)
-# Whistler notes glued with "ep": "Kaleidoscope_epAFRTS", "..._epEast_Coast_Broadcast".
-# "[AFRTS]", "[Network]", "AFRS#46": recording notes; "[aka-The Racket]": another title.
-BRACKET_NOTE = re.compile(r"\s*\[(FEN-?)?(AFRT?S|Network|EC)\]|\s+(AFRT?S)#\d+$", re.I)
+# "[AFRTS]", "[Network]", "AFRS#46", "(AFRS #65)": recording notes; "[aka-The Racket]": another title.
+BRACKET_NOTE = re.compile(r"\s*\[(FEN-?)?(AFRT?S|Network|EC)\]|\s+(AFRT?S)\s*#\s*\d+$|\s*\((AFRT?S)\s*#\s*\d+\)", re.I)
 AKA = re.compile(r"\s*[\[(]\s*aka\b[\s\-:]*[^\])]*[\])]", re.I)
+# Whistler notes glued with "ep": "Kaleidoscope_epAFRTS", "..._epEast_Coast_Broadcast".
 EP_NOTE = re.compile(r"\s+ep(AFRT?S|East Coast Broadcast|[a-z]+ in opening)$")
 # "1959-06-14", "1946-04-xx": a four-digit year (always 19xx in these shows).
 LONG_DATE = re.compile(r"(?<!\d)19(\d\d)-(\d\d|xx)-(\d\d|xx)", re.I)
@@ -168,8 +168,8 @@ def tidy(t):
     # Recording notes that are not part of the title.
     t = re.sub(r"[\s(]*reused[\s_]+script\)?", "", t, flags=re.I)
     t = re.sub(r"\s*\(\s*\)", "", t)
-    # "Guest - Benny Rubin", "Guest-BennyRubin", "Guest Lana Turner"
-    t = re.sub(r"^Guest\s*[-:]?\s*", "Guest: ", t)
+    # "Guest - Benny Rubin", "Guest-BennyRubin", "Guest Lana Turner", "Guests Fred Allen & Kate Smith"
+    t = re.sub(r"^(Guests?)\b\s*[-:]?\s*", r"\1: ", t)
     # Part numbers: "Pt 06", "Part 5 Of 12", "8 of 8", "Pt_01"
     t = re.sub(r"[\s\-,]*\b(?:Pt|Part)\.?\s*0*(\d+)(?:\s+of\s+\d+)?\s*$", r", Part \1", t, flags=re.I)
     t = re.sub(r"[\s\-,]+0*(\d+)\s+of\s+\d+\s*$", r", Part \1", t, flags=re.I)
@@ -229,10 +229,14 @@ def parse_name(raw, names, camel=True):
             if n.group(1).isdigit():
                 info["number"] = int(n.group(1))
             s = s[n.end():]
+            # Lux marks some numbers with R: "211R_It_Happened_One_Night".
+            if re.match(r"[Rr](?=\s)", s) and n.group(0)[-1:].isdigit():
+                info["notes"].append("R")
+                s = s[1:]
 
     s = AKA.sub("", s)
     for b in BRACKET_NOTE.finditer(s):
-        info["notes"].append((b.group(2) or b.group(3)).upper())
+        info["notes"].append((b.group(2) or b.group(3) or b.group(4)).upper())
     s = BRACKET_NOTE.sub("", s)
     s = re.sub(r"\s*\[Partial\]", " (partial)", s, flags=re.I)
     s = s.rstrip()

@@ -137,7 +137,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 | Science fiction | Dimension X, X Minus One |
 | Drama | Lux Radio Theatre, Theater Five |
 
-**Identifiers seen on archive.org** (check contents before use): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items).
+**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded).
 
 ## 8. Technical
 - Static site: HTML, CSS and vanilla JavaScript. No backend, no framework, no required build step to serve.

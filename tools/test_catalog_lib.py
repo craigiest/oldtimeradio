@@ -59,6 +59,14 @@ class ParseNames(unittest.TestCase):
         t, _ = title_of("LGDI 48-06-28 (094) Mr. Korawski - American [aka-The Racket].mp3", ["LGDI"])
         self.assertEqual(t, "Mr. Korawski - American")
 
+    def test_lux_r_mark_and_afrs_number(self):
+        t, info = title_of("Lux_Radio_Theatre_39-03-20_211R_It_Happened_One_Night.mp3", ["Lux Radio Theatre"])
+        self.assertEqual((t, info["number"]), ("It Happened One Night", 211))
+        t, _ = title_of("Our Miss Brooks 1952-11-16 (184) Walter Gets Expelled (AFRS #120).mp3", ["Our Miss Brooks"])
+        self.assertEqual(t, "Walter Gets Expelled")
+        t, _ = title_of("JB 1938-03-27 Guests Fred Allen & Kate Smith (West).mp3", ["JB"])
+        self.assertEqual(t, "Guests: Fred Allen & Kate Smith (West)")
+
     def test_camel_case_with_glued_number(self):
         t, info = title_of("TheLoneRanger45-05-0919195000Reward.mp3", ["The Lone Ranger"],
                            "The Lone Ranger 45-05-09 (1919) $5000 Reward")
