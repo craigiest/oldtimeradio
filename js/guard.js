@@ -32,8 +32,8 @@ const SEG = 30; // slices along the cover
 // along its length up to the legs (0 at the hinge end, 1 at the legs).
 const WALL = [[0, 0.45], [0.06, 0.7], [0.15, 0.8], [0.35, 0.95], [0.45, 1], [0.55, 0.8], [0.66, 0.6], [0.76, 0.62], [0.86, 1], [1, 1]];
 // The lever: from the nut, tipped up (ON) or down (OFF) from straight out.
-// A slim bat: thin at the collar, a little thicker toward its rounded end.
-const LEVER = { x: 54, y: 74, len: 36, tilt: 36, rBase: 2.3, rTip: 3.6 };
+// A bat: thin at the collar, widening to a big rounded end.
+const LEVER = { x: 54, y: 74, len: 33, tilt: 36, rBase: 3, rTip: 8.5 };
 
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function wallDepth(u) {
@@ -269,7 +269,7 @@ export function createGuardArt(svg) {
       }
     }
 
-    // The lever: a slim chrome bat, its end rounded off.
+    // The lever: a chrome bat, widening to its rounded end.
     {
       const a = (tilt * Math.PI) / 180;
       const base = { x: LEVER.x, y: LEVER.y, z: 0 };

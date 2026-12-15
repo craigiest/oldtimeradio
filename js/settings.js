@@ -592,7 +592,7 @@ export function createSettings(opts) {
   // switch flicked up (an upward flick on each; Enter or Space for keys).
   // Turning the radio to its front locks it again.
   const FLICK_PX = 18;
-  const guard = { open: false, on: false, hint: '' };
+  const guard = { open: false, on: false };
   const lockables = () => document.querySelectorAll('#back-scroll > .label-card:not(.title-card)');
 
   const art = createGuardArt($('guard-art'));
@@ -603,18 +603,13 @@ export function createSettings(opts) {
     $('guard').classList.toggle('switch-on', guard.on);
     for (const el of lockables()) el.inert = !guard.on;
     $('back-scroll').classList.toggle('locked', !guard.on);
-    $('guard-cover').setAttribute('aria-label', guard.open
-      ? 'Red cover, lifted. Flick down to close it.' : 'Red cover, closed. Flick up to lift it.');
-    $('guard-switch').setAttribute('aria-label', guard.on
-      ? 'Settings switch, up: changes allowed. Flick down to lock.' : 'Settings switch, down: locked. Flick up to allow changes.');
+    $('guard-cover').setAttribute('aria-label', guard.open ? 'Red cover, lifted' : 'Red cover, closed');
+    $('guard-switch').setAttribute('aria-label', guard.on ? 'Settings switch, on' : 'Settings switch, off');
     $('guard-switch').disabled = !guard.open;
-    $('guard-text').textContent = guard.hint || (guard.on
-      ? 'Changes allowed. Turning the radio around locks them again.'
-      : guard.open ? 'Now flick the switch up.' : 'Locked. To change settings, flick the red cover up, then the switch.');
+    $('guard-text').textContent = guard.on ? 'Settings enabled' : 'Settings disabled';
   }
 
   function guardMove(what, up) {
-    guard.hint = '';
     if (what === 'cover') {
       if (up) guard.open = true;
       else { guard.open = false; guard.on = false; } // closing the cover pushes the switch down
@@ -627,7 +622,6 @@ export function createSettings(opts) {
   function lockGuard() {
     guard.open = false;
     guard.on = false;
-    guard.hint = '';
     renderGuard(true); // the radio has turned away: no need to watch it close
   }
 
@@ -644,13 +638,7 @@ export function createSettings(opts) {
       start = null;
       if (dy <= -FLICK_PX) guardMove(what, true);
       else if (dy >= FLICK_PX) guardMove(what, false);
-      else {
-        // A tap: say what it needs.
-        guard.hint = what === 'cover'
-          ? (guard.open ? 'Flick the cover down to close it.' : 'Flick the red cover up to lift it.')
-          : (guard.on ? 'Flick the switch down to lock.' : 'Flick the switch up.');
-        renderGuard();
-      }
+      // A tap does nothing: the switch is only for someone who knows it.
     });
     el.addEventListener('pointercancel', () => { start = null; });
     el.addEventListener('keydown', (e) => {
