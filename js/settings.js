@@ -1,5 +1,5 @@
 // Settings, on the back of the radio: favorite shows (drag to reorder,
-// start over, remove), more shows to add, and moving to a new phone
+// reset, remove), more shows to add, and moving to a new phone
 // (export and import).
 // No pop-ups: confirmations appear in place, with one sentence and buttons.
 
@@ -94,12 +94,12 @@ export function createSettings(opts) {
         p.textContent = `Mark every ${name} episode as not played?`;
         body.appendChild(p);
         keys = [
-          key('Start over', 'reset-yes', id, { aria: `Yes, start ${name} over` }),
+          key('Reset', 'reset-yes', id, { aria: `Yes, reset ${name}` }),
           key('Keep', 'reset-no', id),
         ];
       } else {
         keys = [
-          key('Start over', 'reset', id, { aria: `Start ${name} over` }),
+          key('Reset', 'reset', id, { aria: `Reset ${name}` }),
           key('Remove', 'remove', id, { aria: `Remove ${name}`, disabled: favs.length === 1 }),
         ];
       }
