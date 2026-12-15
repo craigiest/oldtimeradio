@@ -14,15 +14,41 @@ const SVG = 'http://www.w3.org/2000/svg';
 const EYE = { x: 120, y: 64, d: 420 }; // the viewer: a little to the right of the middle
 const LIGHT = norm({ x: -0.4, y: -0.7, z: 0.6 }); // from the upper left, in front
 
-// The cover: a channel open at the plate and at the hinge end.
-const COVER = { x0: 32, x1: 76, y0: 26, len: 78, deep: 34, pinZ: 9 };
-const OPEN_DEG = 150; // lifted: up past straight out, leaning back over the plate
+// The cover, as a real one is made: a top with rounded edges, rising from
+// the hinge toward the free end, where it rounds down into an end wall
+// split by a slot into two legs that stand either side of the nut. The
+// lever, pushed away from the hinge as the cover closes, lies out through
+// the slot. The side walls reach down to a shoulder, are cut away in a dip,
+// then reach down again into the legs. The cover turns on a pin high up at
+// its hinge end, held by black tabs standing up from the mount.
+const COVER = { xc: 54, y0: 28, len: 60, w: 20, h0: 30, h1: 44, r: 5, leg: 7, slot: 32, rim: 2.4 };
+const hTop = (u) => COVER.h0 + (COVER.h1 - COVER.h0) * u;
+const PIN = { y: COVER.y0 + 5, z: COVER.h0 - 7 };
+const OPEN_DEG = 115; // lifted: a little past straight out, as a real one stops
+const SEG = 30; // slices along the cover
+// How far a side wall reaches down, as a share of the cover's height there,
+// along its length (0 at the hinge end, 1 at the legs).
+const WALL = [[0, 0.45], [0.06, 0.7], [0.15, 0.8], [0.4, 0.95], [0.5, 1], [0.6, 0.8], [0.7, 0.6], [0.78, 0.62], [0.87, 1], [1, 1]];
 // The lever: from the nut, tipped up (ON) or down (OFF) from straight out.
-const LEVER = { x: 54, y: 74, len: 33, tilt: 30, rBase: 3.2, rTip: 4.2, ball: 8.5 };
+const LEVER = { x: 54, y: 74, len: 33, tilt: 36, rBase: 3.2, rTip: 4.2, ball: 8.5 };
+
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function wallDepth(u) {
+  for (let i = 1; i < WALL.length; i++) {
+    const [u0, d0] = WALL[i - 1];
+    const [u1, d1] = WALL[i];
+    if (u <= u1) return d0 + (d1 - d0) * smooth(u0, u1, u);
+  }
+  return WALL[WALL.length - 1][1];
+}
 
 function norm(v) { const l = Math.hypot(v.x, v.y, v.z); return { x: v.x / l, y: v.y / l, z: v.z / l }; }
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
+const cross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+const neg = (a) => ({ x: -a.x, y: -a.y, z: -a.z });
+const centroid = (pts) => pts.reduce((a, p) => ({ x: a.x + p.x / pts.length, y: a.y + p.y / pts.length, z: a.z + p.z / pts.length }), { x: 0, y: 0, z: 0 });
 const eye3 = { x: EYE.x, y: EYE.y, z: EYE.d };
 
 /** Perspective: where a point appears on the plate, and how much it is enlarged. */
@@ -36,8 +62,8 @@ function hingeTurn(p, deg, pivot = true) {
   const a = (deg * Math.PI) / 180;
   const c = Math.cos(a);
   const s = Math.sin(a);
-  const y0 = pivot ? COVER.y0 : 0;
-  const z0 = pivot ? COVER.pinZ : 0;
+  const y0 = pivot ? PIN.y : 0;
+  const z0 = pivot ? PIN.z : 0;
   const dy = p.y - y0;
   const dz = p.z - z0;
   // Lifting swings the free end out (+z) and up (-y).
@@ -51,7 +77,89 @@ function el(name, attrs, parent) {
   return n;
 }
 
-const shade = (rgb, k) => `rgb(${rgb.map((c) => Math.round(Math.max(0, Math.min(255, c * k)))).join(',')})`;
+const shade = (rgb, k, glint = 0) => `rgb(${rgb.map((c) => Math.round(Math.max(0, Math.min(255, c * k + 255 * glint)))).join(',')})`;
+
+// The cover's faces, closed, each with the normal of its outside.
+const FACES = (() => {
+  const { xc, y0, len, w, h1, r, leg, slot, rim } = COVER;
+  const faces = [];
+  const quad = (pts, hint, kind = 'red') => {
+    let n = norm(cross(sub(pts[1], pts[0]), sub(pts[3], pts[0])));
+    if (!Number.isFinite(n.x)) n = norm(cross(sub(pts[2], pts[1]), sub(pts[2], pts[3])));
+    if (dot(n, hint(centroid(pts))) < 0) n = neg(n);
+    faces.push({ pts, n, kind });
+  };
+  const yEnd = y0 + len;
+  const yWall = yEnd - r;
+
+  // The top and the end wall: a path along the middle of the outside, swept
+  // across with rounded corners.
+  const path = []; // { y, z, ny, nz, end }
+  const slope = norm({ x: 0, y: -(COVER.h1 - COVER.h0) / len, z: 1 });
+  for (let i = 0; i <= SEG; i++) {
+    const y = y0 + ((yWall - y0) * i) / SEG;
+    path.push({ y, z: hTop((y - y0) / len), ny: slope.y, nz: slope.z });
+  }
+  const zc = hTop(1) - r;
+  for (let i = 1; i <= 5; i++) {
+    const a = (Math.PI / 2) * (1 - i / 5);
+    path.push({ y: yWall + r * Math.cos(a), z: zc + r * Math.sin(a), ny: Math.cos(a), nz: Math.sin(a) });
+  }
+  for (const z of [zc - (zc - slot) / 2, slot, slot * 0.66, slot * 0.33, 0]) path.push({ y: yEnd, z, ny: 1, nz: 0, end: true });
+  const across = []; // [x offset, depth below the path]
+  for (let i = 0; i <= 4; i++) { const b = (Math.PI / 2) * (i / 4); across.push([-w + r - r * Math.cos(b), -r + r * Math.sin(b)]); }
+  for (const x of [-(w - leg), 0, w - leg]) across.push([x, 0]);
+  for (let i = 0; i <= 4; i++) { const b = (Math.PI / 2) * (1 - i / 4); across.push([w - r + r * Math.cos(b), -r + r * Math.sin(b)]); }
+  const at = (P, [cx, cd]) => ({ x: xc + cx, y: P.y + cd * P.ny, z: P.z + cd * P.nz });
+  const inside = { x: xc, y: y0 + len / 2, z: 0 };
+  for (let i = 0; i < path.length - 1; i++) {
+    const inSlot = path[i + 1].end && path[i + 1].z < slot && path[i].z <= slot;
+    for (let j = 0; j < across.length - 1; j++) {
+      if (inSlot && Math.abs(across[j][0] + across[j + 1][0]) / 2 < w - leg) continue; // the slot
+      quad([at(path[i], across[j]), at(path[i], across[j + 1]), at(path[i + 1], across[j + 1]), at(path[i + 1], across[j])],
+        (c) => sub(c, inside));
+    }
+  }
+  // The slot's sides and its top, and the legs' feet.
+  for (const side of [-1, 1]) {
+    const x = xc + side * (w - leg);
+    quad([{ x, y: yEnd, z: 0 }, { x, y: yEnd, z: slot }, { x, y: yEnd - rim, z: slot }, { x, y: yEnd - rim, z: 0 }],
+      () => ({ x: -side, y: 0, z: 0 }), 'rim');
+    const xo = xc + side * (w - r);
+    quad([{ x, y: yEnd, z: 0 }, { x: xo, y: yEnd, z: 0 }, { x: xo, y: yEnd - rim, z: 0 }, { x, y: yEnd - rim, z: 0 }],
+      () => ({ x: 0, y: 0, z: -1 }), 'rim');
+  }
+  quad([{ x: xc - w + leg, y: yEnd, z: slot }, { x: xc + w - leg, y: yEnd, z: slot }, { x: xc + w - leg, y: yEnd - rim, z: slot },
+    { x: xc - w + leg, y: yEnd - rim, z: slot }], () => ({ x: 0, y: 0, z: -1 }), 'rim');
+
+  // The side walls, under the rounded edges, down to their shaped lower
+  // edge; and that edge's rounded thickness.
+  for (const side of [-1, 1]) {
+    const x = xc + side * w;
+    const xi = xc + side * (w - rim);
+    for (let i = 0; i < SEG; i++) {
+      const ya = y0 + ((yWall - y0) * i) / SEG;
+      const yb = y0 + ((yWall - y0) * (i + 1)) / SEG;
+      const ua = (ya - y0) / len;
+      const ub = (yb - y0) / len;
+      const ta = hTop(ua) - r;
+      const tb = hTop(ub) - r;
+      const za = hTop(ua) * (1 - wallDepth(ua));
+      const zb = hTop(ub) * (1 - wallDepth(ub));
+      for (let k = 0; k < 3; k++) {
+        const z = (top, bottom, t) => top + (bottom - top) * t;
+        quad([{ x, y: ya, z: z(ta, za, k / 3) }, { x, y: yb, z: z(tb, zb, k / 3) }, { x, y: yb, z: z(tb, zb, (k + 1) / 3) },
+          { x, y: ya, z: z(ta, za, (k + 1) / 3) }], () => ({ x: side, y: 0, z: 0 }));
+      }
+      quad([{ x, y: ya, z: za }, { x, y: yb, z: zb }, { x: xi, y: yb, z: zb }, { x: xi, y: ya, z: za }],
+        () => ({ x: 0, y: 0, z: -1 }), 'rim');
+    }
+  }
+  // The wall's end under the hinge-end corner, and the top's thickness there.
+  quad([{ x: xc - w, y: y0, z: hTop(0) - r }, { x: xc + w, y: y0, z: hTop(0) - r }, { x: xc + w, y: y0, z: hTop(0) },
+    { x: xc - w, y: y0, z: hTop(0) }], () => ({ x: 0, y: -1, z: 0 }), 'rim');
+  return faces;
+})();
 
 export function createGuardArt(svg) {
   const defs = el('defs', {}, svg);
@@ -72,60 +180,77 @@ export function createGuardArt(svg) {
   let tilt = -LEVER.tilt; // degrees from straight out; + up (ON), - down (OFF)
   let anim = 0;
 
-  function coverPanels() {
-    const { x0, x1, y0, len, deep } = COVER;
-    const y1 = y0 + len;
-    const P = (x, y, z) => ({ x, y, z });
-    return [
-      { pts: [P(x0, y0, deep), P(x1, y0, deep), P(x1, y1, deep), P(x0, y1, deep)], n: { x: 0, y: 0, z: 1 }, top: true },
-      { pts: [P(x0, y0, 0), P(x0, y1, 0), P(x0, y1, deep), P(x0, y0, deep)], n: { x: -1, y: 0, z: 0 } },
-      { pts: [P(x1, y0, 0), P(x1, y1, 0), P(x1, y1, deep), P(x1, y0, deep)], n: { x: 1, y: 0, z: 0 } },
-      { pts: [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, deep), P(x0, y1, deep)], n: { x: 0, y: 1, z: 0 } },
-    ];
+  /** Push a face to be drawn: red plastic, darker where its inside shows. */
+  function face(items, pts, n, bead = false) {
+    const mid = centroid(pts);
+    const view = norm(sub(eye3, mid));
+    const outside = dot(n, view) > 0;
+    const m = outside ? n : neg(n);
+    const lit = Math.max(0, dot(m, LIGHT));
+    const glint = Math.pow(Math.max(0, dot(m, norm(add(LIGHT, view)))), 28);
+    const fill = outside
+      ? shade([206, 30, 20], (bead ? 0.62 : 0.5) + 0.62 * lit, 0.32 * glint)
+      : shade([150, 20, 12], 0.6 + 0.35 * lit, 0.15 * glint); // the hollow inside, in shadow
+    const flat = pts.map(project);
+    items.push({
+      depth: Math.hypot(...Object.values(sub(eye3, mid))),
+      paint() {
+        const d = flat.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+        el('polygon', { points: d, fill, stroke: fill, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, layer);
+      },
+    });
   }
 
-  function draw() {
-    layer.textContent = '';
-    const items = []; // { depth, paint(), lever? }, drawn farthest first
-
-    // The cover's panels: whichever side faces the viewer.
-    for (const panel of coverPanels()) {
-      const pts = panel.pts.map((p) => hingeTurn(p, cover));
-      const n = hingeTurn(panel.n, cover, false);
-      const mid = pts.reduce((a, p) => ({ x: a.x + p.x / 4, y: a.y + p.y / 4, z: a.z + p.z / 4 }), { x: 0, y: 0, z: 0 });
-      const outside = dot(n, sub(eye3, mid)) > 0;
-      const lit = Math.max(0, dot(outside ? n : { x: -n.x, y: -n.y, z: -n.z }, LIGHT));
-      const fill = outside
-        ? shade([214, 32, 22], 0.55 + 0.6 * lit)
-        : shade([176, 24, 15], 0.62 + 0.3 * lit); // the hollow inside, a little in shadow
+  /** A dark box (the hinge bracket): the faces that look toward the viewer. */
+  function box(items, [x0, x1], [y0, y1], [z0, z1], turn) {
+    const P = (x, y, z) => (turn ? hingeTurn({ x, y, z }, cover) : { x, y, z });
+    const faces = [
+      [[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], { x: 0, y: 0, z: 1 }],
+      [[P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], { x: 0, y: 1, z: 0 }],
+      [[P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], { x: 0, y: -1, z: 0 }],
+      [[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], { x: 1, y: 0, z: 0 }],
+      [[P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)], { x: -1, y: 0, z: 0 }],
+    ];
+    for (const [pts, n0] of faces) {
+      const n = turn ? hingeTurn(n0, cover, false) : n0;
+      const mid = centroid(pts);
+      if (dot(n, sub(eye3, mid)) <= 0) continue;
+      const lit = Math.max(0, dot(n, LIGHT));
+      const fill = shade([46, 46, 46], 0.55 + 0.7 * lit);
       const flat = pts.map(project);
       items.push({
         depth: Math.hypot(...Object.values(sub(eye3, mid))),
         paint() {
-          const d = flat.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
-          el('polygon', { points: d, fill, stroke: fill, 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, layer);
-          if (panel.top && outside) {
-            // A highlight down the middle of the face, like the chrome-red cover.
-            const a = (t) => ({ x: flat[0].x + (flat[1].x - flat[0].x) * t, y: flat[0].y + (flat[1].y - flat[0].y) * t });
-            const b = (t) => ({ x: flat[3].x + (flat[2].x - flat[3].x) * t, y: flat[3].y + (flat[2].y - flat[3].y) * t });
-            const band = [a(0.42), a(0.56), b(0.56), b(0.42)].map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
-            el('polygon', { points: band, fill: '#ffffff', opacity: 0.28 }, layer);
-          }
+          el('polygon', { points: flat.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' '), fill, stroke: fill, 'stroke-width': 0.5 }, layer);
         },
       });
     }
+  }
 
-    // The hinge pin, through the cover's walls.
-    {
-      const pa = project({ x: COVER.x0 - 3, y: COVER.y0, z: COVER.pinZ });
-      const pb = project({ x: COVER.x1 + 3, y: COVER.y0, z: COVER.pinZ });
-      const r = 3.2 * pa.s;
-      items.push({
-        depth: Math.hypot(...Object.values(sub(eye3, { x: (COVER.x0 + COVER.x1) / 2, y: COVER.y0, z: COVER.pinZ - 1 }))),
-        paint() {
-          el('rect', { x: pa.x, y: pa.y - r, width: pb.x - pa.x, height: 2 * r, rx: r, fill: 'url(#g-pin)' }, layer);
-        },
-      });
+  function draw() {
+    layer.textContent = '';
+    const items = []; // { depth, paint() }, drawn farthest first
+
+    // The cover, turned on the hinge.
+    for (const f of FACES) face(items, f.pts.map((p) => hingeTurn(p, cover)), hingeTurn(f.n, cover, false), f.kind === 'rim');
+
+    // The hinge: a black tab standing up outside each wall, the pin through
+    // them, its head showing on the outside.
+    const { xc, w } = COVER;
+    for (const side of [-1, 1]) {
+      const xa = xc + side * (w + 0.6);
+      const xb = xc + side * (w + 3.6);
+      box(items, [Math.min(xa, xb), Math.max(xa, xb)], [PIN.y - 6, PIN.y + 6], [0, PIN.z + 5], false);
+      const head = { x: xb + side * 0.8, y: PIN.y, z: PIN.z };
+      if (dot({ x: side, y: 0, z: 0 }, sub(eye3, head)) > 0) {
+        const c = project(head);
+        items.push({
+          depth: Math.hypot(...Object.values(sub(eye3, head))) - 0.5,
+          paint() {
+            el('ellipse', { cx: c.x, cy: c.y, rx: 1.4 * c.s, ry: 2.8 * c.s, fill: 'url(#g-pin)' }, layer);
+          },
+        });
+      }
     }
 
     // The lever: a tapered chrome shaft with a ball on its end.
@@ -171,13 +296,8 @@ export function createGuardArt(svg) {
       });
     }
 
-    // The lever is under the cover until the cover has swung up past the
-    // lever's tip, and in front of it after; the rest goes farthest first.
     items.sort((p, q) => q.depth - p.depth);
-    const under = cover < 70;
-    const lever = items.filter((it) => it.lever);
-    const rest = items.filter((it) => !it.lever);
-    for (const it of under ? [...lever, ...rest] : [...rest, ...lever]) it.paint();
+    for (const it of items) it.paint();
   }
 
   /** Move to the given state, turning there unless `jump`. */

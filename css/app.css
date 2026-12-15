@@ -701,9 +701,9 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-.guard-switch { left: 26px; top: 30px; width: 56px; height: 86px; }
-.guard-cover { left: 26px; top: 20px; width: 56px; height: 94px; }
-.cover-open .guard-cover { top: -62px; height: 86px; } /* the lifted cover, above the mount */
+.guard-switch { left: 26px; top: 40px; width: 56px; height: 74px; }
+.guard-cover { left: 26px; top: 22px; width: 56px; height: 82px; }
+.cover-open .guard-cover { top: -22px; height: 62px; } /* the lifted cover, standing out from its hinge */
 .guard-switch:focus-visible, .guard-cover:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 8px; }
 .guard-text {
   flex: 1 1 auto;
