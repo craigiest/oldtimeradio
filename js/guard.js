@@ -1,6 +1,6 @@
 // The guarded switch at the top of the back, drawn in perspective.
 //
-// The lever, its ball and the red cover are worked out here as 3D shapes,
+// The lever and the red cover are worked out here as 3D shapes,
 // projected to 2D and drawn into an SVG, farthest first. Each frame decides
 // which side of each panel of the cover faces the viewer (red outside, dark
 // inside), so nothing depends on a browser's 3D transforms, which Safari
@@ -32,7 +32,8 @@ const SEG = 30; // slices along the cover
 // along its length up to the legs (0 at the hinge end, 1 at the legs).
 const WALL = [[0, 0.45], [0.06, 0.7], [0.15, 0.8], [0.35, 0.95], [0.45, 1], [0.55, 0.8], [0.66, 0.6], [0.76, 0.62], [0.86, 1], [1, 1]];
 // The lever: from the nut, tipped up (ON) or down (OFF) from straight out.
-const LEVER = { x: 54, y: 74, len: 33, tilt: 36, rBase: 3.2, rTip: 4.2, ball: 8.5 };
+// A slim bat: thin at the collar, a little thicker toward its rounded end.
+const LEVER = { x: 54, y: 74, len: 36, tilt: 36, rBase: 2.3, rTip: 3.6 };
 
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function wallDepth(u) {
@@ -268,7 +269,7 @@ export function createGuardArt(svg) {
       }
     }
 
-    // The lever: a tapered chrome shaft with a ball on its end.
+    // The lever: a slim chrome bat, its end rounded off.
     {
       const a = (tilt * Math.PI) / 180;
       const base = { x: LEVER.x, y: LEVER.y, z: 0 };
@@ -304,9 +305,9 @@ export function createGuardArt(svg) {
       });
       items.push({
         lever: true,
-        depth: Math.hypot(...Object.values(sub(eye3, tip))) - LEVER.ball,
+        depth: Math.hypot(...Object.values(sub(eye3, tip))) - LEVER.rTip,
         paint() {
-          el('circle', { cx: T.x, cy: T.y, r: LEVER.ball * T.s, fill: 'url(#g-ball)' }, layer);
+          el('circle', { cx: T.x, cy: T.y, r: LEVER.rTip * T.s, fill: 'url(#g-ball)' }, layer);
         },
       });
     }
