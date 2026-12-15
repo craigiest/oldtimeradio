@@ -624,7 +624,13 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
 .setting-dial { width: 180px; margin: 12px 0 6px; }
 
 /* ---------- The guard at the top of the back ----------
-   A brushed metal plate with a toggle switch under a hinged red cover. */
+   A brushed aluminium plate with a chrome toggle switch on a black mount,
+   under a red hinged cover. The lever and the cover are drawn in
+   perspective, seen a little from the lower right: the lever sticks out of
+   the plate, tipped toward ON or OFF; the cover is a channel with depth,
+   hinged at the top, that swings up and out when lifted. The cover is drawn
+   after the lever and is always nearer the viewer where they overlap, so no
+   depth sorting is needed between them. */
 .guard {
   flex: 0 0 auto;
   display: flex;
@@ -632,71 +638,145 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
   gap: 12px;
 }
 .guard-plate {
+  --nut-y: 66px; /* where the lever comes out of the plate */
   position: relative;
-  flex: 0 0 96px;
-  height: 104px;
-  border-radius: 8px;
+  flex: 0 0 108px;
+  height: 124px;
+  border-radius: 6px;
   background:
-    repeating-linear-gradient(90deg, #ffffff0d 0 1px, #0000 1px 3px),
-    linear-gradient(#b9b4aa, #8d887e);
-  box-shadow: inset 0 1px 0 #fff8, inset 0 -2px 3px #0005, 0 2px 4px #0009;
-  perspective: 400px;
+    repeating-linear-gradient(90deg, #ffffff14 0 1px, #0000 1px 2px, #00000008 2px 3px),
+    linear-gradient(160deg, #e3e1dc, #b9b6ae 55%, #a19d94);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px #0004, 0 2px 5px #000a;
+  perspective: 300px;
+  perspective-origin: 100% 42%;
 }
-/* The switch: a round boss with a metal lever, down when locked. */
-.guard-slot {
+.guard-plate .screw {
   position: absolute;
-  left: 50%; top: 50%;
-  width: 34px; height: 34px;
-  margin: -17px 0 0 -17px;
+  width: 8px; height: 8px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #e9e6df, #77736b 70%, #4a4740);
-  box-shadow: 0 1px 2px #0008;
+  background: radial-gradient(circle at 40% 35%, #f2f0ea, #8c887f 65%, #5b5850);
+  box-shadow: inset 0 0 0 1px #0003;
 }
+.guard-plate .s1 { left: 6px; top: 6px; }
+.guard-plate .s2 { right: 6px; top: 6px; }
+.guard-plate .s3 { left: 6px; bottom: 6px; }
+.guard-plate .s4 { right: 6px; bottom: 6px; }
+.guard-plate .mark {
+  position: absolute;
+  left: 4px;
+  font: 700 9px/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: #1c1c1c;
+}
+.guard-plate .mark.on { top: 30px; }
+.guard-plate .mark.off { top: 92px; }
+.guard-plate .mount {
+  position: absolute;
+  left: 32px; top: 24px;
+  width: 44px; height: 84px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #121212, #2a2a2a 50%, #111);
+  box-shadow: 0 1px 2px #0009, inset 0 1px 0 #ffffff1a;
+}
+/* The bushing: a chrome hex nut around a threaded collar. */
+.guard-plate .nut {
+  position: absolute;
+  left: 40px; top: calc(var(--nut-y) - 14px);
+  width: 28px; height: 28px;
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background:
+    radial-gradient(circle, #6d6a63 0 7px, #d9d6cf 8px 9px, #0000 10px),
+    linear-gradient(150deg, #fbfaf7, #a9a59c 45%, #6f6c65 60%, #d7d4cc);
+}
+/* The lever: a chrome bat. It starts flat on the plate pointing up from
+   the nut and is turned out of the plate about its root: 62° up (ON) or
+   118° (OFF, tipped down past straight out). */
+.guard-plate .lever {
+  position: absolute;
+  left: 49px; top: calc(var(--nut-y) - 38px);
+  width: 10px; height: 38px;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(90deg, #5f5c56, #f7f6f2 40%, #c9c6bf 60%, #6d6a63);
+  transform-origin: 50% 100%;
+  transform: rotateX(-118deg);
+  transition: transform 0.16s cubic-bezier(.3, 1.4, .6, 1);
+  pointer-events: none;
+}
+.guard-plate .lever::before { /* the rounded tip of the bat */
+  content: '';
+  position: absolute;
+  left: -2px; top: -4px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff, #c4c1ba 45%, #6a675f);
+}
+.switch-on .guard-plate .lever { transform: rotateX(-62deg); }
 .guard-switch {
   position: absolute;
-  left: 50%; top: 8px;
-  width: 56px; height: 88px;
-  margin-left: -28px;
+  left: 26px; top: 18px;
+  width: 56px; height: 96px;
   padding: 0;
   border: 0;
   background: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-.guard-switch .lever {
-  position: absolute;
-  left: 50%; top: 44px;
-  width: 12px; height: 38px;
-  margin-left: -6px;
-  border-radius: 6px 6px 7px 7px;
-  background: linear-gradient(90deg, #6c6961, #f4f1ea 45%, #9a968d);
-  box-shadow: 0 2px 3px #0009;
-  transform-origin: 50% 0;
-  transition: transform 0.18s ease-out;
-}
-.switch-on .guard-switch .lever { transform: rotate(180deg); }
 .guard-switch:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 8px; }
-/* The cover: translucent red, hinged at the top; lifted, it stands up. */
+/* The cover: a red channel 30px deep, hinged across the top of the mount. */
 .guard-cover {
+  --deep: 34px;
   position: absolute;
-  left: 8px; right: 8px; top: 8px; bottom: 8px;
+  left: 32px; top: 26px;
+  width: 44px; height: 76px;
   padding: 0;
-  border: 2px solid #7a0f0a;
-  border-radius: 8px 8px 10px 10px;
-  background:
-    linear-gradient(#ffffff40, #0000 30%),
-    linear-gradient(#d8261c, #a3150e);
-  box-shadow: 0 3px 5px #000a, inset 0 0 0 2px #ff6a5233;
+  border: 0;
+  background: none;
+  transform-style: preserve-3d;
   transform-origin: 50% 0;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.28s cubic-bezier(.3, 1.25, .6, 1);
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-.cover-open .guard-cover {
-  transform: translateY(-6px) rotateX(-165deg);
-  background: linear-gradient(#8f120c, #6e0d08);
+.cover-open .guard-cover { transform: rotateX(-150deg); }
+.guard-cover > span { position: absolute; display: block; }
+.guard-cover .cv-top { /* the face, raised above the plate */
+  inset: 0;
+  border-radius: 4px 4px 10px 10px;
+  transform: translateZ(var(--deep));
+  background:
+    linear-gradient(90deg, #0000 38%, #ffffff55 46%, #ffffff22 54%, #0000 62%),
+    linear-gradient(90deg, #7d0c07, #e0281d 30%, #ff5a46 48%, #c4190f 70%, #6c0a06);
+  box-shadow: inset 0 -3px 4px #0005;
 }
+.guard-cover .cv-left, .guard-cover .cv-right {
+  top: 0;
+  width: var(--deep); height: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #5a0805, #b5160d);
+}
+.guard-cover .cv-left { left: 0; }
+.guard-cover .cv-right { left: 100%; }
+.guard-cover .cv-end {
+  left: 0; top: 100%;
+  width: 100%; height: var(--deep);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(#6e0a06, #c81c12);
+}
+.cover-open .guard-cover .cv-top { box-shadow: inset 0 3px 6px #0006; }
 .guard-cover:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+/* The hinge pin across the top of the mount. */
+.guard-plate .hinge {
+  position: absolute;
+  left: 30px; top: 21px;
+  width: 48px; height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(#f4f2ed, #8d8a82 60%, #4f4c46);
+  box-shadow: 0 1px 1px #0008;
+  pointer-events: none;
+}
 .guard-text {
   flex: 1 1 auto;
   margin: 0;

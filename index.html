@@ -11,22 +11,22 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=55">
+  <link rel="stylesheet" href="css/app.css?v=56">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=55",
-      "./js/dial.js": "./js/dial.js?v=55",
-      "./js/db.js": "./js/db.js?v=55",
-      "./js/programs.js": "./js/programs.js?v=55",
-      "./js/player.js": "./js/player.js?v=55",
-      "./js/settings.js": "./js/settings.js?v=55",
-      "./js/backup.js": "./js/backup.js?v=55",
-      "./js/update.js": "./js/update.js?v=55",
-      "./js/offline.js": "./js/offline.js?v=55"
+      "./js/app.js": "./js/app.js?v=56",
+      "./js/dial.js": "./js/dial.js?v=56",
+      "./js/db.js": "./js/db.js?v=56",
+      "./js/programs.js": "./js/programs.js?v=56",
+      "./js/player.js": "./js/player.js?v=56",
+      "./js/settings.js": "./js/settings.js?v=56",
+      "./js/backup.js": "./js/backup.js?v=56",
+      "./js/update.js": "./js/update.js?v=56",
+      "./js/offline.js": "./js/offline.js?v=56"
     }
   }
   </script>
@@ -90,9 +90,17 @@
                anything on the back can be changed. -->
           <div class="guard" id="guard">
             <div class="guard-plate">
-              <div class="guard-slot" aria-hidden="true"></div>
-              <button class="guard-switch" id="guard-switch" aria-label="Settings switch, down: locked. Flick up to allow changes."><span class="lever"></span></button>
-              <button class="guard-cover" id="guard-cover" aria-label="Red cover, closed. Flick up to lift it."></button>
+              <span class="screw s1" aria-hidden="true"></span><span class="screw s2" aria-hidden="true"></span>
+              <span class="screw s3" aria-hidden="true"></span><span class="screw s4" aria-hidden="true"></span>
+              <span class="mark on" aria-hidden="true">ON</span><span class="mark off" aria-hidden="true">OFF</span>
+              <span class="mount" aria-hidden="true"></span>
+              <span class="nut" aria-hidden="true"></span>
+              <span class="lever" aria-hidden="true"></span>
+              <button class="guard-switch" id="guard-switch" aria-label="Settings switch, down: locked. Flick up to allow changes."></button>
+              <button class="guard-cover" id="guard-cover" aria-label="Red cover, closed. Flick up to lift it.">
+                <span class="cv-top"></span><span class="cv-left"></span><span class="cv-right"></span><span class="cv-end"></span>
+              </button>
+              <span class="hinge" aria-hidden="true"></span>
             </div>
             <p class="guard-text" id="guard-text" aria-live="polite"></p>
           </div>
@@ -280,7 +288,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=55" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=56" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>
