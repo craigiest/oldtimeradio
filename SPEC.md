@@ -75,7 +75,9 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Scrubbing works while paused and does not start or stop audio.
 
 ### 3.4 Settings (the back of the radio)
-A swipe across at least half the width of the speaker grille turns the radio around (a 3D flip; no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. It turns in the direction of the swipe. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe anywhere on the back turns it around again, also in the swipe's direction. There is no Done button. Audio keeps playing.
+A swipe across at least half the width of the speaker grille turns the radio around (no animation with Reduce Motion) to its back: dark hardboard with vent holes and a paper label. It turns in the direction of the swipe. A short or slow swipe does nothing, so the listener is unlikely to turn it by accident. A swipe anywhere on the back turns it around again, also in the swipe's direction. There is no Done button. Audio keeps playing.
+
+The turn: the whole wooden cabinet, wood and all, turns edge-on over a black background, then the other side turns in from edge-on. Each side is drawn on its own, so neither shows mirrored partway through.
 The back is a scrolling stack of paper labels. Every control is a piano key at least 56 px tall.
 - **Shows on the radio:** the favorites in dial order. Each has a handle (three lines, 56 px) to drag it up or down; the other shows make room, and the list scrolls when the show is carried near its top or bottom. Arrow keys on the handle do the same for VoiceOver and keyboards. Each also has Reset and Remove (the last show cannot be removed). Changes reach the show dial at once; if the show on the dial is removed, the dial moves to the first show.
   - Reset asks in place, "Mark every Suspense episode as not played?", with Reset and Keep. It erases that show's progress and its last episode; if one of its episodes is loaded, it stops.

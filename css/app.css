@@ -24,7 +24,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  background: var(--wood);
+  background: #000;
   color: var(--text);
   font: 18px/1.3 -apple-system, system-ui, "Helvetica Neue", sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -36,10 +36,23 @@ html, body {
 body { position: fixed; inset: 0; }
 
 /* ---------- Wood cabinet, brass trim, dark interior ---------- */
+/* The radio stands on black; each face is a whole wooden box, so turning
+   the radio around turns the wood with it. */
 .cabinet {
   height: 100%;
+  background: #000;
+  perspective: 1200px;
+}
+.flipper {
+  position: relative;
+  height: 100%;
+}
+.face {
+  position: absolute;
+  inset: 0;
   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
     max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border-radius: 14px;
   background-color: var(--wood);
   background-image:
     radial-gradient(140% 50% at 20% 0%, #ffffff1f 0%, #0000 55%),
@@ -47,29 +60,12 @@ body { position: fixed; inset: 0; }
     repeating-linear-gradient(91deg, #0000 0 7px, #5a210f22 7px 9px, #0000 9px 19px, #c0643c1a 19px 22px, #0000 22px 31px),
     repeating-linear-gradient(89deg, #0000 0 23px, #3d16081c 23px 24px, #0000 24px 47px),
     linear-gradient(#9b4a2a, #82381d 60%, #6e2e17);
-  perspective: 1400px;
 }
-
-/* Front and back of the radio; a swipe across the grille turns it around. */
-.flipper {
-  position: relative;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(.4, .1, .2, 1);
-}
-.face {
-  position: absolute;
-  inset: 0;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  /* Safari can still draw parts of a face that has turned away, so each
-     face is also hidden outright at the halfway point of the turn. */
-  transition: visibility 0s linear 0.35s;
-}
-.face.back { transform: rotateY(180deg); visibility: hidden; }
+/* Only one face is ever drawn: js/app.js turns one away edge-on, swaps,
+   and turns the other in, so no browser has to hide a face's back. */
+.face.back { visibility: hidden; }
 .flipper.flipped .front { visibility: hidden; }
 .flipper.flipped .back { visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .flipper, .face { transition: none; } }
 
 .case {
   height: 100%;

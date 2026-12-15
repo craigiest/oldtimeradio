@@ -594,20 +594,41 @@ onKey($('k-fwd'), () => player.seekBy(30));
 // back turns it around again.
 const SWIPE_FRACTION = 0.5; // of the area's width
 const SWIPE_MAX_MS = 1200;
-let turn = 0; // degrees; a multiple of 180 (even multiple = front showing)
+const FLIP_HALF_MS = 320; // turning away edge-on, then turning in
+let back = false;
+let flipping = false;
 
-const showingBack = () => Math.abs(turn / 180) % 2 === 1;
+const showingBack = () => back;
 
-function flip(dir) {
-  turn += dir * 180;
-  const back = showingBack();
-  $('flipper').style.transform = `rotateY(${turn}deg)`;
-  $('flipper').classList.toggle('flipped', back);
+/** Turn the radio around: dir 1 turns it to the right, -1 to the left. */
+async function flip(dir) {
+  if (flipping) return;
+  flipping = true;
+  const out = back ? $('back') : $('front');
+  const into = back ? $('front') : $('back');
+  back = !back;
   $('front').inert = back;
   $('back').inert = !back;
   $('front').setAttribute('aria-hidden', back ? 'true' : 'false');
   $('back').setAttribute('aria-hidden', back ? 'false' : 'true');
-  if (back) { $('back-scroll').scrollTop = 0; settings.open(); } else settings.close();
+  if (back) { $('back-scroll').scrollTop = 0; settings.open(); } // drawn while still hidden
+  const moving = !!out.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let away = null;
+  if (moving) {
+    away = out.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${dir * 90}deg)` }],
+      { duration: FLIP_HALF_MS, easing: 'cubic-bezier(.5, 0, 1, .6)', fill: 'forwards' });
+    await away.finished.catch(() => {});
+  }
+  // Edge-on: start the other face edge-on too, then swap which one is drawn.
+  const toward = moving
+    ? into.animate([{ transform: `rotateY(${-dir * 90}deg)` }, { transform: 'rotateY(0deg)' }],
+      { duration: FLIP_HALF_MS, easing: 'cubic-bezier(0, .4, .5, 1)', fill: 'backwards' })
+    : null;
+  $('flipper').classList.toggle('flipped', back);
+  if (away) away.cancel();
+  if (toward) await toward.finished.catch(() => {});
+  if (!back) settings.close();
+  flipping = false;
 }
 
 // A swipe is judged from where the finger went down to where it came up.
