@@ -1,9 +1,10 @@
-// Settings, on the back of the radio: favorite shows and their order,
-// starting a show over, and moving to a new phone (export and import).
+// Settings, on the back of the radio: favorite shows (drag to reorder,
+// start over, remove), more shows to add, and moving to a new phone
+// (export and import).
 // No pop-ups: confirmations appear in place, with one sentence and buttons.
 
 import { readEverything, replaceEverything } from './db.js';
-import { makeBackup, backupFile, checkBackup } from './backup.js';
+import { makeBackup, backupFile, backupFileName, checkBackup } from './backup.js';
 
 const REPEAT_TAP_MS = 600;
 
@@ -18,7 +19,7 @@ export function createSettings(opts) {
   const $ = (id) => document.getElementById(id);
   const favList = $('fav-list');
   const moreList = $('more-list');
-  const resetList = $('reset-list');
+  const scroller = $('back-scroll');
   const msg = $('move-msg');
   const fileInput = $('import-file');
 
@@ -69,13 +70,45 @@ export function createSettings(opts) {
   function renderFavorites() {
     const favs = opts.favorites();
     favList.textContent = '';
-    favs.forEach((id, i) => {
+    favs.forEach((id) => {
       const name = nameOf(id);
-      favList.appendChild(row(name, [
-        key('', 'up', id, { icon: 'up', aria: `Move ${name} up`, disabled: i === 0 }),
-        key('', 'down', id, { icon: 'down', aria: `Move ${name} down`, disabled: i === favs.length - 1 }),
-        key('Remove', 'remove', id, { aria: `Remove ${name}`, disabled: favs.length === 1 }),
-      ]));
+      const li = document.createElement('li');
+      li.className = 'row fav';
+      li.dataset.id = id;
+      const grip = document.createElement('button');
+      grip.className = 'grip';
+      grip.dataset.id = id;
+      grip.setAttribute('aria-label', `Move ${name}. Drag up or down, or use the arrow keys.`);
+      grip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grip"/></svg>';
+      li.appendChild(grip);
+      const body = document.createElement('div');
+      body.className = 'row-body';
+      const n = document.createElement('div');
+      n.className = 'row-name';
+      n.textContent = name;
+      body.appendChild(n);
+      let keys;
+      if (confirmingReset === id) {
+        const p = document.createElement('p');
+        p.className = 'row-note';
+        p.textContent = `Mark every ${name} episode as not played?`;
+        body.appendChild(p);
+        keys = [
+          key('Start over', 'reset-yes', id, { aria: `Yes, start ${name} over` }),
+          key('Keep', 'reset-no', id),
+        ];
+      } else {
+        keys = [
+          key('Start over', 'reset', id, { aria: `Start ${name} over` }),
+          key('Remove', 'remove', id, { aria: `Remove ${name}`, disabled: favs.length === 1 }),
+        ];
+      }
+      const k = document.createElement('div');
+      k.className = 'row-keys';
+      keys.forEach((x) => k.appendChild(x));
+      body.appendChild(k);
+      li.appendChild(body);
+      favList.appendChild(li);
     });
   }
 
@@ -104,25 +137,9 @@ export function createSettings(opts) {
     }
   }
 
-  function renderReset() {
-    resetList.textContent = '';
-    for (const id of opts.favorites()) {
-      const name = nameOf(id);
-      if (confirmingReset === id) {
-        resetList.appendChild(row(name, [
-          key('Start over', 'reset-yes', id, { aria: `Yes, start ${name} over` }),
-          key('Keep', 'reset-no', id),
-        ], `Mark every ${name} episode as not played?`));
-      } else {
-        resetList.appendChild(row(name, [key('Start over', 'reset', id, { aria: `Start ${name} over` })]));
-      }
-    }
-  }
-
   function renderAll() {
     renderFavorites();
     renderMore();
-    renderReset();
   }
 
   // ---- messages for moving to a new phone ----
@@ -242,12 +259,6 @@ export function createSettings(opts) {
       default: break;
     }
     switch (action) {
-      case 'up':
-        if (i > 0) { [favs[i - 1], favs[i]] = [favs[i], favs[i - 1]]; saved = opts.setFavorites(favs); }
-        break;
-      case 'down':
-        if (i >= 0 && i < favs.length - 1) { [favs[i + 1], favs[i]] = [favs[i], favs[i + 1]]; saved = opts.setFavorites(favs); }
-        break;
       case 'remove':
         if (favs.length > 1) saved = opts.setFavorites(favs.filter((x) => x !== id));
         break;
@@ -265,17 +276,118 @@ export function createSettings(opts) {
       default: return;
     }
     renderAll();
-    focusAfter(action, id);
     if (saved) Promise.resolve(saved).then(prepareExport); // keep the backup current
   });
   fileInput.addEventListener('change', fileChosen);
 
-  // Keep VoiceOver (and the eye) on the show that just moved.
-  function focusAfter(action, id) {
-    if (action !== 'up' && action !== 'down') return;
-    const b = favList.querySelector(`button[data-action="${action}"][data-id="${CSS.escape(id)}"]`);
-    if (b && !b.disabled) b.focus({ preventScroll: true });
+  // ---- dragging a show to a new place ----
+
+  /** Move the show at index `from` to index `to`, save, and redraw. */
+  function moveShow(from, to) {
+    const favs = opts.favorites().slice();
+    if (to === from || from < 0 || to < 0 || to >= favs.length) return null;
+    const [id] = favs.splice(from, 1);
+    favs.splice(to, 0, id);
+    const saved = opts.setFavorites(favs);
+    renderAll();
+    Promise.resolve(saved).then(prepareExport);
+    return id;
   }
+
+  const EDGE = 56; // px from the list's top or bottom where it scrolls by itself
+  let drag = null;
+
+  favList.addEventListener('pointerdown', (e) => {
+    const grip = e.target.closest('.grip');
+    if (!grip || drag || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault();
+    const rows = [...favList.children];
+    const li = grip.closest('li');
+    const from = rows.indexOf(li);
+    const boxes = rows.map((r) => { const b = r.getBoundingClientRect(); return { top: b.top, h: b.height }; });
+    drag = { id: e.pointerId, grip, li, rows, from, to: from, boxes, startY: e.clientY, y: e.clientY,
+      startScroll: scroller.scrollTop, raf: 0 };
+    confirmingReset = null;
+    grip.setPointerCapture(e.pointerId);
+    li.classList.add('dragging');
+    autoScroll();
+  });
+
+  function layout() {
+    const d = drag;
+    const dy = d.y - d.startY + (scroller.scrollTop - d.startScroll);
+    const first = d.boxes[0];
+    const last = d.boxes[d.boxes.length - 1];
+    const me = d.boxes[d.from];
+    // Keep the lifted show within the list.
+    const minDy = first.top - me.top;
+    const maxDy = last.top + last.h - (me.top + me.h);
+    const cdy = Math.max(minDy, Math.min(maxDy, dy));
+    d.li.style.transform = `translateY(${cdy}px)`;
+    const center = me.top + me.h / 2 + cdy;
+    let to = d.from;
+    d.boxes.forEach((b, j) => {
+      if (j > d.from && center >= b.top + b.h / 2) to = j;
+      if (j < d.from && center <= b.top + b.h / 2 && to === d.from) to = j;
+    });
+    // Held against either end of the list: that end.
+    if (cdy >= maxDy - 1 && maxDy > 0) to = d.boxes.length - 1;
+    if (cdy <= minDy + 1 && minDy < 0) to = 0;
+    d.boxes.forEach((b, j) => {
+      if (j === d.from) return;
+      let shift = 0;
+      if (d.from < to && j > d.from && j <= to) shift = -me.h;
+      if (to < d.from && j >= to && j < d.from) shift = me.h;
+      d.rows[j].style.transform = shift ? `translateY(${shift}px)` : '';
+    });
+    d.to = to;
+  }
+
+  // Near the top or bottom of the visible list, scroll so a show can be
+  // carried past what is on screen.
+  function autoScroll() {
+    if (!drag) return;
+    const r = scroller.getBoundingClientRect();
+    let v = 0;
+    if (drag.y < r.top + EDGE) v = -Math.ceil((r.top + EDGE - drag.y) / 6);
+    else if (drag.y > r.bottom - EDGE) v = Math.ceil((drag.y - (r.bottom - EDGE)) / 6);
+    if (v) scroller.scrollTop += v;
+    layout();
+    drag.raf = requestAnimationFrame(autoScroll);
+  }
+
+  favList.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.y = e.clientY;
+    e.preventDefault();
+  });
+
+  function endDrag(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    cancelAnimationFrame(d.raf);
+    d.li.classList.remove('dragging');
+    d.rows.forEach((r) => { r.style.transform = ''; });
+    if (cancelled || d.to === d.from) { renderAll(); return; }
+    const id = moveShow(d.from, d.to);
+    const g = id && favList.querySelector(`.grip[data-id="${CSS.escape(id)}"]`);
+    if (g) g.focus({ preventScroll: true });
+  }
+  favList.addEventListener('pointerup', (e) => endDrag(e, false));
+  favList.addEventListener('pointercancel', (e) => endDrag(e, true));
+  favList.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
+
+  // Without dragging (keyboard, VoiceOver): arrow keys on the handle.
+  favList.addEventListener('keydown', (e) => {
+    const grip = e.target.closest('.grip');
+    if (!grip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const from = opts.favorites().indexOf(grip.dataset.id);
+    const id = moveShow(from, from + (e.key === 'ArrowUp' ? -1 : 1));
+    const g = id && favList.querySelector(`.grip[data-id="${CSS.escape(id)}"]`);
+    if (g) g.focus({ preventScroll: true });
+  });
 
   return {
     /** The back has turned toward the listener. */
@@ -283,6 +395,8 @@ export function createSettings(opts) {
       confirmingReset = null;
       pendingImport = null;
       say('');
+      $('move-help').textContent = `Export saves your shows and places in a file named ${backupFileName()}. ` +
+        'On the new phone, install the radio, then tap Import and choose that file.';
       renderAll();
       prepareExport();
     },

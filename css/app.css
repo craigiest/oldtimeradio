@@ -469,13 +469,48 @@ body { position: fixed; inset: 0; }
 .row-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .row-note { font-weight: 600; }
 .row-keys { display: flex; gap: 12px; flex-wrap: wrap; }
+/* Shows on the radio: drag the handle to reorder. */
+.row.fav {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  position: relative;
+  background: var(--cream);
+  transition: transform 0.15s ease;
+}
+.row.fav.dragging {
+  z-index: 2;
+  transition: none;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px #0006;
+  border-top-color: transparent;
+}
+.row-body { flex: 1 1 auto; min-width: 0; }
+.grip {
+  flex: 0 0 56px;
+  height: 56px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a1a1012;
+  color: #6b5a48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+.grip svg { width: 30px; height: 30px; }
+.row.fav.dragging .grip { background: #2a1a1024; color: var(--text); cursor: grabbing; }
+.grip:focus-visible { outline: 3px solid var(--brass); }
 .pkey.small {
   flex: 0 0 auto;
   min-height: 56px;
   min-width: 72px;
-  padding: 0 16px;
-  font-size: 19px;
+  padding: 0 13px;
+  font-size: 18px;
 }
+.row.fav .row-keys { gap: 10px; flex-wrap: nowrap; }
 .pkey.small svg { width: 30px; height: 30px; }
 .pkey:disabled { opacity: 0.45; }
 .move-msg p { margin-top: 12px; font-weight: 700; }
