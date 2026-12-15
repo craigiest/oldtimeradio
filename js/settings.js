@@ -6,6 +6,7 @@
 import { readEverything, replaceEverything } from './db.js';
 import { makeBackup, backupFile, backupFileName, checkBackup } from './backup.js';
 import { createDial } from './dial.js';
+import { createGuardArt } from './guard.js';
 
 const REPEAT_TAP_MS = 600;
 
@@ -594,7 +595,10 @@ export function createSettings(opts) {
   const guard = { open: false, on: false, hint: '' };
   const lockables = () => document.querySelectorAll('#back-scroll > .label-card:not(.title-card)');
 
-  function renderGuard() {
+  const art = createGuardArt($('guard-art'));
+
+  function renderGuard(jump = false) {
+    art.set(guard.open, guard.on, jump);
     $('guard').classList.toggle('cover-open', guard.open);
     $('guard').classList.toggle('switch-on', guard.on);
     for (const el of lockables()) el.inert = !guard.on;
@@ -624,7 +628,7 @@ export function createSettings(opts) {
     guard.open = false;
     guard.on = false;
     guard.hint = '';
-    renderGuard();
+    renderGuard(true); // the radio has turned away: no need to watch it close
   }
 
   for (const what of ['cover', 'switch']) {

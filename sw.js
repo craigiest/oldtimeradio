@@ -14,7 +14,7 @@
 //
 // tools/bump-version rewrites VERSION and DATA.
 
-const VERSION = 57;
+const VERSION = 58;
 const DATA = ["abbott-costello", "baseball", "boston-blackie", "broadway", "burns-allen", "calling-all-cars", "cavalcade", "cbsrmt", "challenge-of-the-yukon", "command-performance", "dangerous-assignment", "dimension-x", "dr-christian", "dragnet", "escape", "father-knows-best", "fbi", "fibber-mcgee", "fred-allen", "gildersleeve", "gunsmoke", "harris-faye", "have-gun", "i-love-a-mystery", "inner-sanctum", "jack-benny", "johnny-dollar", "let-george-do-it", "life-of-riley", "lone-ranger", "lum-abner", "lux", "my-favorite-husband", "nero-wolfe", "nick-carter", "our-miss-brooks", "philip-marlowe", "ranger-bill", "richard-diamond", "screen-guild", "shadow", "six-shooter", "speed-gibson", "superman", "suspense", "texas-rangers", "theater-five", "whistler", "wild-bill-hickok", "x-minus-one"];
 
 const CACHE = `radio-v${VERSION}`;
@@ -28,7 +28,7 @@ const FILES = [
   'icons/icon-512.png',
   'img/logo.svg',
   `css/app.css${v}`,
-  ...['app', 'dial', 'db', 'programs', 'player', 'settings', 'backup', 'update', 'offline'].map((m) => `js/${m}.js${v}`),
+  ...['app', 'dial', 'db', 'programs', 'player', 'settings', 'backup', 'update', 'offline', 'guard'].map((m) => `js/${m}.js${v}`),
   `data/shows.json${v}`,
   ...DATA.map((id) => `data/${id}.json${v}`),
 ];
