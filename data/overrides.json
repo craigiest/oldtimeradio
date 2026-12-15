@@ -1744,5 +1744,67 @@
   "otr_iloveamystery/1952-11-18_IAmDestroyerOfWomen_Pt14of15v2.mp3": {
     "exclude": true,
     "note": "Second copy of part 14."
+  },
+  "Otrr_Dangerous_Assignment_Singles/DA22E6~1.MP3": {
+    "exclude": true,
+    "note": "Short DOS name, no title or date: cannot tell which episode."
+  },
+  "Otrr_Dangerous_Assignment_Singles/DA4079~1.MP3": {
+    "exclude": true,
+    "note": "Short DOS name, no title or date: cannot tell which episode."
+  },
+  "Otrr_Dangerous_Assignment_Singles/DA9363~1.MP3": {
+    "exclude": true,
+    "note": "Short DOS name, no title or date: cannot tell which episode."
+  },
+  "Otrr_Dangerous_Assignment_Singles/DAB6CC~1.MP3": {
+    "exclude": true,
+    "note": "Short DOS name, no title or date: cannot tell which episode."
+  },
+  "Otrr_Dangerous_Assignment_Singles/Dangerous Assignment 49-07-09 (001) Thropp FoundationRelief Supplies (Sicily).mp3": {
+    "title": "Thropp Foundation Relief Supplies (Sicily)"
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_410331_220_Edwin_Booth_Repeat_Broadcast_of_37-09-29.mp3": {
+    "title": "Edwin Booth (repeat)",
+    "date": "1941-03-31",
+    "number": 220,
+    "note": "Repeat of 1937-09-29."
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_521125_763_The_Path_of_Praise_Repeat_Of_51-11-20.mp3": {
+    "title": "The Path of Praise (repeat)",
+    "date": "1952-11-25",
+    "number": 763,
+    "note": "Repeat of 1951-11-20."
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_450625_441_DDT.mp3": {
+    "reviewed": true
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_351006_000_No_Turning_Back_-_Sponsored_by_Bell_Telephone.mp3": {
+    "title": "No Turning Back (Bell Telephone version)"
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_430920_349_The_Vengeance_of_Torpedo_8.mp3": {
+    "reviewed": true
+  },
+  "OTRR_Cavalcade_of_America_Singles/CALV_450312_426_Seven_Iron_Men_first_4_min_only_.mp3": {
+    "exclude": true,
+    "note": "First 4 minutes only."
+  },
+  "OTRR_Challenge_of_the_Yukon_Singles/COTY 49-03-25 (0630) Letters to a Killer (end cut).mp3": {
+    "title": "Letters to a Killer (end cut off)"
+  },
+  "ScreenGuildTheater/Sgt_39-03-26_ep012_Never_in_This_World.mp3": {
+    "reviewed": true
+  },
+  "CommandPerformance/CP_42-11-03_ep040-Betty_Grable__Judy_Canova__Bergen_and_McCarthy.mp3": {
+    "reviewed": true
+  },
+  "CommandPerformance/CP_45-01-18_ep158-Burns_and_Allen__Connie_Haines__Joe_Lilly_Chorus.mp3": {
+    "reviewed": true
+  },
+  "CommandPerformance/CP_45-08-30_ep189-Frank_Sinatra__Bogart_and_Bacall__Victor_Borge.mp3": {
+    "reviewed": true
+  },
+  "CommandPerformance/CP_46-01-10_ep206-Abbott_and_Costello__Andrews_Sisters__Pied_Pipers.mp3": {
+    "reviewed": true
   }
 }

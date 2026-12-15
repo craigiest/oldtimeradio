@@ -85,6 +85,36 @@
       "episodeCount": 1151
     },
     {
+      "id": "dangerous-assignment",
+      "name": "Dangerous Assignment",
+      "genre": "Adventure and family",
+      "groupBy": "year",
+      "identifiers": [
+        "Otrr_Dangerous_Assignment_Singles"
+      ],
+      "episodeCount": 167
+    },
+    {
+      "id": "challenge-of-the-yukon",
+      "name": "Challenge of the Yukon",
+      "genre": "Adventure and family",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Challenge_of_the_Yukon_Singles"
+      ],
+      "episodeCount": 630
+    },
+    {
+      "id": "speed-gibson",
+      "name": "Speed Gibson",
+      "genre": "Adventure and family",
+      "groupBy": "year",
+      "identifiers": [
+        "Speed_Gibson_Of_The_International_Secret_Police"
+      ],
+      "episodeCount": 178
+    },
+    {
       "id": "abbott-costello",
       "name": "Abbott and Costello",
       "genre": "Comedy",
@@ -285,6 +315,16 @@
       "episodeCount": 106
     },
     {
+      "id": "wild-bill-hickok",
+      "name": "Wild Bill Hickok",
+      "genre": "Western",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Wild_Bill_Hickock_Singles"
+      ],
+      "episodeCount": 263
+    },
+    {
       "id": "jack-benny",
       "name": "Jack Benny",
       "genre": "Comedy",
@@ -456,6 +496,36 @@
       "episodeCount": 256
     },
     {
+      "id": "cavalcade",
+      "name": "Cavalcade of America",
+      "genre": "Drama",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Cavalcade_of_America_Singles"
+      ],
+      "episodeCount": 744
+    },
+    {
+      "id": "screen-guild",
+      "name": "Screen Guild Theater",
+      "genre": "Drama",
+      "groupBy": "year",
+      "identifiers": [
+        "ScreenGuildTheater"
+      ],
+      "episodeCount": 348
+    },
+    {
+      "id": "dr-christian",
+      "name": "Dr. Christian",
+      "genre": "Drama",
+      "groupBy": "year",
+      "identifiers": [
+        "Dr.Christian_911"
+      ],
+      "episodeCount": 176
+    },
+    {
       "id": "baseball",
       "name": "Classic Baseball",
       "genre": "Sports",
@@ -465,6 +535,16 @@
         "vintagebaseballradio"
       ],
       "episodeCount": 906
+    },
+    {
+      "id": "command-performance",
+      "name": "Command Performance",
+      "genre": "Variety",
+      "groupBy": "year",
+      "identifiers": [
+        "CommandPerformance"
+      ],
+      "episodeCount": 232
     }
   ]
 }

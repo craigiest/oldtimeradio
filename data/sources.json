@@ -59,6 +59,31 @@
       ]
     },
     {
+      "id": "dangerous-assignment",
+      "name": "Dangerous Assignment",
+      "genre": "Adventure and family",
+      "names": ["Dangerous Assignment", "DA"],
+      "sort": "date",
+      "identifiers": ["Otrr_Dangerous_Assignment_Singles"]
+    },
+    {
+      "id": "challenge-of-the-yukon",
+      "name": "Challenge of the Yukon",
+      "genre": "Adventure and family",
+      "names": ["Challenge of the Yukon", "COTY"],
+      "sort": "date",
+      "identifiers": ["OTRR_Challenge_of_the_Yukon_Singles"]
+    },
+    {
+      "id": "speed-gibson",
+      "name": "Speed Gibson",
+      "genre": "Adventure and family",
+      "names": ["Speed Gibson of the International Secret Police", "Speed Gibson", "SGISP"],
+      "sort": "date",
+      "identifiers": ["Speed_Gibson_Of_The_International_Secret_Police"],
+      "titles": "tag"
+    },
+    {
       "id": "abbott-costello",
       "name": "Abbott and Costello",
       "genre": "Comedy",
@@ -231,6 +256,15 @@
       "identifiers": ["OTRR_Have_Gun_Singles"]
     },
     {
+      "id": "wild-bill-hickok",
+      "name": "Wild Bill Hickok",
+      "genre": "Western",
+      "names": ["Wild Bill Hickok", "WildBillHickok", "Wild Bill Hickock"],
+      "sort": "date",
+      "exclude": ["Series Synopsis", "Bio 2"],
+      "identifiers": ["OTRR_Wild_Bill_Hickock_Singles"]
+    },
+    {
       "id": "jack-benny",
       "name": "Jack Benny",
       "genre": "Comedy",
@@ -380,6 +414,30 @@
       "identifiers": ["OTRR_Theater_Five_Singles"]
     },
     {
+      "id": "cavalcade",
+      "name": "Cavalcade of America",
+      "genre": "Drama",
+      "names": ["Cavalcade of America", "CALV"],
+      "sort": "date",
+      "identifiers": ["OTRR_Cavalcade_of_America_Singles"]
+    },
+    {
+      "id": "screen-guild",
+      "name": "Screen Guild Theater",
+      "genre": "Drama",
+      "names": ["Screen Guild Theater", "Screen Guild Theatre", "Sgt"],
+      "sort": "date",
+      "identifiers": ["ScreenGuildTheater"]
+    },
+    {
+      "id": "dr-christian",
+      "name": "Dr. Christian",
+      "genre": "Drama",
+      "names": ["Dr. Christian", "Drc"],
+      "sort": "date",
+      "identifiers": ["Dr.Christian_911"]
+    },
+    {
       "id": "baseball",
       "name": "Classic Baseball",
       "genre": "Sports",
@@ -387,6 +445,14 @@
       "sort": "date",
       "identifiers": ["cbotrarchive", "vintagebaseballradio"],
       "addOnly": ["vintagebaseballradio"]
+    },
+    {
+      "id": "command-performance",
+      "name": "Command Performance",
+      "genre": "Variety",
+      "names": ["Command Performance", "CP"],
+      "sort": "date",
+      "identifiers": ["CommandPerformance"]
     }
   ]
 }

@@ -339,6 +339,9 @@ def tag_title(tag, names):
     """The ID3 title tag as the title (sources.json "titles": "tag")."""
     t = parse_name(tag, names, camel=False)["title"]
     t = TAPE_NOTE.sub("", t).strip()
+    t = re.sub(r"^\d{1,3}\s+(?=[A-Za-z])", "", t)  # "1 The Octopus Gang Active": chapter number
+    if t:
+        t = t[0].upper() + t[1:]
     m = re.match(r"\((Pilot|Audition)\)\s*(.+)$", t, re.I)
     if m:
         t = f"{m.group(2)} ({m.group(1).lower()})"
@@ -431,6 +434,13 @@ def build_show(show, metas, overrides):
             if is_odd(title):
                 issues.append("title looks wrong")
             secs = parse_length(f.get("length"))
+            if not secs:
+                # Some MP3s carry no length; a derivative of the same recording does.
+                stem = fname.rsplit(".", 1)[0]
+                for g in meta.get("files", []):
+                    if g.get("name", "").rsplit(".", 1)[0] == stem and parse_length(g.get("length")):
+                        secs = parse_length(g.get("length"))
+                        break
             if secs is not None and secs < 300:
                 issues.append(f"very short ({secs // 60} min {secs % 60} s): may not be an episode")
 
@@ -440,7 +450,7 @@ def build_show(show, metas, overrides):
                 "title": title,
                 "date": info["date"],
                 "number": info["number"],
-                "duration": parse_length(f.get("length")),
+                "duration": secs,
                 "size": int(f["size"]) if str(f.get("size", "")).isdigit() else None,
                 "_notes": info["notes"],
             }
