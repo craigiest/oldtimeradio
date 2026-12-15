@@ -473,6 +473,15 @@ body { position: fixed; inset: 0; }
 .label-card h1 { margin: 0 0 4px; font-size: 26px; }
 .label-card h2 { margin: 0 0 4px; font-size: 22px; }
 .label-card h3 { margin: 14px 0 4px; font-size: 18px; text-transform: uppercase; letter-spacing: 0.04em; }
+/* More shows: each genre on a dark band, so the groups stand apart. */
+.label-card h3.genre {
+  margin: 22px -14px 0;
+  padding: 8px 14px;
+  font-size: 20px;
+  background: var(--text);
+  color: var(--cream);
+}
+.label-card h3.genre + .rows { margin-top: 4px; }
 .label-card p { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
 .rows { list-style: none; margin: 8px 0 0; padding: 0; }
 .row {

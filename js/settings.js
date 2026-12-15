@@ -137,6 +137,7 @@ export function createSettings(opts) {
     for (const s of rest) if (!genres.includes(s.genre)) genres.push(s.genre);
     for (const g of genres) {
       const h = document.createElement('h3');
+      h.className = 'genre';
       h.textContent = g;
       moreList.appendChild(h);
       const ul = document.createElement('ul');
