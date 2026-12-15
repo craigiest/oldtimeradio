@@ -14,7 +14,7 @@
 //
 // tools/bump-version rewrites VERSION and DATA.
 
-const VERSION = 32;
+const VERSION = 33;
 const DATA = ["abbott-costello", "boston-blackie", "dimension-x", "dragnet", "escape", "fibber-mcgee", "gildersleeve", "gunsmoke", "have-gun", "inner-sanctum", "jack-benny", "johnny-dollar", "let-george-do-it", "lone-ranger", "lux", "nero-wolfe", "philip-marlowe", "ranger-bill", "richard-diamond", "six-shooter", "superman", "suspense", "texas-rangers", "theater-five", "whistler", "x-minus-one"];
 
 const CACHE = `radio-v${VERSION}`;

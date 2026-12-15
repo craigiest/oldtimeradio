@@ -24,7 +24,7 @@ const app = {
   allEpisodes: [], // of the selected show
   episodes: [], // the ones on the episode dial (finished ones left out when hidden)
   hideFinished: true,
-  savePerShow: 2, // episodes not yet started saved for each show (0: none)
+  savePerShow: 1, // episodes not yet started saved for each show (0: none)
   keepKey: null, // the loaded episode stays on the dial when it finishes, until the dial moves on
   groups: [], // year (or number range) groups of the selected show
   progress: new Map(), // showId -> Map(episodeKey -> record)
@@ -646,7 +646,7 @@ const updater = createUpdater();
  * started, plus the episode in progress (which does not count). 0 saves none.
  */
 const SAVE_CHOICES = [0, 1, 2, 3];
-const SAVE_DEFAULT = 2;
+const SAVE_DEFAULT = 1;
 
 async function offlinePlan() {
   if (!app.savePerShow) return [];
