@@ -11,23 +11,23 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=64">
+  <link rel="stylesheet" href="css/app.css?v=65">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=64",
-      "./js/dial.js": "./js/dial.js?v=64",
-      "./js/db.js": "./js/db.js?v=64",
-      "./js/programs.js": "./js/programs.js?v=64",
-      "./js/player.js": "./js/player.js?v=64",
-      "./js/settings.js": "./js/settings.js?v=64",
-      "./js/backup.js": "./js/backup.js?v=64",
-      "./js/update.js": "./js/update.js?v=64",
-      "./js/offline.js": "./js/offline.js?v=64",
-      "./js/guard.js": "./js/guard.js?v=64"
+      "./js/app.js": "./js/app.js?v=65",
+      "./js/dial.js": "./js/dial.js?v=65",
+      "./js/db.js": "./js/db.js?v=65",
+      "./js/programs.js": "./js/programs.js?v=65",
+      "./js/player.js": "./js/player.js?v=65",
+      "./js/settings.js": "./js/settings.js?v=65",
+      "./js/backup.js": "./js/backup.js?v=65",
+      "./js/update.js": "./js/update.js?v=65",
+      "./js/offline.js": "./js/offline.js?v=65",
+      "./js/guard.js": "./js/guard.js?v=65"
     }
   }
   </script>
@@ -87,7 +87,6 @@
       <section class="face back" id="back" aria-label="Settings" aria-hidden="true">
         <div class="backboard" id="backboard">
           <div class="vents" aria-hidden="true"></div>
-          <h1 class="back-title">Settings</h1>
           <!-- The guard: lift the red cover, then flick the switch up, before
                anything on the back can be changed. -->
           <div class="guard" id="guard">
@@ -101,11 +100,13 @@
               <button class="guard-switch" id="guard-switch" aria-label="Settings switch, off"></button>
               <button class="guard-cover" id="guard-cover" aria-label="Red cover, closed"></button>
             </div>
-            <p class="guard-light">
-              <span class="lamp" aria-hidden="true"></span>
-              <span class="lamp-label" aria-hidden="true">Settings enabled</span>
-              <span class="sr-only" id="guard-text" aria-live="polite"></span>
-            </p>
+            <div class="guard-side">
+              <h1 class="back-title">Settings</h1>
+              <p class="guard-window">
+                <span aria-hidden="true">Enabled</span>
+                <span class="sr-only" id="guard-text" aria-live="polite"></span>
+              </p>
+            </div>
           </div>
           <div class="back-scroll" id="back-scroll">
             <section class="label-card" aria-labelledby="h-fav">
@@ -286,7 +287,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=64" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=65" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

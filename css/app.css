@@ -715,42 +715,35 @@ p.move-msg { margin-top: 12px; font-weight: 700; }
 .guard-cover { left: 26px; top: 22px; width: 56px; height: 94px; }
 .cover-open .guard-cover { top: -42px; height: 82px; } /* the lifted cover, standing out from its hinge */
 .guard-switch:focus-visible, .guard-cover:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 8px; }
-/* The indicator beside the switch: a lamp, lit while settings can be
-   changed, and its gold legend, dim while the lamp is out. */
-.guard-light {
+/* Beside the switch: the heading, and under it a smoked window reading
+   "Enabled" in dark letters, lit from behind while settings can be changed. */
+.guard-side {
   flex: 1 1 auto;
-  margin: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.guard-light .lamp {
-  flex: 0 0 auto;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #6b4a1c, #3a2408 60%, #1e1204);
-  box-shadow: 0 0 0 3px #b9b6ae, 0 0 0 4px #5b5850, 0 2px 4px 3px #0009; /* a chrome bezel */
-  transition: background 0.25s, box-shadow 0.25s;
+.guard-window {
+  margin: 0;
+  padding: 6px 18px;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1a1209;
+  background: linear-gradient(#2e2418, #241b11);
+  box-shadow: inset 0 2px 5px #000c, 0 0 0 2px #1d140d, 0 1px 0 2px #6a4c36;
+  transition: background 0.3s, box-shadow 0.3s;
 }
-.switch-on .guard-light .lamp {
-  background: radial-gradient(circle at 40% 35%, #fffbe6, #ffd36b 35%, #f0a020 70%, #b86a08);
-  box-shadow: 0 0 0 3px #b9b6ae, 0 0 0 4px #5b5850, 0 0 14px 6px #ffbf4a88, 0 2px 4px 3px #0009;
+.switch-on .guard-window {
+  background: radial-gradient(ellipse at 50% 45%, #fff3cf, #f7cf74 60%, #d99a32);
+  box-shadow: inset 0 2px 5px #0006, 0 0 0 2px #1d140d, 0 1px 0 2px #6a4c36, 0 0 16px 2px #ffbf4a66;
 }
-.guard-light .lamp-label {
-  color: var(--gold);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-shadow: 0 1px 1px #000a;
-  opacity: 0.5;
-  transition: opacity 0.25s;
-}
-.switch-on .guard-light .lamp-label { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .guard-light .lamp, .guard-light .lamp-label { transition: none; }
+  .guard-window { transition: none; }
 }
 .back-title {
-  flex: 0 0 auto;
   margin: 0;
   text-align: center;
   color: var(--gold);
