@@ -264,7 +264,45 @@ const ERRORS = {
 
 let scaleKey = '';
 
+/**
+ * While a program plays (or is loading), the dials show it and cannot be
+ * turned. If they were moved while it was paused, they come back to it.
+ */
+let dialsLocked = false;
+let syncing = false;
+
+async function showPlaying() {
+  const ep = player.episode;
+  if (!ep || !player.show || syncing) return;
+  const si = app.favorites.findIndex((s) => s.id === player.show.id);
+  if (si < 0) return; // its show was taken off the radio
+  syncing = true;
+  try {
+    if (si !== app.showIndex) {
+      showDial.set(si, true);
+      await selectShow(si, false);
+    }
+    const i = app.episodes.findIndex((e) => episodeKey(e) === episodeKey(ep));
+    if (i >= 0 && i !== epDial.index) {
+      epDial.set(i, true);
+      yearDial.set(groupIndexOf(i), true);
+    }
+  } finally {
+    syncing = false;
+  }
+  render();
+}
+
+function lockDials() {
+  const on = player.status === 'playing' || player.status === 'loading';
+  if (on === dialsLocked) return;
+  dialsLocked = on;
+  for (const d of [showDial, yearDial, epDial]) d.setLocked(on);
+  if (on) showPlaying();
+}
+
 function render() {
+  lockDials();
   const s = subject();
   const live = !!(s && s.live);
   const st = live ? player.status : 'idle';

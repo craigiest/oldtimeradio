@@ -159,7 +159,7 @@ export function createDial(el, wheelEl, opts = {}) {
   }
 
   function onDown(ev) {
-    if (!items.length) return;
+    if (!items.length || locked) return;
     if (ev.button !== undefined && ev.button !== 0) return;
     cancelAnimationFrame(anim);
     pos = index;
@@ -258,6 +258,7 @@ export function createDial(el, wheelEl, opts = {}) {
     target.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false, signal: ac.signal });
   }
   el.addEventListener('keydown', (e) => {
+    if (locked) return;
     if (e.key === 'ArrowUp') { step(-1, 'key'); e.preventDefault(); }
     if (e.key === 'ArrowDown') { step(1, 'key'); e.preventDefault(); }
     if (e.key === 'Enter' || e.key === ' ') { onSelect(index, items[index]); e.preventDefault(); }
@@ -277,8 +278,21 @@ export function createDial(el, wheelEl, opts = {}) {
     heights.clear();
   }
 
+  let locked = false;
+
   return {
     get index() { return index; },
+    get locked() { return locked; },
+    // While locked the dial shows what it shows and ignores fingers and keys.
+    setLocked(on) {
+      on = !!on;
+      if (on === locked) return;
+      locked = on;
+      if (on && drag) { drag = null; animateTo(index, 'cancel'); }
+      for (const n of [el, wheelEl].filter(Boolean)) n.classList.toggle('locked', on);
+      if (on) el.setAttribute('aria-disabled', 'true');
+      else el.removeAttribute('aria-disabled');
+    },
     get items() { return items; },
     // Replace the list and center `at`, without calling onChange.
     setItems(list, at = 0) {

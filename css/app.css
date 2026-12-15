@@ -271,6 +271,10 @@ body { position: fixed; inset: 0; }
   pointer-events: none;
 }
 
+/* While a program plays the dials show it and cannot be turned. */
+.wheel .ridges { transition: opacity 0.3s; }
+.wheel.locked .ridges { opacity: 0.35; }
+
 /* ---------- Piano keys ---------- */
 .keybed {
   flex: 0 0 auto;

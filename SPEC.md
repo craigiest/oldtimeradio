@@ -60,7 +60,8 @@ From top to bottom: speaker grille, tuning scale with time elapsed and time left
   - Partly played: background filled from the left in proportion to the amount heard, growing as it plays (every 5 seconds).
   - Saved for offline: a downloaded mark.
 - **The scale and keys refer to the episode centered in the episode window.** If it is the episode loaded in the player, they show it live. Otherwise the scale shows its saved place, back 30 and forward 30 are disabled, and Play starts it (the episode playing before stops). The lock screen controls always control the loaded episode.
-- Play/Pause: plays, pauses or resumes the centered episode. Tapping the centered episode title does the same. After "Finished", Play starts the next episode and the dials follow.
+- **While a program plays (or loads), the dials cannot be turned.** They show the program playing, and their wheels dim. Pause to choose another. If the dials were moved while paused and play is resumed (from the lock screen, say), they turn back to the program playing.
+- Play/Pause: plays, pauses or resumes the centered episode. Tapping the centered episode title starts it too (not while the dials are locked). After "Finished", Play starts the next episode and the dials follow.
 - Status (Loading…, Paused, Finished, Played) shows between the times. An error shows as one sentence over the scale; Play is then the one button (it tries again).
 - Speaker fabric fills the decorative area; it is the first thing to shrink on a small screen.
 
@@ -132,12 +133,12 @@ The app never searches archive.org at run time, and never builds catalog entries
 | Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape |
 | Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet |
 | Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel |
-| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks |
+| Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve |
 | Adventure and family | Superman, Ranger Bill |
 | Science fiction | Dimension X, X Minus One |
 | Drama | Lux Radio Theatre, Theater Five |
 
-**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded).
+**Identifiers seen on archive.org** (check contents before use; the full list in use is `data/sources.json`): `OTRR_Gunsmoke_Singles`, `OTRR_Suspense_Singles`, `OTRR_Philip_Marlowe_Singles`, `OTRR_LoneRanger_Singles`, `OTRR_Ranger_Bill_Singles`, `OTRR_Abbott_Costello_Singles`, `Superman_page01` (Superman is split across several `Superman_pageNN` items). Jack Benny is split by season (`OTRR_Jack_Benny_Singles_1932-1934` … `_1954-1955`). Fibber McGee and Molly has no Old Time Radio Researchers item; it uses `fibber-mc-gee-and-molly`, a curated 1,254-episode collection (Monitor fragments, the 1931 Smackout show and the 1980s interviews are excluded). Our Miss Brooks was dropped: the complete copy is about 64 MB an episode, and the smaller copies are of poor quality.
 
 ## 8. Technical
 - Static site: HTML, CSS and vanilla JavaScript. No backend, no framework, no required build step to serve.

@@ -266,16 +266,6 @@
       "episodeCount": 526
     },
     {
-      "id": "our-miss-brooks",
-      "name": "Our Miss Brooks",
-      "genre": "Comedy",
-      "groupBy": "year",
-      "identifiers": [
-        "OTRR_Our_Miss_Brooks_Singles"
-      ],
-      "episodeCount": 184
-    },
-    {
       "id": "dimension-x",
       "name": "Dimension X",
       "genre": "Science fiction",
