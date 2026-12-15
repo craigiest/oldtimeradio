@@ -147,16 +147,25 @@ body { position: fixed; inset: 0; }
 }
 /* Episode titles may wrap to two lines (50px); the window then shows less
    of the neighbours, but the gap around every item stays the same. */
-.dial-row.episodes { height: 62px; }
+.dial-row.episodes { height: 66px; }
+/* Episode titles sit on 22px lines, tighter than the 24px of shows and
+   years, so their items get 1px more padding each side: the gap from the
+   last line of one item to the first line of the next is then the same as
+   on the other two dials, for one-line and two-line titles alike. The date
+   keeps to the title's line so it never makes a one-line item taller. */
+.episodes .dial-item { padding-top: 4px; padding-bottom: 4px; }
+.episodes .dial-date { line-height: 22px; }
 /* Larger text (a Settings choice): the radio's windows and their text a
    quarter larger; dates stay their size. Settings' own dials are left alone. */
 /* Everything in the windows scales by exactly 1.25, padding included, so the
    neighbouring items are cut off just as they are at the standard size. */
 .large-text .front .dial-row { --item-h: 37.5px; height: 70px; }
-.large-text .front .dial-row.episodes { height: 77.5px; }
+.large-text .front .dial-row.episodes { height: 84px; }
+.large-text .front .episodes .dial-item { padding-top: 5px; padding-bottom: 5px; }
+.large-text .front .episodes .dial-date { line-height: 28px; }
 .large-text .front .dial-item { padding-top: 3.75px; padding-bottom: 3.75px; }
 .large-text .front .dial-title { font-size: 25px; line-height: 30px; }
-.large-text .front .episodes .dial-title { line-height: 27.5px; }
+.large-text .front .episodes .dial-title { line-height: 28px; }
 .large-text .front .dial-date { line-height: 30px; }
 .large-text .front .dial-item.dial-note { font-size: 21px; line-height: 26px; }
 .large-text .front .dial-empty { font-size: 22.5px; }
