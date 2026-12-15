@@ -515,6 +515,10 @@ body { position: fixed; inset: 0; }
   font-size: 18px;
 }
 .row.fav .row-keys { gap: 10px; flex-wrap: nowrap; }
+/* More shows: name on the left (wrapping if long), Add on the right. */
+.row.more { display: flex; align-items: center; gap: 12px; }
+.row.more .row-name { flex: 1 1 auto; min-width: 0; margin-bottom: 0; overflow-wrap: anywhere; }
+.row.more .row-keys { flex: 0 0 auto; }
 .pkey.small svg { width: 30px; height: 30px; }
 .pkey:disabled { opacity: 0.45; }
 .move-msg p { margin-top: 12px; font-weight: 700; }

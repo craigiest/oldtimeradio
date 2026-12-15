@@ -131,7 +131,9 @@ export function createSettings(opts) {
       const ul = document.createElement('ul');
       ul.className = 'rows';
       for (const s of rest.filter((x) => x.genre === g)) {
-        ul.appendChild(row(s.name, [key('Add', 'add', s.id, { aria: `Add ${s.name}` })]));
+        const r = row(s.name, [key('Add', 'add', s.id, { aria: `Add ${s.name}` })]);
+        r.classList.add('more');
+        ul.appendChild(r);
       }
       moreList.appendChild(ul);
     }
