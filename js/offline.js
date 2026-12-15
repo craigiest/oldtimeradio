@@ -10,6 +10,9 @@
 //   radio, or to make room (500 MB) for one wanted more. Otherwise it is
 //   kept, so moving around while offline never loses what is saved. The
 //   program loaded in the player is never deleted.
+// - Nothing is deleted while Settings (the back) is showing, except by
+//   Delete saved programs: changes made there take effect once the radio
+//   is turned to its front.
 // - Any failure (no internet, storage full) stops quietly; streaming still
 //   works, and the next try comes when something changes.
 
@@ -28,6 +31,7 @@ const START_DELAY_MS = 3000;
  *   done(key, show) true when a saved copy is no longer needed at all
  *                   (finished, or its show is off the radio)
  *   onChange()      the saved set changed (redraw marks)
+ *   holdDeletes()   true while nothing may be deleted (Settings showing)
  */
 export function createOffline(opts) {
   const saved = new Map(); // episode key -> { size, show }
@@ -120,11 +124,14 @@ export function createOffline(opts) {
     }
     const wantedKeys = new Set(wanted.map((w) => episodeKey(w.ep)));
     const keep = opts.keepKey();
+    const hold = !!(opts.holdDeletes && opts.holdDeletes());
     let changed = false;
-    for (const [key, v] of [...saved]) {
-      if (key !== keep && !wantedKeys.has(key) && (trimNext || opts.done(key, v.show))) { await remove(key); changed = true; }
+    if (!hold) {
+      for (const [key, v] of [...saved]) {
+        if (key !== keep && !wantedKeys.has(key) && (trimNext || opts.done(key, v.show))) { await remove(key); changed = true; }
+      }
+      trimNext = false; // kept until deleting is allowed again
     }
-    trimNext = false;
     if (changed) opts.onChange();
 
     for (const item of wanted) {
@@ -135,7 +142,7 @@ export function createOffline(opts) {
       // Make room: let go of copies no longer in the plan, oldest first.
       const size = item.ep.size || 0;
       for (const k of [...saved.keys()]) {
-        if (usedBytes() + size <= MAX_BYTES) break;
+        if (hold || usedBytes() + size <= MAX_BYTES) break;
         if (k !== keep && !wantedKeys.has(k)) { await remove(k); opts.onChange(); }
       }
       if (usedBytes() + size > MAX_BYTES) return;
