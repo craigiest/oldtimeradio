@@ -14,7 +14,7 @@
 //
 // tools/bump-version rewrites VERSION and DATA.
 
-const VERSION = 49;
+const VERSION = 50;
 const DATA = ["abbott-costello", "baseball", "boston-blackie", "broadway", "burns-allen", "calling-all-cars", "cavalcade", "cbsrmt", "challenge-of-the-yukon", "command-performance", "dangerous-assignment", "dimension-x", "dr-christian", "dragnet", "escape", "father-knows-best", "fbi", "fibber-mcgee", "fred-allen", "gildersleeve", "gunsmoke", "harris-faye", "have-gun", "i-love-a-mystery", "inner-sanctum", "jack-benny", "johnny-dollar", "let-george-do-it", "life-of-riley", "lone-ranger", "lum-abner", "lux", "my-favorite-husband", "nero-wolfe", "nick-carter", "our-miss-brooks", "philip-marlowe", "ranger-bill", "richard-diamond", "screen-guild", "shadow", "six-shooter", "speed-gibson", "superman", "suspense", "texas-rangers", "theater-five", "whistler", "wild-bill-hickok", "x-minus-one"];
 
 const CACHE = `radio-v${VERSION}`;

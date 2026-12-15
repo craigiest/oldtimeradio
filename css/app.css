@@ -246,6 +246,14 @@ body { position: fixed; inset: 0; }
   background: var(--ivory);
 }
 
+/* The note that ends the episode dial when every episode is finished. */
+.dial-item.dial-note {
+  white-space: normal;
+  font-size: 17px;
+  line-height: 21px;
+  font-style: italic;
+}
+
 /* Episode states: played (grayed, check), partly played (filled from left). */
 .dial-item.played { background: var(--played); color: var(--played-text); }
 .dial-item.played .check { background: var(--played-text); }

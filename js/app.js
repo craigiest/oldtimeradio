@@ -94,8 +94,17 @@ const yearDial = createDial($('dial-year'), $('wheel-year'), {
   },
 });
 
+// With finished episodes hidden and all of a show's episodes finished, the
+// episode dial ends in this note, below the episode finished last.
+const ALL_DONE = { note: 'Every episode is finished. Settings can show them.' };
+
 const epDial = createDial($('dial-ep'), $('wheel-ep'), {
   render: (n, ep) => {
+    if (ep === ALL_DONE) {
+      n.classList.add('dial-note');
+      n.textContent = ep.note;
+      return;
+    }
     const r = recOf(ep);
     const t = document.createElement('div');
     t.className = 'dial-title';
@@ -153,6 +162,7 @@ function groupDone(g) {
 }
 
 function groupIndexOf(epIndex) {
+  if (epIndex >= app.episodes.length) return Math.max(0, app.groups.length - 1); // the note
   return Math.max(0, app.groups.findIndex((g) => epIndex >= g.start && epIndex <= g.end));
 }
 
@@ -220,11 +230,11 @@ function dialFilter() {
 function rebuildDials(centerEp) {
   app.episodes = app.allEpisodes.filter(dialFilter());
   app.groups = groupEpisodes(app.episodes, currentShow().groupBy);
-  const at = centerEp ? indexOnDial(centerEp) : resumeIndexForShow(currentShow().id);
-  epDial.setItems(app.episodes, at);
+  const allDone = app.hideFinished && app.allEpisodes.length > 0 && app.allEpisodes.every(isPlayed);
+  const at = allDone && !centerEp ? app.episodes.length
+    : centerEp ? indexOnDial(centerEp) : resumeIndexForShow(currentShow().id);
+  epDial.setItems(allDone ? [...app.episodes, ALL_DONE] : app.episodes, at);
   yearDial.setItems(app.groups, groupIndexOf(at));
-  setDialMessage('dial-ep', app.allEpisodes.length && !app.episodes.length
-    ? 'Every episode is finished. Settings can show them.' : '');
 }
 
 async function selectShow(i, byUser) {
@@ -440,7 +450,7 @@ function render() {
   if (live) {
     status = { loading: 'Loading…', playing: 'Playing', paused: 'Paused', finished: 'Finished' }[st] || '';
     if (st === 'paused' && player.inFinishWindow()) status = 'Finished';
-  } else if (s && s.rec && s.rec.played) status = 'Finished';
+  } else if (s && s.rec && s.rec.played) status = 'Played';
   const blocked = dialsLocked && performance.now() < blockedUntil;
   if (blocked) status = 'Pause to change';
   $('t-status').textContent = status;
