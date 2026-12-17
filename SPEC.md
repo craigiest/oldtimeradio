@@ -141,7 +141,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 | Genre | Shows |
 |---|---|
 | Mystery and suspense | Suspense, The Whistler, Inner Sanctum, Escape, CBS Radio Mystery Theater, The Shadow, I Love a Mystery |
-| Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Dragnet, This Is Your FBI, Calling All Cars, Broadway Is My Beat, Nick Carter |
+| Detective and police | Philip Marlowe, Yours Truly Johnny Dollar, Richard Diamond, Boston Blackie, Let George Do It, Nero Wolfe, Sam Spade, Sherlock Holmes, Dragnet, This Is Your FBI, Calling All Cars, Broadway Is My Beat, Nick Carter |
 | Western | Gunsmoke, The Lone Ranger, The Six Shooter, Tales of the Texas Rangers, Have Gun Will Travel, Wild Bill Hickok |
 | Comedy | Abbott and Costello, Jack Benny, Fibber McGee and Molly, The Great Gildersleeve, Our Miss Brooks, Lum and Abner, Burns and Allen, Phil Harris and Alice Faye, Fred Allen, The Life of Riley, Father Knows Best, My Favorite Husband |
 | Adventure and family | Superman, Ranger Bill, Dangerous Assignment, Challenge of the Yukon, Speed Gibson |

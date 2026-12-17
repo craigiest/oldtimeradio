@@ -238,6 +238,13 @@ def parse_name(raw, names, camel=True):
                 info["notes"].append("R")
                 s = s[1:]
 
+    if m and not had_name:
+        # "391106 The Adventures of Sherlock Holmes - The Copper Beeches": the name after the date.
+        rest, cut = strip_name_prefix(s.lstrip(" -"), names)
+        if cut and re.match(r"\s*-", rest):
+            s = rest
+            info["had_name"] = True
+
     s = AKA.sub("", s)
     for b in BRACKET_NOTE.finditer(s):
         info["notes"].append((b.group(2) or b.group(3) or b.group(4)).upper())

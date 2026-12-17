@@ -1806,5 +1806,33 @@
   },
   "CommandPerformance/CP_46-01-10_ep206-Abbott_and_Costello__Andrews_Sisters__Pied_Pipers.mp3": {
     "reviewed": true
+  },
+  "OTRR_Sam_Spade_Singles/Sam Spade 1946-08-02 Sam and the Psyche.mp3": {
+    "reviewed": true
+  },
+  "OTRR_Sam_Spade_Singles/Sam Spade 1948-01-04 One Hour Caper LQ wire recording.mp3": {
+    "title": "One Hour Caper"
+  },
+  "OTRR_Sam_Spade_Singles/Sam Spade 1948-01-25 Gold Key Caper LQ wire recording.mp3": {
+    "title": "Gold Key Caper"
+  },
+  "OTRR_Sam_Spade_Singles/SamSpade1948-09-05StellaStarrCaper4minInMiddleMissing.mp3": {
+    "title": "Stella Starr Caper (partial)"
+  },
+  "OTRR_Sam_Spade_Singles/SamSpade1950-05-13HonestThiefCaperrehearsalOrUnfinished.mp3": {
+    "title": "Honest Thief Caper (rehearsal)"
+  },
+  "OTRR_Sam_Spade_Singles/SamSpade1950-05-21RedAmapolaCaperrehearsalOrUnfinished.mp3": {
+    "title": "Red Amapola Caper (rehearsal)"
+  },
+  "OTRR_Sam_Spade_Singles/SamSpade1950-12-15The25-12345679Caper.mp3": {
+    "reviewed": true
+  },
+  "sherlockholmes_otr/450402TheNewAdventuresOfSherlockHolmes-TheAmatuerMendicantSociety.mp3": {
+    "title": "The Amateur Mendicant Society"
+  },
+  "sherlockholmes_otr/450924 The New Adventures of Sherlock Holmes - The Eyes of Mr. Leyton.mp3": {
+    "reviewed": true,
+    "note": "Filename says Leyton, tag says Layton; spelling not checked."
   }
 }

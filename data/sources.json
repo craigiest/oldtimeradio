@@ -182,6 +182,23 @@
       "identifiers": ["OTRR_New_Adventures_of_Nero_Wolfe_Singles"]
     },
     {
+      "id": "sam-spade",
+      "name": "Sam Spade",
+      "genre": "Detective and police",
+      "names": ["The Adventures of Sam Spade", "Adventures of Sam Spade", "Sam Spade", "SamSpade"],
+      "sort": "date",
+      "exclude": ["Intro.mp3", "Biography", "ACSamShovel", "AcademyAward", "Bbc", "BurnsAllen", "FredAllen", "LuxRadio", "Suspense", "FirstNighter", "1st15MinOnly"],
+      "identifiers": ["OTRR_Sam_Spade_Singles"]
+    },
+    {
+      "id": "sherlock-holmes",
+      "name": "Sherlock Holmes",
+      "genre": "Detective and police",
+      "names": ["The New Adventures of Sherlock Holmes", "The Adventures of Sherlock Holmes", "New Adventures of Sherlock Holmes", "Adventures of Sherlock Holmes", "Sherlock Holmes"],
+      "sort": "date",
+      "identifiers": ["sherlockholmes_otr"]
+    },
+    {
       "id": "dragnet",
       "name": "Dragnet",
       "genre": "Detective and police",
