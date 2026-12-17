@@ -1817,13 +1817,16 @@
     "title": "Gold Key Caper"
   },
   "OTRR_Sam_Spade_Singles/SamSpade1948-09-05StellaStarrCaper4minInMiddleMissing.mp3": {
-    "title": "Stella Starr Caper (partial)"
+    "exclude": true,
+    "note": "4 minutes missing in the middle"
   },
   "OTRR_Sam_Spade_Singles/SamSpade1950-05-13HonestThiefCaperrehearsalOrUnfinished.mp3": {
-    "title": "Honest Thief Caper (rehearsal)"
+    "exclude": true,
+    "note": "rehearsal or unfinished"
   },
   "OTRR_Sam_Spade_Singles/SamSpade1950-05-21RedAmapolaCaperrehearsalOrUnfinished.mp3": {
-    "title": "Red Amapola Caper (rehearsal)"
+    "exclude": true,
+    "note": "rehearsal or unfinished"
   },
   "OTRR_Sam_Spade_Singles/SamSpade1950-12-15The25-12345679Caper.mp3": {
     "reviewed": true
