@@ -235,6 +235,26 @@
       "episodeCount": 25
     },
     {
+      "id": "sam-spade",
+      "name": "Sam Spade",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "OTRR_Sam_Spade_Singles"
+      ],
+      "episodeCount": 69
+    },
+    {
+      "id": "sherlock-holmes",
+      "name": "Sherlock Holmes",
+      "genre": "Detective and police",
+      "groupBy": "year",
+      "identifiers": [
+        "sherlockholmes_otr"
+      ],
+      "episodeCount": 52
+    },
+    {
       "id": "dragnet",
       "name": "Dragnet",
       "genre": "Detective and police",
