@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "about": "Input for tools/build-catalog. Every identifier here was checked by hand on archive.org. Never add one that has not been.",
-  "defaultFavorites": ["suspense", "gunsmoke", "philip-marlowe", "lone-ranger", "ranger-bill", "superman", "abbott-costello"],
+  "defaultFavorites": ["superman", "lone-ranger", "suspense", "gunsmoke", "philip-marlowe", "ranger-bill", "abbott-costello"],
   "shows": [
     {
       "id": "suspense",

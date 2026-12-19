@@ -134,7 +134,7 @@ The app never searches archive.org at run time, and never builds catalog entries
 - Write `data/review.csv` listing every title it could not parse cleanly. Corrections go in `data/overrides.json`, which survives rebuilds.
 - Fail if an identifier returns no playable files. Never guess an identifier.
 
-**Default favorites:** Suspense, Gunsmoke, Philip Marlowe, The Lone Ranger, Ranger Bill, Superman, Abbott and Costello.
+**Default favorites:** Superman, The Lone Ranger, Suspense, Gunsmoke, Philip Marlowe, Ranger Bill, Abbott and Costello.
 
 **Vetted list by genre** (verify a complete, good-quality source for each; drop and report any without one):
 
