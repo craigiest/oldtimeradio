@@ -1837,5 +1837,9 @@
   "sherlockholmes_otr/450924 The New Adventures of Sherlock Holmes - The Eyes of Mr. Leyton.mp3": {
     "reviewed": true,
     "note": "Filename says Leyton, tag says Layton; spelling not checked."
+  },
+  "Superman_page01/400304_0010_North_Star_Mine_Swindle_Pt._01.mp3": {
+    "exclude": true,
+    "note": "Same date and number as Fire in the Sterling Building, half its size; listener reports it plays that episode. Not in TheAdventuresOfSuperman_201805."
   }
 }
