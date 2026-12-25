@@ -11,23 +11,23 @@
   <title>Old Time Radio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/app.css?v=75">
+  <link rel="stylesheet" href="css/app.css?v=76">
   <!-- Every file is asked for with this release's version (?v=), so Safari
        never mixes a cached old file with a new page. tools/bump-version
        changes all of them at once. -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=75",
-      "./js/dial.js": "./js/dial.js?v=75",
-      "./js/db.js": "./js/db.js?v=75",
-      "./js/programs.js": "./js/programs.js?v=75",
-      "./js/player.js": "./js/player.js?v=75",
-      "./js/settings.js": "./js/settings.js?v=75",
-      "./js/backup.js": "./js/backup.js?v=75",
-      "./js/update.js": "./js/update.js?v=75",
-      "./js/offline.js": "./js/offline.js?v=75",
-      "./js/guard.js": "./js/guard.js?v=75"
+      "./js/app.js": "./js/app.js?v=76",
+      "./js/dial.js": "./js/dial.js?v=76",
+      "./js/db.js": "./js/db.js?v=76",
+      "./js/programs.js": "./js/programs.js?v=76",
+      "./js/player.js": "./js/player.js?v=76",
+      "./js/settings.js": "./js/settings.js?v=76",
+      "./js/backup.js": "./js/backup.js?v=76",
+      "./js/update.js": "./js/update.js?v=76",
+      "./js/offline.js": "./js/offline.js?v=76",
+      "./js/guard.js": "./js/guard.js?v=76"
     }
   }
   </script>
@@ -140,8 +140,12 @@
 
             <section class="label-card" aria-labelledby="h-finished">
               <h2 id="h-finished">Finished episodes</h2>
+              <h3 id="h-keep-count">How many stay on the episode dial</h3>
+              <div class="dial-row setting-dial">
+                <div class="dial" id="dial-keep" aria-labelledby="h-keep-count"></div>
+                <div class="wheel" id="wheel-keep" aria-hidden="true"><div class="ridges"></div></div>
+              </div>
               <p id="finished-help"></p>
-              <div class="row-keys" id="finished-keys"></div>
             </section>
 
             <section class="label-card" aria-labelledby="h-autoplay">
@@ -297,7 +301,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="js/app.js?v=75" onerror="window.__moduleFailed()"></script>
+  <script type="module" src="js/app.js?v=76" onerror="window.__moduleFailed()"></script>
   <script nomodule>window.__showDebug && window.__showDebug('Error: this browser does not run modules');</script>
 </body>
 </html>

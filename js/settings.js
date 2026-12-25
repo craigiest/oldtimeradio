@@ -16,8 +16,9 @@ const REPEAT_TAP_MS = 600;
  *   favorites()        ids on the radio, in dial order
  *   setFavorites(ids)  change them (the radio updates its show dial)
  *   startOver(id)      erase one show's progress
- *   hideFinished()     true when finished episodes are left off the episode dial
- *   setHideFinished(b) change that
+ *   keepFinished()     finished episodes left on the episode dial per show (0: all)
+ *   keepChoices        the numbers offered
+ *   setKeepFinished(n) change that
  *   autoplay()         programs that play by themselves after one ends (0: stop)
  *   autoplayChoices    the numbers offered
  *   setAutoplay(n)     change that
@@ -162,26 +163,11 @@ export function createSettings(opts) {
     }
   }
 
-  function renderFinished() {
-    const hide = opts.hideFinished();
-    $('finished-help').textContent = hide
-      ? 'Hidden: the episode dial leaves them out, except the one finished last in each show.'
-      : 'Shown on the episode dial, with a check mark.';
-    const box = $('finished-keys');
-    box.textContent = '';
-    for (const [label, action, on] of [['Hide', 'finished-hide', hide], ['Show', 'finished-show', !hide]]) {
-      const b = key(label, action, null, { aria: `${label} finished episodes` });
-      b.classList.toggle('pressed', on);
-      b.setAttribute('aria-pressed', String(on));
-      box.appendChild(b);
-    }
-  }
-
   // ---- number dials (Keep playing, Saved programs) ----
   // A choice takes effect once the dial has rested a moment, so stepping
   // down and back up does not delete a saved program and fetch it again.
   const DIAL_SETTLE_MS = 900;
-  function numberDial(name, choices, get, set) {
+  function numberDial(name, choices, get, set, zero = 'Off') {
     const pending = { value: null, timer: 0 };
     const dial = createDial($(`dial-${name}`), $(`wheel-${name}`), {
       onChange: (i) => {
@@ -196,7 +182,7 @@ export function createSettings(opts) {
         }, DIAL_SETTLE_MS);
       },
     });
-    dial.setItems(choices.map((c) => ({ title: c ? String(c) : 'Off' })), Math.max(0, choices.indexOf(get())));
+    dial.setItems(choices.map((c) => ({ title: c ? String(c) : zero })), Math.max(0, choices.indexOf(get())));
     return {
       /** The chosen number, including one not yet applied. */
       value: () => (pending.value !== null ? pending.value : get()),
@@ -210,6 +196,15 @@ export function createSettings(opts) {
   }
   const autoplayDial = numberDial('autoplay', opts.autoplayChoices, opts.autoplay, opts.setAutoplay);
   const saveDial = numberDial('save', opts.saveChoices, opts.savePerShow, opts.setSavePerShow);
+  const keepDial = numberDial('keep', opts.keepChoices, opts.keepFinished, opts.setKeepFinished, 'All');
+
+  function renderFinished() {
+    keepDial.sync();
+    const n = keepDial.value();
+    $('finished-help').textContent = !n
+      ? 'All: every finished episode stays on the episode dial, with a check mark.'
+      : `The episode dial leaves out finished episodes, except the ${n === 1 ? 'one' : n} finished last in each show.`;
+  }
 
   function renderAutoplay() {
     autoplayDial.sync();
@@ -487,10 +482,6 @@ export function createSettings(opts) {
       case 'reset-yes':
         confirmingReset = null;
         Promise.resolve(opts.startOver(id)).then(prepareExport);
-        break;
-      case 'finished-hide':
-      case 'finished-show':
-        saved = opts.setHideFinished(action === 'finished-hide');
         break;
       case 'text-standard':
       case 'text-larger':

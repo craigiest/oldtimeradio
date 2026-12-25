@@ -23,7 +23,7 @@ const app = {
   showIndex: 0,
   allEpisodes: [], // of the selected show
   episodes: [], // the ones on the episode dial (finished ones left out when hidden)
-  hideFinished: true,
+  keepFinished: 1, // finished episodes left on the episode dial per show (0: all shown)
   autoplay: 0, // programs played by themselves after one ends (0: stop)
   moving: true, // the needle drags and the ±30 keys show
   largeText: false, // the dial windows' text a quarter larger
@@ -46,6 +46,8 @@ const isPlayed = (ep) => { const r = recOf(ep); return !!(r && r.played); };
 
 // ------------------------------------------------------------------ player
 
+const KEEP_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]; // Finished episodes (Settings); 0: All
+const hiding = () => app.keepFinished > 0;
 const AUTOPLAY_CHOICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // Keep playing (Settings)
 
 let lastStatus = 'idle';
@@ -95,7 +97,7 @@ const yearDial = createDial($('dial-year'), $('wheel-year'), {
     t.textContent = g.title;
     n.appendChild(t);
   },
-  isSkipped: (i) => !app.hideFinished && groupDone(app.groups[i]),
+  isSkipped: (i) => !hiding() && groupDone(app.groups[i]),
   onBlocked: () => showBlocked(),
   onChange: (i) => {
     const g = app.groups[i];
@@ -215,33 +217,33 @@ function indexOnDial(ep) {
   return Math.max(0, app.episodes.length - 1);
 }
 
-/** The show's most recently finished episode, by the time its record last changed. */
-function lastFinishedKey() {
-  let key = null;
-  let t = -1;
+/** The show's n most recently finished episodes (keys), by the time each record last changed. */
+function lastFinishedKeys(n) {
+  const done = [];
   for (const ep of app.allEpisodes) {
     const r = recOf(ep);
-    if (r && r.played && (r.t || 0) > t) { key = episodeKey(ep); t = r.t || 0; }
+    if (r && r.played) done.push([r.t || 0, episodeKey(ep)]);
   }
-  return key;
+  done.sort((a, b) => b[0] - a[0]);
+  return new Set(done.slice(0, n).map((d) => d[1]));
 }
 
 /**
  * The episodes for the dial: all of them, or only unfinished ones plus the
- * loaded one and the show's most recently finished one (which goes once
- * another episode of the show is finished).
+ * loaded one and the show's most recently finished ones (as many as Settings
+ * keeps; the oldest goes when another episode of the show is finished).
  */
 function dialFilter() {
-  if (!app.hideFinished) return () => true;
-  const last = lastFinishedKey();
-  return (ep) => !isPlayed(ep) || episodeKey(ep) === app.keepKey || episodeKey(ep) === last;
+  if (!hiding()) return () => true;
+  const last = lastFinishedKeys(app.keepFinished);
+  return (ep) => !isPlayed(ep) || episodeKey(ep) === app.keepKey || last.has(episodeKey(ep));
 }
 
 /** Fill the year and episode dials again, keeping `centerEp` (or the next one) centered. */
 function rebuildDials(centerEp) {
   app.episodes = app.allEpisodes.filter(dialFilter());
   app.groups = groupEpisodes(app.episodes, currentShow().groupBy);
-  const allDone = app.hideFinished && app.allEpisodes.length > 0 && app.allEpisodes.every(isPlayed);
+  const allDone = hiding() && app.allEpisodes.length > 0 && app.allEpisodes.every(isPlayed);
   const at = allDone && !centerEp ? app.episodes.length
     : centerEp ? indexOnDial(centerEp) : resumeIndexForShow(currentShow().id);
   epDial.setItems(allDone ? [...app.episodes, ALL_DONE] : app.episodes, at);
@@ -354,10 +356,10 @@ function scheduleAdvance() {
     const all = app.allEpisodes;
     const i = all.findIndex((e) => episodeKey(e) === episodeKey(ep));
     let next = null;
-    for (let j = i + 1; j < all.length && !next; j++) if (!app.hideFinished || !isPlayed(all[j])) next = all[j];
+    for (let j = i + 1; j < all.length && !next; j++) if (!hiding() || !isPlayed(all[j])) next = all[j];
     if (!next) return; // last episode: stay on it
     app.keepKey = null;
-    if (app.hideFinished) {
+    if (hiding()) {
       rebuildDials(next);
     } else {
       const at = indexOnDial(next);
@@ -948,8 +950,9 @@ const settings = createSettings({
   favorites: () => app.favorites.map((s) => s.id),
   setFavorites,
   startOver,
-  hideFinished: () => app.hideFinished,
-  setHideFinished,
+  keepFinished: () => app.keepFinished,
+  keepChoices: KEEP_CHOICES,
+  setKeepFinished,
   autoplay: () => app.autoplay,
   autoplayChoices: AUTOPLAY_CHOICES,
   setAutoplay,
@@ -970,12 +973,12 @@ const settings = createSettings({
   beforeUpdate: () => { if (player.status === 'playing' || player.status === 'loading') player.pause(); },
 });
 
-function setHideFinished(hide) {
-  if (hide === app.hideFinished) return null;
-  app.hideFinished = hide;
+function setKeepFinished(n) {
+  if (n === app.keepFinished || !KEEP_CHOICES.includes(n)) return null;
+  app.keepFinished = n;
   if (currentShow() && app.allEpisodes.length) rebuildDials(centeredEpisode());
   render();
-  return setState('hideFinished', hide);
+  return Promise.all([setState('keepFinished', n), setState('hideFinished', n > 0)]);
 }
 
 function setAutoplay(n) {
@@ -1085,7 +1088,9 @@ async function start() {
   app.favorites = favIds.map((id) => app.byId.get(id)).filter(Boolean);
   if (!app.favorites.length) app.favorites = app.catalog.defaultFavorites.map((id) => app.byId.get(id)).filter(Boolean);
   app.lastEpisode = await getState('lastEpisode', {});
-  app.hideFinished = (await getState('hideFinished', true)) !== false;
+  const keep = await getState('keepFinished', null);
+  app.keepFinished = KEEP_CHOICES.includes(keep) ? keep
+    : (await getState('hideFinished', true)) !== false ? 1 : 0; // older versions: Hide or Show
   const auto = await getState('autoplay', 0);
   app.autoplay = AUTOPLAY_CHOICES.includes(auto) ? auto : 0;
   autoLeft = app.autoplay;

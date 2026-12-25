@@ -71,6 +71,8 @@ export function checkBackup(data, knownShows) {
 
   const played = progress.filter((r) => r.played).length;
   if (typeof s.hideFinished === 'boolean') state.hideFinished = s.hideFinished;
+  if (Number.isInteger(s.keepFinished) && s.keepFinished >= 0 && s.keepFinished <= 10) state.keepFinished = s.keepFinished;
+  else if (typeof s.hideFinished === 'boolean') state.keepFinished = s.hideFinished ? 1 : 0; // older backups
   if (Number.isInteger(s.autoplay) && s.autoplay >= 0 && s.autoplay <= 10) state.autoplay = s.autoplay;
   if (typeof s.moving === 'boolean') state.moving = s.moving;
   if (typeof s.largeText === 'boolean') state.largeText = s.largeText;
